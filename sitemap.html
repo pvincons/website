@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sơ đồ website | PV INCONS</title>
-<meta name="description" content="Sơ đồ website PV INCONS: danh mục trang giới thiệu, dịch vụ, dự án, tin tức, quan hệ nhà đầu tư, chính sách, bảng báo giá và biểu mẫu.">
+<meta name="description" content="Sơ đồ website PV INCONS: các tab chính (Trang chủ, Giới thiệu, Dự án, Tin tức, Dịch vụ, Quan hệ đầu tư, Chính sách nhân sự, Workspace) và các mục trong thanh điều hướng của từng trang.">
 <link rel="canonical" href="https://pvincons.com/sitemap.html">
 <style>
 @font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("/assets/fonts/Inter_18pt-Regular.ttf") format("truetype"); }
@@ -68,6 +68,9 @@ a:hover { color: var(--blue); text-decoration: underline; }
 .tree ul.root > li { padding-left: 0; }
 .tree ul.root > li::before, .tree ul.root > li::after { display: none; }
 .tree li ul { margin-left: 6px; }
+.tree ul.root > li { padding-bottom: 6px; }
+.tree ul.root > li.solo { padding-left: 19px; font-weight: 600; }
+.tree ul.root > li.solo .lbl { color: var(--text); }
 
 .tree summary { list-style: none; cursor: default; }
 .tree summary::-webkit-details-marker { display: none; }
@@ -118,7 +121,7 @@ a:hover { color: var(--blue); text-decoration: underline; }
   <div class="panel-tab">SƠ ĐỒ</div>
   <section class="panel" aria-labelledby="sitemap-title">
     <div class="panel-head">
-      <p id="sitemap-title">Tất cả trang và tài liệu trên pvincons.com, xếp theo nhóm.</p>
+      <p id="sitemap-title">Các tab chính trên menu và các mục trong thanh điều hướng của từng trang pvincons.com.</p>
       <div class="actions">
         <button type="button" id="expandAll">Mở rộng tất cả</button>
         <button type="button" id="collapseAll">Thu gọn tất cả</button>
@@ -126,118 +129,27 @@ a:hover { color: var(--blue); text-decoration: underline; }
     </div>
 
     <nav class="tree" aria-label="Sơ đồ website">
-<ul class="root"><li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/">TRANG CHỦ</a></summary>
-<ul>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/about.html">Giới thiệu</a></summary>
+<ul class="root">
+<li class="solo"><a href="/">TRANG CHỦ</a></li>
+<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/about.html">GIỚI THIỆU</a></summary>
 <ul>
 <li><a href="/about.html#top">Giới thiệu công ty</a></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/about.html#triet-ly-kinh-doanh">Triết lý kinh doanh</a></summary>
-<ul>
-<li><span class="lbl">Tầm nhìn</span></li>
-<li><span class="lbl">Sứ mệnh</span></li>
-<li><span class="lbl">Giá trị cốt lõi</span></li>
-</ul>
-</details></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/about.html#linh-vuc-cot-loi">Lĩnh vực trọng tâm</a></summary>
-<ul>
-<li><span class="lbl">Đầu tư</span></li>
-<li><span class="lbl">Thương mại</span></li>
-<li><span class="lbl">Thiết kế</span></li>
-<li><span class="lbl">Xây dựng</span></li>
-<li><span class="lbl">Pháp lý</span></li>
-</ul>
-</details></li>
+<li><a href="/about.html#triet-ly-kinh-doanh">Triết lý kinh doanh</a></li>
+<li><a href="/about.html#linh-vuc-cot-loi">Lĩnh vực trọng tâm</a></li>
 <li><a href="/about.html#thong-tin-doanh-nghiep">Thông tin doanh nghiệp</a></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/about.html#chinh-sach-chat-luong">Chính sách chất lượng</a></summary>
-<ul>
-<li><span class="lbl">Chất lượng</span></li>
-<li><span class="lbl">Công nghệ</span></li>
-<li><span class="lbl">Phát triển</span></li>
+<li><a href="/about.html#chinh-sach-chat-luong">Chính sách chất lượng</a></li>
+<li><a href="/about.html#so-do-to-chuc">Sơ đồ tổ chức</a></li>
 </ul>
 </details></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/about.html#so-do-to-chuc">Sơ đồ tổ chức</a></summary>
-<ul>
-<li><span class="lbl">Hội đồng thành viên</span></li>
-<li><span class="lbl">Giám đốc</span></li>
-<li><span class="lbl">Bộ phận Pháp lý và Thư ký</span></li>
-<li><span class="lbl">Khối Tài chính</span></li>
-<li><span class="lbl">Khối Đầu tư</span></li>
-<li><span class="lbl">Khối Kinh doanh</span></li>
-<li><span class="lbl">Khối Xây dựng</span></li>
-</ul>
-</details></li>
-</ul>
-</details></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/services.html">Dịch vụ</a></summary>
-<ul>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/services.html#giai-phap-toan-dien">Pháp lý và tư vấn đầu tư</a></summary>
-<ul>
-<li><a href="/storage/services/lap_du_an_dau_tu.html">Lập dự án đầu tư</a></li>
-<li><a href="/storage/services/cap_phep_xay_dung.html">Cấp phép xây dựng</a></li>
-<li><a href="/storage/services/hoan_cong_xay_dung.html">Hoàn công xây dựng</a></li>
-<li><a href="/storage/services/phap_ly_bds.html">Pháp lý bất động sản</a></li>
-</ul>
-</details></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/services.html#giai-phap-toan-dien">Thiết kế kiến trúc và BIM</a></summary>
-<ul>
-<li><a href="/storage/services/quy_trinh_thiet_ke.html">Quy trình thiết kế</a></li>
-<li><a href="/storage/services/AUTHOR_SUPERVISION.pdf">Giám sát tác giả</a><span class="pdf">PDF</span></li>
-<li><a href="/storage/services/G.002_SPECS.pdf">Thông số kỹ thuật G.002 (SPECS)</a><span class="pdf">PDF</span></li>
-</ul>
-</details></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/services.html#giai-phap-toan-dien">Thi công xây dựng</a></summary>
-<ul>
-<li><a href="/storage/services/thi_cong_xay_dung.html">Thi công xây dựng</a></li>
-<li><a href="/storage/services/thi_cong_nha_khung_thep.html">Thi công nhà khung thép</a></li>
-</ul>
-</details></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/services.html#giai-phap-toan-dien">QLDA và giám sát độc lập</a></summary>
-<ul>
-<li><a href="/storage/services/quy_trinh_giam_sat.html">Quy trình giám sát</a></li>
-<li><a href="/storage/services/RFA.pdf">Mẫu RFA</a><span class="pdf">PDF</span></li>
-<li><a href="/storage/services/RFI.pdf">Mẫu RFI</a><span class="pdf">PDF</span></li>
-</ul>
-</details></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/services.html#bang-gia-dich-vu">Báo giá dịch vụ</a></summary>
-<ul>
-<li><a href="/storage/services/BG_GPXD_0626_Sign.pdf">Báo giá giấy phép xây dựng</a><span class="pdf">PDF</span></li>
-<li><a href="/storage/services/BG_HCXD_0626_Sign.pdf">Báo giá hoàn công xây dựng</a><span class="pdf">PDF</span></li>
-</ul>
-</details></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/services.html#lien-he-ho-tro">Liên hệ hỗ trợ</a></summary>
-<ul>
-<li><span class="lbl">Đặt lịch hẹn</span></li>
-<li><span class="lbl">Liên hệ trực tiếp</span></li>
-<li><a href="/services.html#faq">Các câu hỏi thường gặp</a></li>
-</ul>
-</details></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/services.html#tai-lieu-mau">Biểu mẫu tài liệu</a></summary>
-<ul>
-<li><a href="/storage/services/mau-hd-khoan-viec.pdf">Hợp đồng khoán việc mẫu</a><span class="pdf">PDF</span></li>
-<li><a href="/storage/services/mau-tt-dich-vu.pdf">Thỏa thuận dịch vụ mẫu</a><span class="pdf">PDF</span></li>
-<li><a href="/storage/services/bb_gnhs.pdf">Biên bản giao nhận hồ sơ</a><span class="pdf">PDF</span></li>
-</ul>
-</details></li>
-</ul>
-</details></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/projects.html">Dự án</a></summary>
+<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/projects.html">DỰ ÁN</a></summary>
 <ul>
 <li><a href="/projects.html#dang-trien-khai">Dự án đang triển khai</a></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/projects.html#da-hoan-thanh">Dự án đã hoàn thành</a></summary>
-<ul>
-<li><span class="lbl">Resort</span></li>
-<li><span class="lbl">Biệt thự</span></li>
-<li><span class="lbl">Nhà hiện đại</span></li>
-<li><span class="lbl">Khách sạn</span></li>
-<li><span class="lbl">Nhà thép công nghiệp</span></li>
-<li><span class="lbl">Nhà phố liền kề</span></li>
-</ul>
-</details></li>
+<li><a href="/projects.html#da-hoan-thanh">Dự án đã hoàn thành</a></li>
 <li><a href="/projects.html#moi-nha-dau-tu">Danh mục mời nhà đầu tư</a></li>
 <li><a href="/projects.html#goc-cong-truong">Góc thực tế công trường</a></li>
 </ul>
 </details></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/news.html">Tin tức</a></summary>
+<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/news.html">TIN TỨC</a></summary>
 <ul>
 <li><a href="/news.html#tin-noi-bat">Tin tức nổi bật</a></li>
 <li><a href="/news.html#tin-tuc-cong-ty">Tin tức công ty</a></li>
@@ -245,45 +157,34 @@ a:hover { color: var(--blue); text-decoration: underline; }
 <li><a href="/news.html#goc-nhin-chuyen-gia">Góc nhìn chuyên gia</a></li>
 <li><a href="/news.html#thong-tin-bao-chi">Thông cáo báo chí</a></li>
 <li><a href="/news.html#tin-phap-luat">Tin pháp luật</a></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><span class="lbl">Bài viết</span></summary>
+</ul>
+</details></li>
+<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/services.html">DỊCH VỤ</a></summary>
 <ul>
-<li><a href="/storage/news/pv_incons_bim_vdc_news.html">PV INCONS và BIM/VDC</a></li>
-<li><a href="/storage/news/quy_trinh_cpxd.html">Quy trình cấp phép xây dựng</a></li>
-<li><a href="/storage/news/hoan_cong_xay_dung.html">Hoàn công xây dựng</a></li>
-<li><a href="/storage/news/xay_dung_khong_gpxd_co_duoc_hoan_cong_khong.html">Xây dựng không có giấy phép có được hoàn công không?</a></li>
-<li><a href="/storage/news/masterformat_quan_ly_ho_so.html">MasterFormat trong quản lý hồ sơ</a></li>
-<li><a href="/storage/news/phan_loai_du_lieu_omniclass_revit.html">Phân loại dữ liệu OmniClass trong Revit</a></li>
-<li><a href="/storage/news/dao_tao_noi_bo.html">Đào tạo nội bộ</a></li>
-<li><a href="/storage/news/nghi_le_2_9.html">Thông báo nghỉ lễ 2/9</a></li>
+<li><a href="/services.html#giai-phap-toan-dien">Giải pháp toàn diện</a></li>
+<li><a href="/services.html#bang-gia-dich-vu">Báo giá dịch vụ</a></li>
+<li><a href="/services.html#lien-he-ho-tro">Liên hệ hỗ trợ</a></li>
+<li><a href="/services.html#tai-lieu-mau">Biểu mẫu tài liệu</a></li>
 </ul>
 </details></li>
-</ul>
-</details></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/investment.html">Quan hệ nhà đầu tư</a></summary>
+<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/investment.html">QUAN HỆ ĐẦU TƯ</a></summary>
 <ul>
-<li><a href="/storage/investment/Quy_Che_Cong_Bo_Thong_Tin.pdf">Quy chế công bố thông tin</a><span class="pdf">PDF</span></li>
-<li><a href="/storage/investment/Quy_Che_Hoat_Dong.pdf">Quy chế hoạt động</a><span class="pdf">PDF</span></li>
-<li><a href="/storage/investment/Quy_Che_Quan_Tri_Cong_Ty.pdf">Quy chế quản trị công ty</a><span class="pdf">PDF</span></li>
-<li><a href="/storage/pictures/inv_gcnkd.pdf">Giấy chứng nhận đăng ký kinh doanh</a><span class="pdf">PDF</span></li>
-<li><a href="/storage/pictures/inv_gcnkd_rev01.pdf">Giấy chứng nhận đăng ký kinh doanh (bản cập nhật)</a><span class="pdf">PDF</span></li>
+<li><a href="/investment.html#doanh-nghiep">Quản trị doanh nghiệp</a></li>
+<li><a href="/investment.html#ket-qua-kinh-doanh">Kết quả kinh doanh</a></li>
+<li><a href="/investment.html#cong-bo-thong-tin">Công bố thông tin</a></li>
 </ul>
 </details></li>
-<li><a href="/hr.html">Nhân sự và tuyển dụng</a></li>
-<li><details open><summary><span class="tog" aria-hidden="true"></span><span class="lbl">Chính sách và điều khoản</span></summary>
+<li><details open><summary><span class="tog" aria-hidden="true"></span><a href="/hr.html">CHÍNH SÁCH NHÂN SỰ</a></summary>
 <ul>
-<li><a href="/content/policy/chinh_sach_bao_mat.html">Chính sách bảo mật</a></li>
-<li><a href="/content/policy/chinh_sach_thanh_toan.html">Chính sách thanh toán</a></li>
-<li><a href="/content/policy/dieu_khoan_su_dung.html">Điều khoản sử dụng</a></li>
-<li><a href="/content/policy/phuong_thuc_tiep_nhan_khieu_nai.html">Phương thức tiếp nhận khiếu nại</a></li>
-<li><a href="/content/policy/nhan_hieu.html">Nhãn hiệu</a></li>
-<li><a href="/content/policy/than_thien_moi_truong.html">Thân thiện môi trường</a></li>
+<li><a href="/hr.html#nhan-su">Chính sách nhân sự</a></li>
+<li><a href="/hr.html#co-hoi-nghe-nghiep">Cơ hội nghề nghiệp</a></li>
 </ul>
 </details></li>
+<li class="solo"><span class="lbl">WORKSPACE</span></li>
 </ul>
-</details></li></ul>
     </nav>
 
-    <p class="foot-note">Tệp có nhãn PDF sẽ mở ở tab mới. Công cụ tìm kiếm có thể đọc bản XML tại <a href="/sitemap.xml">sitemap.xml</a>.</p>
+    <p class="foot-note">Công cụ tìm kiếm có thể đọc bản XML tại <a href="/sitemap.xml">sitemap.xml</a>.</p>
   </section>
 </main>
 
@@ -296,7 +197,7 @@ a:hover { color: var(--blue); text-decoration: underline; }
     all().forEach(function (d) { d.open = true; });
   });
   document.getElementById('collapseAll').addEventListener('click', function () {
-    all().forEach(function (d, i) { d.open = i === 0; });
+    all().forEach(function (d) { d.open = false; });
   });
   document.querySelectorAll('.tree a[href$=".pdf"]').forEach(function (a) {
     a.target = '_blank'; a.rel = 'noopener';
