@@ -127,7 +127,13 @@
             <div id="navTabsContainer"
                 class="w-full mx-auto flex items-center gap-3 sm:gap-5 overflow-x-auto whitespace-nowrap text-xs sm:text-sm font-normal 
                 uppercase justify-start sm:justify-center [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden px-4">
-                <a href="#doanh-nghiep" class="text-brand-orange transition-colors py-0.5 shrink-0">QUẢN TRỊ CÔNG 
+               
+                <a href="#dieu-le"
+                    class="text-brand-orange transition-colors py-0.5 shrink-0">ĐIỀU LỆ CÔNG
+                    TY</a>
+                <span class="text-slate-300 font-normal shrink-0">/</span>
+
+                 <a href="#doanh-nghiep" class="text-slate-600 hover:text-brand-orange transition-colors py-0.5 shrink-0">QUẢN TRỊ CÔNG
                     TY</a>
                 <span class="text-slate-300 font-normal shrink-0">/</span>
 
@@ -142,8 +148,46 @@
             </div>
         </nav>
 
-        <!-- 1. QUẢN TRỊ CÔNG TY -->
-        <section id="doanh-nghiep" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16 bg-white">
+        <!-- 1. ĐIỀU LỆ CÔNG TY -->
+        <section id="dieu-le" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-brand-blue font-bold text-xs sm:text-sm tracking-widest uppercase">
+                        ĐIỀU LỆ CÔNG TY
+                    </span>
+                    <h2 class="text-xl sm:text-3xl font-extrabold text-slate-800 mt-2 uppercase tracking-wide">
+                        NGUYÊN TẮC HOẠT ĐỘNG
+                    </h2>
+                    <div
+                        class="w-28 h-[2px] bg-gradient-to-r from-transparent via-slate-300 to-transparent mx-auto mt-3">
+                    </div>
+                </div>
+                <!-- Mục 1 -->
+                <div
+                    class="p-6 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col justify-between hover:shadow-md transition-all">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3 flex items-center">
+                            <i class="fa-solid fa-file-signature text-brand-blue mr-2 text-xl"></i>
+                            Điều Lệ Công Ty
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed text-justify mb-6">
+                            Nguyên tắc hoạt động cùng quyền và nghĩa vụ của các thành viên,
+                            làm cơ sở cho mọi quyết định quản trị và vận hành doanh nghiệp.
+                        </p>
+                    </div>
+                    <div class="flex justify-end pt-4 border-t border-slate-200/80">
+                        <a href="/storage/investment/DIEU_LE_CONG_TY_TNHH_THUONG_MAI_VA_XAY_DUNG_PV_INCONS_Rev2.0.pdf"
+                            target="_blank" rel="noopener noreferrer"
+                            class="text-brand-blue hover:text-brand-orange text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors py-1.5 px-3 rounded bg-white border border-slate-200 hover:border-brand-orange whitespace-nowrap shrink-0">
+                            <i class="fa-solid fa-download"></i>Tải tài liệu
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. QUẢN TRỊ CÔNG TY -->
+        <section id="doanh-nghiep" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16 bg-slate-100/60">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-12">
                     <span class="text-brand-blue font-bold text-xs sm:text-sm tracking-widest uppercase">
@@ -158,29 +202,8 @@
                 </div>
 
                 <!-- KHỐI 3 MỤC QUY CHẾ -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
-                      <!-- Mục 1 -->
-                    <div
-                        class="p-6 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col justify-between hover:shadow-md transition-all">
-                        <div>
-                            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3 flex items-center">
-                                <i class="fa-solid fa-file-signature text-brand-blue mr-2 text-xl"></i>
-                                Điều Lệ Công Ty
-                            </h3>
-                            <p class="text-slate-600 text-sm leading-relaxed text-justify mb-6">
-                                Nguyên tắc hoạt động cùng quyền và nghĩa vụ của các thành viên, 
-                                làm cơ sở cho mọi quyết định quản trị và vận hành doanh nghiệp.
-                            </p>
-                        </div>
-                        <div class="flex justify-end pt-4 border-t border-slate-200/80">
-                            <a href="/storage/investment/DIEU_LE_CONG_TY_TNHH_THUONG_MAI_VA_XAY_DUNG_PV_INCONS_Rev2.0.pdf" target="_blank" rel="noopener noreferrer"
-                                class="text-brand-blue hover:text-brand-orange text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors py-1.5 px-3 rounded bg-white border border-slate-200 hover:border-brand-orange whitespace-nowrap shrink-0">
-                                <i class="fa-solid fa-download"></i>Tải tài liệu
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Mục 2 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+                    <!-- Mục 1 -->
                     <div
                         class="p-6 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col justify-between hover:shadow-md transition-all">
                         <div>
@@ -194,14 +217,15 @@
                             </p>
                         </div>
                         <div class="flex justify-end pt-4 border-t border-slate-200/80">
-                            <a href="/storage/investment/Quy_Che_Quan_Tri_Cong_Ty.pdf" target="_blank" rel="noopener noreferrer"
+                            <a href="/storage/investment/Quy_Che_Quan_Tri_Cong_Ty.pdf" target="_blank"
+                                rel="noopener noreferrer"
                                 class="text-brand-blue hover:text-brand-orange text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors py-1.5 px-3 rounded bg-white border border-slate-200 hover:border-brand-orange whitespace-nowrap shrink-0">
                                 <i class="fa-solid fa-download"></i>Tải tài liệu
                             </a>
                         </div>
                     </div>
 
-                    <!-- Mục 3 -->
+                    <!-- Mục 2 -->
                     <div
                         class="p-6 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col justify-between hover:shadow-md transition-all">
                         <div>
@@ -215,14 +239,15 @@
                             </p>
                         </div>
                         <div class="flex justify-end pt-4 border-t border-slate-200/80">
-                            <a href="/storage/investment/Quy_Che_Hoat_Dong.pdf" target="_blank" rel="noopener noreferrer"
+                            <a href="/storage/investment/Quy_Che_Hoat_Dong.pdf" target="_blank"
+                                rel="noopener noreferrer"
                                 class="text-brand-blue hover:text-brand-orange text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors py-1.5 px-3 rounded bg-white border border-slate-200 hover:border-brand-orange whitespace-nowrap shrink-0">
                                 <i class="fa-solid fa-download"></i>Tải tài liệu
                             </a>
                         </div>
                     </div>
 
-                    <!-- Mục 4 -->
+                    <!-- Mục 3 -->
                     <div
                         class="p-6 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col justify-between hover:shadow-md transition-all">
                         <div>
@@ -236,7 +261,8 @@
                             </p>
                         </div>
                         <div class="flex justify-end pt-4 border-t border-slate-200/80">
-                            <a href="/storage/investment/Quy_Che_Cong_Bo_Thong_Tin.pdf" target="_blank" rel="noopener noreferrer"
+                            <a href="/storage/investment/Quy_Che_Cong_Bo_Thong_Tin.pdf" target="_blank"
+                                rel="noopener noreferrer"
                                 class="text-brand-blue hover:text-brand-orange text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors py-1.5 px-3 rounded bg-white border border-slate-200 hover:border-brand-orange whitespace-nowrap shrink-0">
                                 <i class="fa-solid fa-download"></i>Tải tài liệu
                             </a>
@@ -246,8 +272,8 @@
             </div>
         </section>
 
-        <!-- 2. KẾT QUẢ KINH DOANH -->
-        <section id="ket-qua-kinh-doanh" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16 bg-slate-100/60">
+        <!-- 3. KẾT QUẢ KINH DOANH -->
+        <section id="ket-qua-kinh-doanh" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16 bg-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
                     <span class="text-brand-blue font-bold text-xs sm:text-sm tracking-widest uppercase">
@@ -266,8 +292,7 @@
                     class="max-w-5xl mx-auto mb-6 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
                     <!-- Ô tìm kiếm -->
                     <div class="relative flex-1">
-                        <input type="text" id="search-tai-chinh-cong-ty"
-                            placeholder="--- Tìm báo cáo tài chính ---"
+                        <input type="text" id="search-tai-chinh-cong-ty" placeholder="--- Tìm báo cáo tài chính ---"
                             class="w-full px-4 py-2.5 text-center bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-blue transition-colors shadow-sm">
                     </div>
                     <!-- Dropdown Filter theo categoryLabel -->
@@ -288,8 +313,8 @@
             </div>
         </section>
 
-        <!-- 3. CÔNG BỐ THÔNG TIN -->
-        <section id="cong-bo-thong-tin" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16 bg-white">
+        <!-- 4. CÔNG BỐ THÔNG TIN -->
+        <section id="cong-bo-thong-tin" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16 bg-slate-100/60">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
                     <span class="text-brand-blue font-bold text-xs sm:text-sm tracking-widest uppercase">
@@ -308,8 +333,7 @@
                     class="max-w-5xl mx-auto mb-6 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
                     <!-- Ô tìm kiếm -->
                     <div class="relative flex-1">
-                        <input type="text" id="search-quan-he-co-dong"
-                            placeholder="--- Tìm tài liệu / thông tin ---"
+                        <input type="text" id="search-quan-he-co-dong" placeholder="--- Tìm tài liệu / thông tin ---"
                             class="w-full px-4 py-2.5 text-center bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-blue transition-colors shadow-sm">
                     </div>
                     <!-- Dropdown Filter theo categoryLabel -->
