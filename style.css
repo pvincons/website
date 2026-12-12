@@ -5595,6 +5595,187 @@ main {
 }
 
 /* ==========================================
+19. Style bổ trợ bố cục Quan hệ đầu tư
+========================================== */
+.vnx-container {
+  width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .vnx-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .vnx-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+/* Bố cục 2 cột độc lập, chống xung đột CSS từ style.css */
+.vnx-main-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.vnx-content-col {
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.vnx-sidebar-col {
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .vnx-main-layout {
+    flex-direction: row;
+    gap: 36px;
+  }
+
+  .vnx-content-col {
+    flex: 1 1 0%;
+    max-width: calc(100% - 356px);
+  }
+
+  .vnx-sidebar-col {
+    width: 320px;
+    flex: 0 0 320px;
+    position: sticky;
+    top: 136px;
+    margin-top: 24px;
+  }
+}
+
+.vnx-section-stack>article+article {
+  margin-top: 56px;
+}
+
+.flc-hero-banner {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background-color: #0b2c59;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .flc-hero-banner {
+    height: 310px;
+  }
+}
+
+.flc-hero-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7, 29, 61, 0.78) 0%, rgba(11, 44, 89, 0.45) 55%, rgba(7, 29, 61, 0.25) 100%);
+  z-index: 1;
+}
+
+.flc-doc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.flc-doc-row:last-child {
+  border-bottom: none;
+}
+
+/* Mobile: Dòng 1 là Tên tài liệu; Dòng 2 là Ngày phát hành + Danh mục + Tải tài liệu cùng 1 dòng */
+.flc-doc-header-4col {
+  display: none;
+}
+
+.flc-doc-grid-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 4px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.flc-doc-meta-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-left: 28px;
+  flex-wrap: nowrap;
+}
+
+/* Desktop: Bố cục 4 cột thẳng hàng */
+@media (min-width: 768px) {
+  .flc-doc-header-4col {
+    display: grid;
+    grid-template-columns: minmax(0, 5.5fr) 150px 190px 110px;
+    gap: 16px;
+    align-items: center;
+    padding: 10px 4px;
+    background-color: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+  }
+
+  .flc-doc-grid-row {
+    display: grid;
+    grid-template-columns: minmax(0, 5.5fr) 150px 190px 110px;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .flc-doc-meta-line {
+    display: contents;
+  }
+}
+
+.flc-doc-grid-row:last-child {
+  border-bottom: none;
+}
+
+/* Đồng bộ giao diện danh sách tài liệu nạp động từ JSON */
+.flc-dynamic-list>* {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.flc-dynamic-list>*:last-child {
+  border-bottom: none !important;
+}
+
+/* ==========================================
 *********************************************
 ========================================== */
 
