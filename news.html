@@ -23,17 +23,8 @@
     <!-- File CSS dùng chung -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- Không bo tròn góc + tràn đầy bề ngang khu vực bên phải trên màn hình di động -->
+    <!-- Tràn đầy bề ngang khu vực bên phải trên màn hình di động -->
     <style>
-        .news-no-radius,
-        .news-no-radius *,
-        .news-page .vnx-content-col [data-category] > *,
-        .news-page .vnx-content-col [data-category] > * *,
-        .news-page .vnx-sidebar-col,
-        .news-page .vnx-sidebar-col * {
-            border-radius: 0 !important;
-        }
-
         @media (max-width: 1023.98px) {
             .news-right-fullbleed-section {
                 padding-left: 0 !important;
@@ -157,11 +148,11 @@
 </script>
 </head>
 
-<body class="news-page news-no-radius bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-blue selection:text-white">
+<body class="news-page bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-blue selection:text-white">
 
     <div id="header-placeholder"></div>
 
-    <main class="news-no-radius">
+    <main>
         <!-- HERO SECTION TAB -->
         <section class="relative w-full">
             <div
@@ -336,10 +327,10 @@
 
                     </div>
 
-                    <!-- CỘT PHẢI: THÔNG BÁO + TIN MỚI NHẤT (TRÀN ĐẦY BỀ NGANG TRÊN MOBILE, KHÔNG BO TRÒN GÓC) -->
+                    <!-- CỘT PHẢI: THÔNG BÁO + TIN MỚI NHẤT (TRÀN ĐẦY BỀ NGANG TRÊN MOBILE) -->
                     <aside class="vnx-sidebar-col w-full space-y-8">
                         <!-- Khối thông báo mới nhất -->
-                        <div class="w-full bg-white border border-slate-200 p-4">
+                        <div class="w-full bg-white border border-slate-200 rounded shadow-sm p-4">
                             <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide pb-2.5 mb-3 border-b border-slate-200">
                                 Thông báo mới nhất
                             </h3>
@@ -375,7 +366,7 @@
                         </div>
 
                         <!-- Khối tin mới nhất nằm dưới thông báo mới nhất -->
-                        <div class="w-full bg-white border border-slate-200 p-4">
+                        <div class="w-full bg-white border border-slate-200 rounded shadow-sm p-4">
                             <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200">
                                 <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide">
                                     Tin mới nhất
@@ -540,8 +531,8 @@
                     latestContainer.innerHTML = topNews.map((post) => {
                         const url = post.link || '/database/wait.html';
                         const thumb = post.image
-                            ? `<img src="${post.image}" alt="${post.title || ''}" class="w-16 h-12 object-cover border border-slate-200 shrink-0">`
-                            : `<span class="w-16 h-12 bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 text-brand-blue text-xs"><i class="fa-regular fa-newspaper"></i></span>`;
+                            ? `<img src="${post.image}" alt="${post.title || ''}" class="w-16 h-12 rounded object-cover border border-slate-200 shrink-0">`
+                            : `<span class="w-16 h-12 rounded bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 text-brand-blue text-xs"><i class="fa-regular fa-newspaper"></i></span>`;
 
                         return `
                             <a href="${url}" class="group flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
