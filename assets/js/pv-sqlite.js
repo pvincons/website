@@ -11,7 +11,7 @@
  *     settings (key/value), meta (thông tin phiên bản)
  *
  * API chính (window.PVDB):
- *     Trang công khai : PVDB.getPosts('news'), PVDB.getSettings()
+ *     Trang công khai : PVDB.getPosts('news'), PVDB.getLatest('news', 5), PVDB.getSettings()
  *     Admin           : PVDB.openFromBytes / createEmpty / readPosts / writePosts /
  *                       writeSettings / setMeta / exportBytes / bytesToBase64 ...
  *
@@ -361,6 +361,37 @@
     return readSettings(db);
   }
 
+  // ---------------------------------------------------------------
+  // 8. NGÀY THÁNG & BÀI MỚI NHẤT (dùng cho sidebar "Thông báo / Tin mới nhất")
+  // ---------------------------------------------------------------
+  // Ngày trong DB lưu dạng chuỗi: dd/mm/yyyy (cũng chấp nhận d-m-yyyy hoặc yyyy-mm-dd).
+  // Trả về timestamp (UTC) để so sánh; 0 nếu rỗng hoặc sai định dạng.
+  function parseDate(str) {
+    str = String(str == null ? '' : str).trim();
+    var m = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+    if (m) return Date.UTC(+m[3], +m[2] - 1, +m[1]);
+    m = str.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+    if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    return 0;
+  }
+
+  // Sắp xếp mới -> cũ theo ngày; cùng ngày thì id lớn hơn đứng trước. Không làm thay đổi mảng gốc.
+  function sortByDateDesc(items) {
+    return (items || []).map(function (it, i) {
+      return { it: it, t: parseDate(it && it.date), id: Number(it && it.id) || 0, i: i };
+    }).sort(function (a, b) {
+      return (b.t - a.t) || (b.id - a.id) || (a.i - b.i);
+    }).map(function (x) { return x.it; });
+  }
+
+  // Lấy N bài mới nhất của 1 module. filter (tuỳ chọn): hàm lọc bài hợp lệ trước khi sắp xếp.
+  async function getLatest(module, limit, filter) {
+    var posts = await getPosts(module);
+    if (typeof filter === 'function') posts = posts.filter(filter);
+    posts = sortByDateDesc(posts);
+    return limit > 0 ? posts.slice(0, limit) : posts;
+  }
+
   global.PVDB = {
     DB_URL: DB_URL,
     DB_REPO_PATH: DB_REPO_PATH,
@@ -380,6 +411,9 @@
     isSqliteBytes: isSqliteBytes,
     openSiteDb: openSiteDb,
     getPosts: getPosts,
+    getLatest: getLatest,
+    parseDate: parseDate,
+    sortByDateDesc: sortByDateDesc,
     getSettings: getSettings
   };
 })(window);

@@ -64,8 +64,8 @@ function renderCategoryPage(categoryKey, page) {
 
 function createPostCardHTML(post) {
     return `
-        <article onclick="window.location.href='${post.link || '/database/wait.html'}'" 
-                 class="news-card-item bg-slate-50 rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-brand-blue/50 transition-all duration-300 flex flex-row items-stretch min-h-[130px] sm:min-h-[200px] cursor-pointer group">
+        <article onclick="window.location.href='${post.link || '/storage/wait.html'}'" 
+                 class="news-card-item bg-slate-50 rounded-none border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-brand-blue/50 transition-all duration-300 flex flex-row items-stretch min-h-[130px] sm:min-h-[200px] cursor-pointer group">
             
             <!-- Hình ảnh đại diện + Thẻ chủ đề (Mobile) -->
             <div class="news-card-thumb w-[40%] sm:w-1/3 lg:w-2/5 relative shrink-0">
@@ -92,7 +92,7 @@ function createPostCardHTML(post) {
                     </div>
                     
                     <!-- Tiêu đề -->
-                    <h3 class="news-title font-bold text-[12px] leading-snug sm:text-lg text-slate-900 mt-1 sm:mt-2 mb-1 sm:mb-2 group-hover:text-brand-blue transition-colors">
+                    <h3 class="news-title line-clamp-2 font-bold text-[12px] leading-snug sm:text-lg text-slate-900 mt-1 sm:mt-2 mb-1 sm:mb-2 group-hover:text-brand-blue transition-colors">
                         ${post.title}
                     </h3>
 

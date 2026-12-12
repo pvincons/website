@@ -23,57 +23,6 @@
     <!-- File CSS dùng chung -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- Tràn đầy màn hình chiều ngang trên điện thoại giống trang news -->
-    <style>
-        @media (max-width: 1023.98px) {
-            .investment-mobile-fullbleed {
-                padding-left: 0 !important;
-                padding-right: 0 !important;
-            }
-
-            .investment-mobile-fullbleed > .vnx-container {
-                width: 100% !important;
-                max-width: 100% !important;
-                padding-left: 0 !important;
-                padding-right: 0 !important;
-                margin-left: 0 !important;
-                margin-right: 0 !important;
-            }
-
-            .investment-mobile-fullbleed .vnx-main-layout {
-                width: 100% !important;
-                max-width: 100% !important;
-                padding-left: 0 !important;
-                padding-right: 0 !important;
-                margin-left: 0 !important;
-                margin-right: 0 !important;
-                gap: 0 !important;
-            }
-
-            .investment-mobile-fullbleed .vnx-content-col,
-            .investment-mobile-fullbleed .vnx-sidebar-col {
-                width: 100% !important;
-                max-width: 100% !important;
-                flex: 0 0 100% !important;
-                padding-left: 0 !important;
-                padding-right: 0 !important;
-                margin-left: 0 !important;
-                margin-right: 0 !important;
-            }
-
-            .investment-mobile-fullbleed .vnx-content-col > article {
-                padding-left: 1rem !important;
-                padding-right: 1rem !important;
-            }
-
-            .investment-mobile-fullbleed .vnx-sidebar-col > div {
-                width: 100% !important;
-                max-width: 100% !important;
-                border-left: 0 !important;
-                border-right: 0 !important;
-            }
-        }
-    </style>
 
     <!-- Thẻ Canonical chuẩn SEO -->
     <link rel="canonical" href="https://pvincons.com/investment.html">
@@ -201,7 +150,7 @@
         </nav>
 
         <!-- BỐ CỤC CHÍNH 2 CỘT CHIỀU NGANG RỘNG KIỂU VNEXPRESS -->
-        <section class="investment-mobile-fullbleed py-10 sm:py-14 bg-white">
+        <section class="vnx-fullbleed py-10 sm:py-14 bg-white">
             <div class="vnx-container">
                 <div class="vnx-main-layout">
 
@@ -420,59 +369,9 @@
 
                     </div>
 
-                    <!-- CỘT PHẢI: Thông báo mới nhất + TIN MỚI NHẤT -->
-                    <aside class="vnx-sidebar-col w-full space-y-8">
-                        <!-- Khối Thông báo mới nhất -->
-                        <div class="w-full bg-white border border-slate-200 rounded shadow-sm p-4">
-                            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide pb-2.5 mb-3 border-b border-slate-200">
-                                Thông báo mới nhất
-                            </h3>
-                            <ul id="sidebarLatestDocs" class="divide-y divide-slate-200 text-xs">
-                                <li class="py-2.5 first:pt-0 last:pb-0">
-                                    <a href="/storage/investment/DIEU_LE_CONG_TY_TNHH_THUONG_MAI_VA_XAY_DUNG_PV_INCONS_Rev2.0.pdf"
-                                        target="_blank" rel="noopener noreferrer"
-                                        class="group block">
-                                        <span class="block text-slate-700 group-hover:text-brand-orange font-medium leading-snug line-clamp-2 transition-colors">
-                                            Điều lệ Công ty TNHH Thương mại và Xây dựng PV INCONS (Rev 2.0)
-                                        </span>
-                                    </a>
-                                </li>
-                                <li class="py-2.5 first:pt-0 last:pb-0">
-                                    <a href="/storage/investment/Quy_Che_Quan_Tri_Cong_Ty.pdf"
-                                        target="_blank" rel="noopener noreferrer"
-                                        class="group block">
-                                        <span class="block text-slate-700 group-hover:text-brand-orange font-medium leading-snug line-clamp-2 transition-colors">
-                                            Quy Chế Quản Trị Công Ty &amp; Hoạt Động HĐQT
-                                        </span>
-                                    </a>
-                                </li>
-                                <li class="py-2.5 first:pt-0 last:pb-0">
-                                    <a href="/storage/investment/Quy_Che_Cong_Bo_Thong_Tin.pdf"
-                                        target="_blank" rel="noopener noreferrer"
-                                        class="group block">
-                                        <span class="block text-slate-700 group-hover:text-brand-orange font-medium leading-snug line-clamp-2 transition-colors">
-                                            Quy Chế Công Bố Thông Tin Minh Bạch
-                                        </span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Khối tin mới nhất nằm dưới Thông báo mới nhất -->
-                        <div class="w-full bg-white border border-slate-200 rounded shadow-sm p-4">
-                            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200">
-                                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide">
-                                    Tin mới nhất
-                                </h3>
-                                <a href="news.html" class="text-[11px] font-semibold text-brand-blue hover:text-brand-orange transition-colors">
-                                    Xem tất cả
-                                </a>
-                            </div>
-                            <div id="sidebarLatestNews" class="divide-y divide-slate-200">
-                                <p class="text-xs text-slate-400 py-2">Đang tải tin mới nhất...</p>
-                            </div>
-                        </div>
-                    </aside>
+                    <!-- CỘT PHẢI: Thông báo mới nhất + Tin mới nhất (layout.js tự dựng và nạp dữ liệu từ website.db) -->
+                    <aside id="latestSidebar" class="vnx-sidebar-col w-full space-y-8" data-latest-sidebar
+                        aria-label="Thông báo và tin mới nhất"></aside>
 
                 </div>
             </div>
@@ -547,55 +446,9 @@
 
         window.initNavTabs();
 
-        // SCRIPT ĐỒNG BỘ DỮ LIỆU ĐỘNG SANG BỐ CỤC 4 CỘT & CẬP NHẬT Thông báo mới nhất
+        // SCRIPT ĐỒNG BỘ DỮ LIỆU ĐỘNG SANG BỐ CỤC 4 CỘT
         (function syncDynamicRowsTo4Columns() {
             const containers = document.querySelectorAll('.flc-dynamic-list');
-            const collectedDocs = [];
-
-            function parseDateValue(dateStr) {
-                if (!dateStr) return 0;
-                const dmy = dateStr.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-                if (dmy) {
-                    return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1])).getTime();
-                }
-                const ymd = dateStr.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
-                if (ymd) {
-                    return new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3])).getTime();
-                }
-                return 0;
-            }
-
-            function renderSidebarLatestDocs() {
-                const latestDocsList = document.getElementById('sidebarLatestDocs');
-                if (!latestDocsList || collectedDocs.length === 0) return;
-
-                const uniqueDocs = [];
-                const seenKeys = new Set();
-                for (const doc of collectedDocs) {
-                    const key = `${doc.title}|${doc.href}`;
-                    if (!seenKeys.has(key)) {
-                        seenKeys.add(key);
-                        uniqueDocs.push(doc);
-                    }
-                }
-
-                uniqueDocs.sort((a, b) => b.timestamp - a.timestamp);
-                const topDocs = uniqueDocs.slice(0, 3);
-
-                latestDocsList.innerHTML = topDocs.map((doc) => {
-                    return `
-                        <li class="py-2.5 first:pt-0 last:pb-0">
-                            <a href="${doc.href}" target="_blank" rel="noopener noreferrer"
-                                class="group block">
-                                <span class="block text-slate-700 group-hover:text-brand-orange font-medium leading-snug line-clamp-2 transition-colors">
-                                    ${doc.title}
-                                </span>
-                                ${doc.date && doc.date !== '—' ? `<span class="mt-1 inline-flex items-center gap-1 text-[11px] text-slate-400"><i class="fa-regular fa-calendar text-[10px]"></i><span>${doc.date}</span></span>` : ''}
-                            </a>
-                        </li>
-                    `;
-                }).join('');
-            }
 
             containers.forEach((container) => {
                 const defaultCategoryLabel = container.dataset.category === 'tai-chinh-cong-ty'
@@ -652,13 +505,6 @@
 
                         const href = link.getAttribute('href');
 
-                        collectedDocs.push({
-                            title: titleText,
-                            date: publishDate,
-                            timestamp: parseDateValue(publishDate),
-                            href
-                        });
-
                         item.className = 'flc-doc-grid-row';
                         item.innerHTML = `
                             <div class="flex items-center gap-3 min-w-0">
@@ -684,59 +530,12 @@
                         `;
                     });
 
-                    renderSidebarLatestDocs();
                     container.dataset.normalizing = 'false';
                 });
 
                 observer.observe(container, { childList: true });
             });
         })();
-
-        // SCRIPT NẠP TIN MỚI NHẤT CHO SIDEBAR BÊN PHẢI
-        document.addEventListener('DOMContentLoaded', () => {
-            const latestContainer = document.getElementById('sidebarLatestNews');
-            if (!latestContainer || !window.PVDB || typeof window.PVDB.getPosts !== 'function') return;
-
-            window.PVDB.getPosts('news')
-                .then((posts) => {
-                    if (!Array.isArray(posts) || posts.length === 0) {
-                        latestContainer.innerHTML = '<p class="text-xs text-slate-400 py-2">Chưa có tin tức mới.</p>';
-                        return;
-                    }
-
-                    const sorted = [...posts].sort((a, b) => {
-                        const [dayA, monthA, yearA] = (a.date || '01/01/1970').split('/').map(Number);
-                        const [dayB, monthB, yearB] = (b.date || '01/01/1970').split('/').map(Number);
-                        return new Date(yearB, (monthB || 1) - 1, dayB || 1) - new Date(yearA, (monthA || 1) - 1, dayA || 1);
-                    });
-
-                    const topNews = sorted.slice(0, 5);
-                    latestContainer.innerHTML = topNews.map((post) => {
-                        const url = post.link || '/database/wait.html';
-                        const thumb = post.image
-                            ? `<img src="${post.image}" alt="${post.title || ''}" class="w-16 h-12 rounded object-cover border border-slate-200 shrink-0">`
-                            : `<span class="w-16 h-12 rounded bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 text-brand-blue text-xs"><i class="fa-regular fa-newspaper"></i></span>`;
-
-                        return `
-                            <a href="${url}" class="group flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
-                                ${thumb}
-                                <div class="min-w-0 flex-1">
-                                    <h4 class="text-xs font-medium text-slate-800 group-hover:text-brand-orange leading-snug line-clamp-2 transition-colors">
-                                        ${post.title || ''}
-                                    </h4>
-                                    <span class="mt-1 inline-flex items-center gap-1 text-[11px] text-slate-400">
-                                        <i class="fa-regular fa-calendar text-[10px]"></i>
-                                        <span>${post.date || ''}</span>
-                                    </span>
-                                </div>
-                            </a>
-                        `;
-                    }).join('');
-                })
-                .catch(() => {
-                    latestContainer.innerHTML = '<p class="text-xs text-slate-400 py-2">Không thể tải tin mới nhất.</p>';
-                });
-        });
     </script>
 
     <div id="footer-placeholder"></div>

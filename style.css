@@ -2315,6 +2315,10 @@ video {
   border-radius: 0.5rem;
 }
 
+.rounded-none {
+  border-radius: 0;
+}
+
 .rounded-xl {
   border-radius: 0.75rem;
 }
@@ -5595,7 +5599,7 @@ main {
 }
 
 /* ==========================================
-19. Style bổ trợ bố cục Quan hệ đầu tư
+19. Bố cục 2 cột Quan hệ đầu tư + Tin tức (.vnx-*), danh sách tài liệu (.flc-*), sidebar mới nhất
 ========================================== */
 .vnx-container {
   width: 100%;
@@ -5684,6 +5688,45 @@ main {
   z-index: 1;
 }
 
+/* Mobile: tràn hết bề ngang màn hình - dùng chung investment.html + news.html: <section class="vnx-fullbleed"> */
+@media (max-width: 1023.98px) {
+
+  .vnx-fullbleed,
+  .vnx-fullbleed>.vnx-container,
+  .vnx-fullbleed .vnx-main-layout,
+  .vnx-fullbleed .vnx-content-col,
+  .vnx-fullbleed .vnx-sidebar-col {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .vnx-fullbleed .vnx-main-layout {
+    gap: 0 !important;
+  }
+
+  .vnx-fullbleed .vnx-content-col,
+  .vnx-fullbleed .vnx-sidebar-col {
+    flex: 0 0 100% !important;
+  }
+
+  .vnx-fullbleed .vnx-content-col>article {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .vnx-fullbleed .vnx-sidebar-col>div {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+  }
+}
+
 .flc-doc-row {
   display: flex;
   flex-wrap: wrap;
@@ -5693,8 +5736,7 @@ main {
   padding: 16px 0;
 }
 
-
-/* Mobile: Dòng 1 là Tên tài liệu; Dòng 2 là Ngày phát hành + Danh mục + Tải tài liệu cùng 1 dòng */
+/* Mobile: dòng 1 là Tên tài liệu; dòng 2 là Ngày phát hành + Danh mục + Tải tài liệu cùng 1 dòng */
 .flc-doc-header-4col {
   display: none;
 }
@@ -5707,6 +5749,10 @@ main {
   border-bottom: 1px solid #e2e8f0;
 }
 
+.flc-doc-grid-row:last-child {
+  border-bottom: none;
+}
+
 .flc-doc-meta-line {
   display: flex;
   align-items: center;
@@ -5716,13 +5762,18 @@ main {
   flex-wrap: nowrap;
 }
 
-/* Desktop: Bố cục 4 cột thẳng hàng */
+/* Desktop: bố cục 4 cột thẳng hàng (tiêu đề + dòng dữ liệu dùng chung 1 khuôn cột) */
 @media (min-width: 768px) {
-  .flc-doc-header-4col {
+
+  .flc-doc-header-4col,
+  .flc-doc-grid-row {
     display: grid;
     grid-template-columns: minmax(0, 5.5fr) 150px 190px 110px;
     gap: 16px;
     align-items: center;
+  }
+
+  .flc-doc-header-4col {
     padding: 10px 4px;
     background-color: #f8fafc;
     border-top: 1px solid #e2e8f0;
@@ -5734,23 +5785,12 @@ main {
     color: #64748b;
   }
 
-  .flc-doc-grid-row {
-    display: grid;
-    grid-template-columns: minmax(0, 5.5fr) 150px 190px 110px;
-    gap: 16px;
-    align-items: center;
-  }
-
   .flc-doc-meta-line {
     display: contents;
   }
 }
 
-.flc-doc-grid-row:last-child {
-  border-bottom: none;
-}
-
-/* Đồng bộ giao diện danh sách tài liệu nạp động từ JSON */
+/* Danh sách tài liệu nạp động từ website.db */
 .flc-dynamic-list>* {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
@@ -5767,9 +5807,50 @@ main {
   border-bottom: none !important;
 }
 
-/* ==========================================
-20********************************************
-========================================== */
+/* Sidebar "Thông báo mới nhất / Tin mới nhất" (layout.js - PVSidebar): khung chờ khi đang nạp dữ liệu */
+.pv-sb-skel {
+  display: block;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 37%, #f1f5f9 63%);
+  background-size: 400% 100%;
+  animation: pvSbShimmer 1.4s ease infinite;
+}
+
+@keyframes pvSbShimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-sb-skel {
+    animation: none;
+  }
+}
+
+/* Bổ sung utility Tailwind đang được HTML dùng nhưng chưa có trong bản biên dịch (không làm đổi giao diện hiện tại) */
+.h-12 {
+  height: 3rem;
+}
+
+.hover\:bg-brand-blue:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(30 104 168 / var(--tw-bg-opacity, 1));
+}
+
+.group:hover .group-hover\:text-brand-orange {
+  --tw-text-opacity: 1;
+  color: rgb(232 126 35 / var(--tw-text-opacity, 1));
+}
+
+.placeholder-slate-400::placeholder {
+  --tw-placeholder-opacity: 1;
+  color: rgb(148 163 184 / var(--tw-placeholder-opacity, 1));
+}
 
 .selection\:bg-brand-blue *::-moz-selection {
   --tw-bg-opacity: 1;

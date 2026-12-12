@@ -506,6 +506,184 @@ function initCookieBanner(fromUser) {
 window.openCookieSettings = function () { initCookieBanner(true); };
 
 // ==========================================
+// SIDEBAR "THÔNG BÁO MỚI NHẤT" + "TIN MỚI NHẤT" (DÙNG CHUNG CHO MỌI TRANG)
+// ==========================================
+// Cách dùng: đặt thẻ rỗng sau vào cột phải của trang, layout.js sẽ tự dựng 2 khối và nạp dữ liệu:
+//     <aside class="vnx-sidebar-col w-full space-y-8" data-latest-sidebar></aside>
+//   - Thông báo mới nhất : bảng posts_investment (website.db) - 3 văn bản mới nhất theo ngày
+//   - Tin mới nhất       : bảng posts_news       (website.db) - 5 bài mới nhất theo ngày
+// Tuỳ chỉnh số lượng: data-docs-limit="3" data-news-limit="5". Cần assets/js/pv-sqlite.js (tự nạp nếu trang chưa có)
+// và style.css (class .pv-sb-skel cho khung chờ).
+const PVSidebar = (function () {
+    const FALLBACK_LINK = '/storage/wait.html';          // bài chưa có link -> trang "đang cập nhật" (giống dữ liệu trong DB)
+    const SQLITE_SRC = '/assets/js/pv-sqlite.js';
+
+    function esc(v) {
+        return String(v == null ? '' : v)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function isExternal(href) {
+        try { return new URL(href, location.href).origin !== location.origin; } catch (e) { return false; }
+    }
+
+    function linkAttrs(href, forceBlank) {
+        return (forceBlank || isExternal(href)) ? ' target="_blank" rel="noopener noreferrer"' : '';
+    }
+
+    function dateHtml(date) {
+        if (!date) return '';
+        return `<span class="mt-1 inline-flex items-center gap-1 text-[11px] text-slate-400"><i class="fa-regular fa-calendar text-[10px]"></i><span>${esc(date)}</span></span>`;
+    }
+
+    const THUMB_PLACEHOLDER = '<span class="w-16 h-12 rounded bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 text-brand-blue text-xs"><i class="fa-regular fa-newspaper"></i></span>';
+
+    function skeletonDocs(n) {
+        let out = '';
+        for (let i = 0; i < n; i++) {
+            out += '<li class="py-2.5 first:pt-0 last:pb-0" aria-hidden="true"><span class="pv-sb-skel" style="height:12px;width:92%"></span><span class="pv-sb-skel" style="height:10px;width:30%;margin-top:8px"></span></li>';
+        }
+        return out;
+    }
+
+    function skeletonNews(n) {
+        let out = '';
+        for (let i = 0; i < n; i++) {
+            out += '<div class="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0" aria-hidden="true"><span class="pv-sb-skel shrink-0" style="width:64px;height:48px"></span><div class="flex-1 min-w-0"><span class="pv-sb-skel" style="height:12px;width:95%"></span><span class="pv-sb-skel" style="height:12px;width:60%;margin-top:6px"></span></div></div>';
+        }
+        return out;
+    }
+
+    function shellHtml(docsLimit, newsLimit) {
+        return `
+        <!-- Khối Thông báo mới nhất -->
+        <div class="w-full bg-white border border-slate-200 rounded shadow-sm p-4">
+            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide pb-2.5 mb-3 border-b border-slate-200">
+                Thông báo mới nhất
+            </h3>
+            <ul id="sidebarLatestDocs" class="divide-y divide-slate-200 text-xs" aria-live="polite">${skeletonDocs(docsLimit)}</ul>
+        </div>
+
+        <!-- Khối Tin mới nhất -->
+        <div class="w-full bg-white border border-slate-200 rounded shadow-sm p-4">
+            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200">
+                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide">Tin mới nhất</h3>
+                <a href="/news.html" class="text-[11px] font-semibold text-brand-blue hover:text-brand-orange transition-colors">Xem tất cả</a>
+            </div>
+            <div id="sidebarLatestNews" class="divide-y divide-slate-200" aria-live="polite">${skeletonNews(newsLimit)}</div>
+        </div>`;
+    }
+
+    function docItemHtml(doc) {
+        const href = doc.link || FALLBACK_LINK;
+        return `
+        <li class="py-2.5 first:pt-0 last:pb-0">
+            <a href="${esc(href)}"${linkAttrs(href, true)} class="group block" title="${esc(doc.title)}">
+                <span class="block text-slate-700 group-hover:text-brand-orange font-medium leading-snug line-clamp-2 transition-colors">${esc(doc.title)}</span>
+                ${dateHtml(doc.date)}
+            </a>
+        </li>`;
+    }
+
+    function newsItemHtml(post) {
+        const href = post.link || FALLBACK_LINK;
+        const thumb = post.image
+            ? `<img src="${esc(post.image)}" alt="" width="64" height="48" loading="lazy" decoding="async" data-pv-thumb class="w-16 h-12 rounded object-cover border border-slate-200 shrink-0">`
+            : THUMB_PLACEHOLDER;
+        return `
+        <a href="${esc(href)}"${linkAttrs(href, false)} class="group flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
+            ${thumb}
+            <div class="min-w-0 flex-1">
+                <h4 class="text-xs font-medium text-slate-800 group-hover:text-brand-orange leading-snug line-clamp-2 transition-colors">${esc(post.title)}</h4>
+                ${dateHtml(post.date)}
+            </div>
+        </a>`;
+    }
+
+    // Đảm bảo PVDB sẵn sàng: dùng bản đã nạp, nếu trang chưa có thì tự nạp pv-sqlite.js
+    function ensurePVDB() {
+        if (window.PVDB) return Promise.resolve(window.PVDB);
+        if (ensurePVDB._p) return ensurePVDB._p;
+        ensurePVDB._p = new Promise(function (resolve, reject) {
+            const s = document.createElement('script');
+            s.src = SQLITE_SRC;
+            s.async = true;
+            s.onload = function () { window.PVDB ? resolve(window.PVDB) : reject(new Error('pv-sqlite.js không khai báo PVDB')); };
+            s.onerror = function () { reject(new Error('Không tải được ' + SQLITE_SRC)); };
+            document.head.appendChild(s);
+        });
+        ensurePVDB._p.catch(function () { ensurePVDB._p = null; });
+        return ensurePVDB._p;
+    }
+
+    async function fillDocs(el, PVDB, limit) {
+        try {
+            // Chỉ lấy văn bản có tiêu đề + đường dẫn, mới nhất trước
+            const docs = await PVDB.getLatest('investment', limit, function (d) { return d && d.title && d.link; });
+            el.innerHTML = docs.length
+                ? docs.map(docItemHtml).join('')
+                : '<li class="py-2 text-slate-400">Chưa có thông báo mới.</li>';
+        } catch (e) {
+            console.error('Sidebar - lỗi nạp Thông báo mới nhất:', e);
+            el.innerHTML = '<li class="py-2 text-slate-400">Không thể tải thông báo mới nhất.</li>';
+        }
+    }
+
+    async function fillNews(el, PVDB, limit) {
+        try {
+            const posts = await PVDB.getLatest('news', limit, function (p) { return p && p.title; });
+            el.innerHTML = posts.length
+                ? posts.map(newsItemHtml).join('')
+                : '<p class="text-xs text-slate-400 py-2">Chưa có tin tức mới.</p>';
+        } catch (e) {
+            console.error('Sidebar - lỗi nạp Tin mới nhất:', e);
+            el.innerHTML = '<p class="text-xs text-slate-400 py-2">Không thể tải tin mới nhất.</p>';
+        }
+    }
+
+    async function render(aside) {
+        if (!aside || aside.dataset.pvReady === 'true') return;
+        aside.dataset.pvReady = 'true';
+
+        const docsLimit = parseInt(aside.dataset.docsLimit, 10) || 3;
+        const newsLimit = parseInt(aside.dataset.newsLimit, 10) || 5;
+
+        aside.innerHTML = shellHtml(docsLimit, newsLimit);
+
+        const docsEl = aside.querySelector('#sidebarLatestDocs');
+        const newsEl = aside.querySelector('#sidebarLatestNews');
+
+        // Ảnh bìa lỗi (link hỏng / bị chặn) -> thay bằng biểu tượng. Sự kiện error không nổi bọt nên bắt ở pha capture.
+        newsEl.addEventListener('error', function (e) {
+            const img = e.target;
+            if (img && img.tagName === 'IMG' && img.hasAttribute('data-pv-thumb')) {
+                img.outerHTML = THUMB_PLACEHOLDER;
+            }
+        }, true);
+
+        let PVDB;
+        try {
+            PVDB = await ensurePVDB();
+        } catch (e) {
+            console.error('Sidebar - không nạp được dữ liệu:', e);
+            docsEl.innerHTML = '<li class="py-2 text-slate-400">Không thể tải thông báo mới nhất.</li>';
+            newsEl.innerHTML = '<p class="text-xs text-slate-400 py-2">Không thể tải tin mới nhất.</p>';
+            return;
+        }
+
+        await Promise.all([fillDocs(docsEl, PVDB, docsLimit), fillNews(newsEl, PVDB, newsLimit)]);
+    }
+
+    function init() {
+        document.querySelectorAll('[data-latest-sidebar]').forEach(render);
+    }
+
+    return { init: init, render: render };
+})();
+window.PVSidebar = PVSidebar;
+
+// ==========================================
 // KHỞI TẠO TỰ ĐỘNG KHI TẢI TRANG
 // ==========================================
 document.addEventListener('DOMContentLoaded', function () {
@@ -524,4 +702,5 @@ document.addEventListener('DOMContentLoaded', function () {
 
     initSmoothScroll();
     initCookieBanner();
+    PVSidebar.init();   // dựng sidebar Thông báo mới nhất + Tin mới nhất (nếu trang có [data-latest-sidebar])
 });
