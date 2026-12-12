@@ -5662,10 +5662,6 @@ main {
   }
 }
 
-.vnx-section-stack>article+article {
-  margin-top: 56px;
-}
-
 .flc-hero-banner {
   position: relative;
   width: 100%;
