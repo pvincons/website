@@ -5691,12 +5691,8 @@ main {
   justify-content: space-between;
   gap: 12px;
   padding: 16px 0;
-  border-bottom: 1px solid #e2e8f0;
 }
 
-.flc-doc-row:last-child {
-  border-bottom: none;
-}
 
 /* Mobile: Dòng 1 là Tên tài liệu; Dòng 2 là Ngày phát hành + Danh mục + Tải tài liệu cùng 1 dòng */
 .flc-doc-header-4col {
