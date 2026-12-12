@@ -273,64 +273,57 @@
                     Đối tác chiến lược toàn diện trong lĩnh vực
                 </p>
 
-                <!-- 3. Khối 4 Lĩnh vực hoạt động -->
-                <div class="grid grid-cols-2 gap-2.5 sm:gap-6 max-w-5xl mx-auto mb-8">
-                    <!-- 1. Pháp lý & Đầu tư -->
-                    <a href="services.html"
-                        class="relative overflow-hidden rounded-lg group aspect-[4/3] sm:aspect-[16/10] cursor-pointer shadow-sm bg-slate-900">
-                        <!-- 1. Lớp Ảnh nền (Đưa lên đầu) -->
-                        <img src="/assets/pic/du_an.webp" alt="Pháp lý & Đầu tư"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 block">
-                        <div class="absolute inset-0 flex items-end justify-center p-3 sm:p-5 text-center z-10">
-                            <h3
-                                class="text-sm sm:text-xl md:text-2xl font-extrabold tracking-wide text-white leading-tight">
-                                Pháp lý & Đầu tư
-                            </h3>
-                        </div>
-                    </a>
+            </div>
 
-                    <!-- 2. Tư vấn Thiết kế -->
-                    <a href="services.html"
-                        class="relative overflow-hidden rounded-lg group aspect-[4/3] sm:aspect-[16/10] cursor-pointer shadow-sm bg-slate-900">
-                        <!-- 1. Lớp Ảnh nền (Đưa lên đầu) -->
-                        <img src="/assets/pic/thiet_ke.webp" alt="Tư vấn thiết kế"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 block">
-                        <div class="absolute inset-0 flex items-end justify-center p-3 sm:p-5 text-center z-10">
-                            <h3
-                                class="text-sm sm:text-xl md:text-2xl font-extrabold tracking-wide text-white leading-tight">
-                                Tư vấn Thiết kế
-                            </h3>
-                        </div>
+            <!-- 3. Khối 4 Lĩnh vực hoạt động: hàng xen kẽ ảnh - chữ, trượt vào khi cuộn tới (style.css mục 21 + script initFieldReveal) -->
+            <div id="pvFields" class="pv-fields">
+                <article class="pv-field">
+                    <a href="services.html" class="pv-field-media" aria-label="Pháp lý &amp; Đầu tư">
+                        <img src="/assets/pic/du_an.webp" alt="Pháp lý & Đầu tư" loading="lazy" decoding="async">
                     </a>
+                    <div class="pv-field-body">
+                        <span class="pv-field-num" aria-hidden="true"><b>01</b></span>
+                        <h3 class="pv-field-title">Pháp lý &amp; Đầu tư</h3>
+                        <p class="pv-field-desc">Tư vấn lập dự án đầu tư, xin chủ trương đầu tư và đánh giá tiền khả thi; đại diện thực hiện thủ tục cấp phép xây dựng, hoàn công cùng các thủ tục pháp lý bất động sản liên quan, giúp dự án triển khai đúng quy định.</p>
+                        <a href="services.html" class="pv-field-btn">Xem thêm</a>
+                    </div>
+                </article>
+                <article class="pv-field">
+                    <a href="services.html" class="pv-field-media" aria-label="Tư vấn Thiết kế">
+                        <img src="/assets/pic/thiet_ke.webp" alt="Tư vấn thiết kế" loading="lazy" decoding="async">
+                    </a>
+                    <div class="pv-field-body">
+                        <span class="pv-field-num" aria-hidden="true"><b>02</b></span>
+                        <h3 class="pv-field-title">Tư vấn Thiết kế</h3>
+                        <p class="pv-field-desc">Tư vấn concept kiến trúc và khai triển bản vẽ kỹ thuật thi công đồng bộ Kiến trúc – Kết cấu – MEP, ứng dụng tiêu chuẩn số BIM/VDC để thống nhất thông tin ngay từ giai đoạn thiết kế.</p>
+                        <a href="services.html" class="pv-field-btn">Xem thêm</a>
+                    </div>
+                </article>
+                <article class="pv-field">
+                    <a href="services.html" class="pv-field-media" aria-label="Thi công Xây dựng">
+                        <img src="/assets/pic/xay_dung.webp" alt="Thi công xây dựng" loading="lazy" decoding="async">
+                    </a>
+                    <div class="pv-field-body">
+                        <span class="pv-field-num" aria-hidden="true"><b>03</b></span>
+                        <h3 class="pv-field-title">Thi công Xây dựng</h3>
+                        <p class="pv-field-desc">Thi công trọn gói công trình dân dụng bê tông cốt thép và nhà khung thép tiền chế, kiểm soát chặt chẽ chất lượng và tiến độ theo hồ sơ thiết kế đã được phê duyệt.</p>
+                        <a href="services.html" class="pv-field-btn">Xem thêm</a>
+                    </div>
+                </article>
+                <article class="pv-field">
+                    <a href="services.html" class="pv-field-media" aria-label="QLDA &amp; Giám sát">
+                        <img src="/assets/pic/qlda.webp" alt="QLDA & Giám sát" loading="lazy" decoding="async">
+                    </a>
+                    <div class="pv-field-body">
+                        <span class="pv-field-num" aria-hidden="true"><b>04</b></span>
+                        <h3 class="pv-field-title">QLDA &amp; Giám sát</h3>
+                        <p class="pv-field-desc">Quản lý dự án và giám sát thi công xây dựng công trình, kiểm soát chất lượng, tiến độ, chi phí; trao đổi thông tin minh bạch qua phiếu RFI, RFA và biên bản giám sát tác giả.</p>
+                        <a href="services.html" class="pv-field-btn">Xem thêm</a>
+                    </div>
+                </article>
+            </div>
 
-                    <!-- 3. Thi công Xây dựng -->
-                    <a href="services.html"
-                        class="relative overflow-hidden rounded-lg group aspect-[4/3] sm:aspect-[16/10] cursor-pointer shadow-sm bg-slate-900">
-                        <!-- 1. Lớp Ảnh nền (Đưa lên đầu) -->
-                        <img src="/assets/pic/xay_dung.webp" alt="Thi công xây dựng"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 block">
-                        <div class="absolute inset-0 flex items-end justify-center p-3 sm:p-5 text-center z-10">
-                            <h3
-                                class="text-sm sm:text-xl md:text-2xl font-extrabold tracking-wide text-white leading-tight">
-                                Thi công Xây dựng
-                            </h3>
-                        </div>
-                    </a>
-
-                    <!-- 4. QLDA & Giám sát -->
-                    <a href="services.html"
-                        class="relative overflow-hidden rounded-lg group aspect-[4/3] sm:aspect-[16/10] cursor-pointer shadow-sm bg-slate-900">
-                        <!-- 1. Lớp Ảnh nền (Đưa lên đầu) -->
-                        <img src="/assets/pic/qlda.webp" alt="QLDA & Giám sát"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 block">
-                        <div class="absolute inset-0 flex items-end justify-center p-3 sm:p-5 text-center z-10">
-                            <h3
-                                class="text-sm sm:text-xl md:text-2xl font-extrabold tracking-wide text-white leading-tight">
-                                QLDA & Giám sát
-                            </h3>
-                        </div>
-                    </a>
-                </div>
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                 <!-- 4. Khối Nút Bấm -->
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
                     <a href="about.html"
@@ -396,6 +389,30 @@
             </div>
         </section>
     </main>
+
+    <!-- SCRIPT HIỆU ỨNG TRƯỢT: LĨNH VỰC HOẠT ĐỘNG -->
+    <script>
+        window.initFieldReveal = function () {
+            const box = document.getElementById('pvFields');
+            if (!box || box.dataset.armed === 'true') return;
+            if (!('IntersectionObserver' in window)) return; // trình duyệt cũ: hiển thị bình thường, không hiệu ứng
+
+            box.dataset.armed = 'true';
+            box.classList.add('is-armed');
+
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('is-in');
+                    io.unobserve(entry.target);
+                });
+            }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+
+            box.querySelectorAll('.pv-field').forEach((row) => io.observe(row));
+        };
+
+        document.addEventListener('DOMContentLoaded', window.initFieldReveal);
+    </script>
 
     <!-- SCRIPT SLIDER -->
     <script>

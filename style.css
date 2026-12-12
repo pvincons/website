@@ -5852,6 +5852,204 @@ main {
   color: rgb(148 163 184 / var(--tw-placeholder-opacity, 1));
 }
 
+/* ==========================================
+21. Lĩnh vực hoạt động (trang chủ): hàng xen kẽ ảnh - chữ, số thứ tự, trượt vào khi cuộn (index.html #pvFields)
+========================================== */
+.pv-fields {
+  max-width: 1120px;
+  margin: 28px auto 36px;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.pv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pv-field-media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #0f172a;
+}
+
+.pv-field-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.pv-field-media:hover img {
+  transform: scale(1.05);
+}
+
+.pv-field-body {
+  min-width: 0;
+}
+
+.pv-field-num {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.pv-field-num b {
+  padding: 2px 8px;
+  background: #e87e23;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pv-field-title {
+  margin: 0 0 10px;
+  color: #1e293b;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.pv-field-desc {
+  margin: 0 0 18px;
+  color: #475569;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.pv-field-btn {
+  display: inline-block;
+  padding: 10px 26px;
+  background: #e87e23;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.pv-field-btn:hover {
+  background: #c76a14;
+}
+
+.pv-field-btn:focus-visible,
+.pv-field-media:focus-visible {
+  outline: 2px solid #1e68a8;
+  outline-offset: 2px;
+}
+
+/* Hiệu ứng trượt vào: chỉ bật khi script gắn .is-armed (không có JS thì nội dung hiển thị bình thường) */
+.pv-fields.is-armed .pv-field-media,
+.pv-fields.is-armed .pv-field-body {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.pv-fields.is-armed .pv-field-body {
+  transition-delay: 0.15s;
+}
+
+.pv-fields.is-armed .pv-field.is-in:nth-child(n) .pv-field-media,
+.pv-fields.is-armed .pv-field.is-in:nth-child(n) .pv-field-body {
+  opacity: 1;
+  transform: none;
+}
+
+/* Desktop: ảnh và chữ nằm ngang, đổi bên ở hàng chẵn; số thứ tự có đường kẻ cam nối sang ảnh */
+@media (min-width: 768px) {
+  .pv-fields {
+    padding: 0 24px;
+    gap: 56px;
+  }
+
+  .pv-field {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+  }
+
+  .pv-field:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+
+  .pv-field-media {
+    flex: 0 0 57%;
+    aspect-ratio: 2 / 1;
+  }
+
+  .pv-field-body {
+    flex: 1 1 0%;
+    padding-left: 32px;
+  }
+
+  .pv-field:nth-child(even) .pv-field-body {
+    padding-left: 0;
+    padding-right: 32px;
+    text-align: right;
+  }
+
+  .pv-field-num {
+    margin-left: -32px;
+  }
+
+  .pv-field-num::before {
+    content: "";
+    flex: 0 0 32px;
+    height: 2px;
+    background: #e87e23;
+  }
+
+  .pv-field:nth-child(even) .pv-field-num {
+    flex-direction: row-reverse;
+    margin-left: 0;
+    margin-right: -32px;
+  }
+
+  .pv-field-title {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+  }
+
+  /* Ảnh trượt từ ngoài vào theo bên của nó, chữ trượt từ phía đối diện */
+  .pv-fields.is-armed .pv-field:nth-child(odd) .pv-field-media {
+    transform: translateX(-80px);
+  }
+
+  .pv-fields.is-armed .pv-field:nth-child(odd) .pv-field-body {
+    transform: translateX(80px);
+  }
+
+  .pv-fields.is-armed .pv-field:nth-child(even) .pv-field-media {
+    transform: translateX(80px);
+  }
+
+  .pv-fields.is-armed .pv-field:nth-child(even) .pv-field-body {
+    transform: translateX(-80px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .pv-fields.is-armed .pv-field-media,
+  .pv-fields.is-armed .pv-field-body {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .pv-field-media img {
+    transition: none;
+  }
+}
+
 .selection\:bg-brand-blue *::-moz-selection {
   --tw-bg-opacity: 1;
   background-color: rgb(30 104 168 / var(--tw-bg-opacity, 1));
