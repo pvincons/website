@@ -6108,10 +6108,19 @@ main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 48px;
-  max-width: 1200px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1400px;   /* bằng .vnx-container của news.html / investment.html */
   margin: 0 auto;
   padding: 28px 16px 64px;
   overflow-x: clip;
+}
+
+@media (min-width: 640px) {
+  .svc-layout {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
 }
 
 .svc-anchor {
@@ -6134,7 +6143,7 @@ main {
   .svc-layout {
     grid-template-columns: minmax(0, 1fr) 360px;
     gap: 0;
-    padding: 36px 24px 72px;
+    padding: 36px 32px 72px;
   }
 
   .svc-main {
@@ -6334,6 +6343,12 @@ main {
 .svc-cta i {
   margin-left: 4px;
   font-size: 0.7rem;
+}
+
+@media (min-width: 1280px) {
+  .svc-thumb {
+    flex-basis: 320px;
+  }
 }
 
 @media (max-width: 639px) {
@@ -6618,6 +6633,19 @@ main {
   color: #fff;
 }
 
+@media (min-width: 640px) and (max-width: 1023px) {
+  .svc-slide {
+    min-height: 380px;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 1024px) {
+  .svc-slide {
+    aspect-ratio: 5 / 9;   /* banner dọc cao ~590px ở cột phải 360px; muốn thấp hơn thì đổi tỉ lệ này (vd 3 / 5) */
+  }
+}
+
 .svc-slide--plain {
   background: linear-gradient(135deg, #1e68a8, #0f3a63);
 }
@@ -6633,13 +6661,16 @@ main {
 .svc-slide::before {
   content: "";
   position: absolute;
+  z-index: 1;   /* nằm trên ảnh nền, dưới chữ */
   inset: 0;
-  background: linear-gradient(to top, rgba(10, 22, 45, 0.93) 8%, rgba(10, 22, 45, 0.5) 55%, rgba(10, 22, 45, 0.12));
+  background: linear-gradient(to top, rgba(10, 22, 45, 0.96) 0%, rgba(10, 22, 45, 0.88) 32%, rgba(10, 22, 45, 0.5) 58%, rgba(10, 22, 45, 0) 85%);
 }
 
 .svc-slide-body {
   position: relative;
+  z-index: 2;
   padding: 24px 22px 48px;
+  text-shadow: 0 1px 8px rgba(10, 22, 45, 0.45);
 }
 
 .svc-slide-tag {
