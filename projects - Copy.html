@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DỰ ÁN TIÊU BIỂU - PV INCONS</title>
+    <meta name="description"
+        content="Khám phá các dự án tiêu biểu do PV INCONS thực hiện: Biệt thự, Resort, Nhà hiện đại, Khách sạn, Nhà phố liền kề và Công trình công nghiệp.">
+    <!-- Favicon chuẩn cho Google Search & Trình duyệt -->
+    <link rel="icon" type="image/png" sizes="192x192" href="https://pvincons.com/assets/pic/favicon.png">
+    <link rel="shortcut icon" href="https://pvincons.com/favicon.ico">
+    <link rel="apple-touch-icon" href="https://pvincons.com/assets/pic/favicon.png">
+
+    <!-- Preload Font nội bộ giúp tải giao diện mượt khi dùng AJAX -->
+    <link rel="preload" href="assets/fonts/Inter_18pt-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="assets/fonts/Inter_18pt-Bold.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="assets/fonts/Oswald-Bold.ttf" as="font" type="font/ttf" crossorigin>
+
+    <!-- Thư viện Icon Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- File CSS dùng chung -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Thẻ Canonical chuẩn SEO -->
+    <link rel="canonical" href="https://pvincons.com/projects.html">
+
+    <!-- Open Graph Meta Tags (Dành cho Zalo, Facebook, Messenger) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pvincons.com/projects.html" />
+    <meta property="og:title" content="Dự Án Tiêu Biểu | PV INCONS" />
+    <meta property="og:description"
+        content="Tổng hợp các dự án do Công ty thực hiện đạt chuẩn chất lượng, cùng các dự án tiềm năng mời gọi nhà đầu tư trong và ngoài nước." />
+    <meta property="og:image" content="https://pvincons.com/assets/pic/logo.webp" />
+    <meta property="og:image:secure_url" content="https://pvincons.com/assets/pic/logo.webp" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dự Án Tiêu Biểu | PV INCONS" />
+    <meta name="twitter:description"
+        content="Tổng hợp các dự án do Công ty thực hiện đạt chuẩn chất lượng, cùng các dự án tiềm năng mời gọi nhà đầu tư trong và ngoài nước." />
+    <meta name="twitter:image" content="https://pvincons.com/assets/pic/logo.webp" />
+
+    <!-- Schema JSON-LD (Dữ liệu có cấu trúc xác thực doanh nghiệp với Google) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "PV INCONS",
+  "url": "https://pvincons.com",
+  "logo": "https://pvincons.com/assets/pic/logo.webp",
+  "description": "Cung cấp giải pháp toàn diện từ Tư vấn, Quản lý Đầu tư; Thiết kế Kiến trúc theo tiêu chuẩn số BIM/VDC và Thi công Xây dựng; Cùng các Dịch vụ Pháp lý Dự án.",
+  "telephone": "+84909751194",
+  "image": "https://pvincons.com/assets/pic/logo.webp",
+  "priceRange": "10,000,000 VND - 10,000,000,000 VND",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "292/30 đường Phan Văn Quân, phường Bình Minh",
+    "addressLocality": "Vĩnh Long",
+    "addressRegion": "Vĩnh Long",
+    "postalCode": "850000",
+    "addressCountry": "VN"
+  },
+  "department": [
+    {
+      "@type": "LocalBusiness",
+      "name": "PV INCONS - Trụ sở chính",
+      "telephone": "+84909751194",
+      "image": "https://pvincons.com/assets/pic/logo.webp",
+      "priceRange": "1,000,000 VND - 10,000,000 VND",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "292/30 đường Phan Văn Quân, phường Bình Minh",
+        "addressLocality": "Vĩnh Long",
+        "addressRegion": "Vĩnh Long",
+        "postalCode": "850000",
+        "addressCountry": "VN"
+      }
+    },
+    {
+      "@type": "LocalBusiness",
+      "name": "PV INCONS - Văn phòng Cần Thơ",
+      "telephone": "+84772194789",
+      "image": "https://pvincons.com/assets/pic/logo.webp",
+      "priceRange": "5,000,000 VND - 100,000,000 VND",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "P007 Lý Thái Tổ, phường Hưng Phú",
+        "addressLocality": "Cần Thơ",
+        "addressRegion": "Cần Thơ",
+        "postalCode": "900000",
+        "addressCountry": "VN"
+      }
+    }
+  ]
+}
+</script>
+
+    <!-- Chuyển tab mượt -->
+    <script type="speculationrules">
+    {
+    "prerender": [
+        {
+        "source": "list",
+        "urls": ["index.html", "about.html", "projects.html", "news.html", "services.html", "investment.html", "hr.html"]
+        }
+    ]
+    }
+    </script>
+</head>
+
+<body
+    class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-blue selection:text-white overflow-x-hidden">
+
+    <div id="header-placeholder" class="sticky top-0 z-50 bg-white w-full"></div>
+
+    <main>
+        <!-- HERO SECTION TAB -->
+        <section class="relative w-full">
+            <div
+                class="relative w-full h-[20vh] min-h-[200px] md:h-[40vh] md:min-h-[400px] bg-slate-800 flex items-center justify-center overflow-hidden">
+                <img src="https://i.pinimg.com/736x/e6/c3/9b/e6c39b2a0e405ad38bace38bb9e9c397.jpg?q=100&w=1920&auto=format&fit=crop"
+                    alt="Dự Án Điển Hình" class="absolute inset-0 w-full h-full object-cover opacity-50 animate-bg-pan">
+                <div class="relative z-10 text-center px-4">
+                    <h1
+                        class="text-2xl sm:text-3xl md:text-4xl font-black text-white uppercase tracking-wider drop-shadow-md">
+                        DỰ ÁN TIÊU BIỂU
+                    </h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- THANH NAV TABS -->
+        <nav
+            class="sticky top-[80px] z-40 bg-white/60 backdrop-blur-md border-b border-slate-200/80 py-1 sm:py-3 px-0 sm:px-4 shadow-sm transition-all">
+            <div id="navTabsContainer"
+                class="w-full mx-auto flex items-center gap-3 sm:gap-5 overflow-x-auto whitespace-nowrap text-xs sm:text-sm font-normal 
+                uppercase justify-start sm:justify-center [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden px-4">
+
+                <a href="#dang-trien-khai" class="text-brand-orange transition-colors py-0.5 shrink-0">DỰ ÁN ĐANG TRIỂN
+                    KHAI</a>
+                <span class="text-slate-300 font-normal shrink-0">/</span>
+
+                <a href="#da-hoan-thanh"
+                    class="text-slate-600 hover:text-brand-orange transition-colors py-0.5 shrink-0">DỰ ÁN ĐÃ HOÀN
+                    THÀNH</a>
+                <span class="text-slate-300 font-normal shrink-0">/</span>
+
+                <a href="#moi-nha-dau-tu"
+                    class="text-slate-600 hover:text-brand-orange transition-colors py-0.5 shrink-0">DANH MỤC MỜI NHÀ
+                    ĐẦU TƯ</a>
+                <span class="text-slate-300 font-normal shrink-0">/</span>
+
+                <a href="#goc-cong-truong"
+                    class="text-slate-600 hover:text-brand-orange transition-colors py-0.5 shrink-0">GÓC THỰC TẾ CÔNG
+                    TRƯỜNG</a>
+
+            </div>
+        </nav>
+
+        <!-- 1. DỰ ÁN ĐANG TRIỂN KHAI -->
+        <section id="dang-trien-khai" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div
+                    class="flex items-center justify-between max-w-7xl mx-auto mb-6 sm:mb-8 pb-3 border-b border-slate-200">
+                    <span class="text-brand-blue font-bold text-xs sm:text-sm tracking-widest uppercase">
+                        Dự án đang triển khai
+                    </span>
+                    <div
+                        class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#8c6239] transition-colors group">
+                    </div>
+                </div>
+
+                <!-- Card Grid Dự Án Đang Triển Khai -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+                    <!-- đẩy dữ liệu vào grid -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. DỰ ÁN ĐÃ HOÀN THÀNH -->
+        <section id="da-hoan-thanh" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16 bg-slate-100/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div
+                    class="flex items-center justify-between max-w-7xl mx-auto mb-6 sm:mb-8 pb-3 border-b border-slate-200">
+                    <span class="text-brand-blue font-bold text-xs sm:text-sm tracking-widest uppercase">
+                        Dự án đã hoàn thành
+                    </span>
+                    <div
+                        class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#8c6239] transition-colors group">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. DANH MỤC MỜI NHÀ ĐẦU TƯ -->
+        <section id="moi-nha-dau-tu" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div
+                    class="flex items-center justify-between max-w-7xl mx-auto mb-6 sm:mb-8 pb-3 border-b border-slate-200">
+                    <span class="text-brand-blue font-bold text-xs sm:text-sm tracking-widest uppercase">
+                        Danh mục mời nhà đầu tư
+                    </span>
+                    <div
+                        class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#8c6239] transition-colors group">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. GÓC THỰC TẾ CÔNG TRƯỜNG -->
+        <section id="goc-cong-truong"
+            class="scroll-mt-[100px] sm:scroll-mt-30 py-2 bg-slate-100/60 overflow-hidden">
+
+            <!-- Phần Tiêu đề & Mô tả -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-12">
+                <div
+                    class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200">
+                    <div class="max-w-2xl">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <span class="flex items-end gap-1 h-5">
+                                <span class="w-1 h-2 bg-brand-blue rounded-full"></span>
+                                <span class="w-1 h-3.5 bg-brand-blue rounded-full"></span>
+                                <span class="w-1 h-5 bg-brand-orange rounded-full"></span>
+                                <span class="w-1 h-3 bg-brand-blue rounded-full"></span>
+                            </span>                          
+                        </div>
+                        <h2
+                            class="text-2xl sm:text-3xl md:text-4xl font-black text-brand-darkblue uppercase tracking-tight">
+                            GÓC THỰC TẾ CÔNG TRƯỜNG
+                        </h2>
+                        <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                            Với chúng tôi, An toàn và Chất lượng là ưu tiên hàng đầu trong từng hạng mục. Hình ảnh ghi
+                            nhận thực tế tại công trường cùng với quy trình thi công và giám sát kỹ thuật nghiêm ngặt của đội ngũ kỹ sư
+                            trên công trường.
+                        </p>
+                    </div>
+
+                    <!-- Nút điều hướng thủ công (tùy chọn bấm qua lại nhanh) -->
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" id="sitePrevBtn" aria-label="Ảnh trước"
+                            class="w-10 h-10 rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-brand-blue hover:text-white hover:border-brand-blue transition-all flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <button type="button" id="siteNextBtn" aria-label="Ảnh tiếp theo"
+                            class="w-10 h-10 rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-brand-blue hover:text-white hover:border-brand-blue transition-all flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dải ảnh khổ đứng chạy ngang tràn màn hình (Full-bleed Marquee) -->
+            <div class="site-marquee-wrapper w-full relative">
+                <div id="siteGalleryTrack" class="site-marquee-track">
+                    <!-- Dữ liệu ảnh thực tế sẽ được projects-loader.js tự động nạp vào đây -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal phóng to ảnh công trường khi click -->
+        <div id="siteLightbox" onclick="closeSiteLightbox()"
+            class="fixed inset-0 z-[99999] bg-slate-900/90 backdrop-blur-sm hidden items-center justify-center p-4 cursor-zoom-out">
+            <button type="button" onclick="closeSiteLightbox()"
+                class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 text-white hover:bg-brand-orange transition-colors flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="max-w-3xl max-h-[88vh] flex flex-col items-center" onclick="event.stopPropagation()">
+                <img id="siteLightboxImg" src="" alt="Ảnh công trường"
+                    class="max-h-[78vh] w-auto rounded-xl shadow-2xl object-contain">
+                <p id="siteLightboxCaption" class="mt-3 text-white text-sm font-medium text-center"></p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        //SCRIPT TỰ ĐỘNG CUỘN NAV TAB
+        window.initNavTabs = function () {
+            const container = document.getElementById("navTabsContainer");
+            if (!container) return;
+
+            if (container.dataset.initialized === "true") return;
+            container.dataset.initialized = "true";
+
+            let speed = 0.3;
+            let direction = 1;
+            let isPaused = false;
+            let resumeTimeout;
+            let currentScroll = container.scrollLeft;
+
+            function autoOscillate() {
+                const activeContainer = document.getElementById("navTabsContainer");
+                if (!activeContainer) return;
+
+                if (!isPaused) {
+                    const maxScroll = activeContainer.scrollWidth - activeContainer.clientWidth;
+
+                    if (maxScroll > 0) {
+                        currentScroll += speed * direction;
+
+                        if (currentScroll >= maxScroll) {
+                            currentScroll = maxScroll;
+                            direction = -1;
+                        } else if (currentScroll <= 0) {
+                            currentScroll = 0;
+                            direction = 1;
+                        }
+
+                        activeContainer.scrollLeft = currentScroll;
+                    }
+                }
+                requestAnimationFrame(autoOscillate);
+            }
+
+            function pauseScroll() {
+                isPaused = true;
+                clearTimeout(resumeTimeout);
+            }
+
+            function resumeScroll() {
+                clearTimeout(resumeTimeout);
+                resumeTimeout = setTimeout(() => {
+                    if (container) currentScroll = container.scrollLeft;
+                    isPaused = false;
+                }, 3000);
+            }
+
+            container.addEventListener("touchstart", pauseScroll, { passive: true });
+            container.addEventListener("touchend", resumeScroll, { passive: true });
+            container.addEventListener("mouseenter", pauseScroll);
+            container.addEventListener("mouseleave", resumeScroll);
+
+            container.addEventListener("scroll", () => {
+                if (isPaused) {
+                    currentScroll = container.scrollLeft;
+                }
+            }, { passive: true });
+
+            autoOscillate();
+        };
+
+        window.initNavTabs();
+
+    </script>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="layout.js"></script>
+    <script>
+        loadLayout('projects');
+    </script>
+
+    <!-- SCRIPT TỰ NẠP DỮ LIỆU TỪ FILE JSON -->
+    <script src="assets/js/pv-sqlite.js"></script>
+    <script src="assets/js/projects-loader.js"></script>
+
+</body>
+
+</html>

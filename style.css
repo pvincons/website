@@ -6050,6 +6050,52 @@ main {
   }
 }
 
+/* ==========================================
+22. Trượt vào khi cuộn (PVReveal - layout.js): khung lưới [data-reveal-cards] hoặc khối riêng lẻ [data-reveal="left|right|up"]
+========================================== */
+/* Trạng thái ẩn ban đầu: áp dụng ngay, không chuyển động (tránh nháy). Chuyển động chỉ bật khi thêm .pv-rv-go cùng .is-in */
+.pv-rv {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+.pv-rv.pv-rv-go {
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (min-width: 768px) {
+  .pv-rv.pv-rv-go {
+    transition-delay: var(--pv-rv-delay, 0s);
+  }
+
+  /* Lưới 3 cột: cột 1 từ trái, cột 3 từ phải, cột 2 trượt lên */
+  .pv-rv:nth-child(3n + 1) {
+    transform: translateX(-70px);
+  }
+
+  .pv-rv:nth-child(3n) {
+    transform: translateX(70px);
+  }
+
+  /* Hướng chỉ định riêng (data-reveal) được ưu tiên hơn quy tắc theo cột */
+  .pv-rv.pv-rv--left:nth-child(n) {
+    transform: translateX(-70px);
+  }
+
+  .pv-rv.pv-rv--right:nth-child(n) {
+    transform: translateX(70px);
+  }
+
+  .pv-rv.pv-rv--up:nth-child(n) {
+    transform: translateY(32px);
+  }
+}
+
+.pv-rv.is-in:nth-child(n) {
+  opacity: 1;
+  transform: none;
+}
+
 .selection\:bg-brand-blue *::-moz-selection {
   --tw-bg-opacity: 1;
   background-color: rgb(30 104 168 / var(--tw-bg-opacity, 1));

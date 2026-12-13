@@ -684,6 +684,84 @@ const PVSidebar = (function () {
 window.PVSidebar = PVSidebar;
 
 // ==========================================
+// HIỆU ỨNG THẺ TRƯỢT VÀO KHI CUỘN (DÙNG CHUNG)
+// ==========================================
+// Cách dùng: thêm thuộc tính data-reveal-cards vào khung lưới chứa các thẻ (thẻ là con trực tiếp của khung):
+//     <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-reveal-cards></div>
+// Thẻ do JS nạp sau (projects-loader.js, news-loader.js...) cũng được tự bắt nhờ MutationObserver.
+// Desktop (>=768px, lưới 3 cột): thẻ cột 1 trượt từ trái, cột 3 từ phải, cột 2 trượt lên; mobile: trượt lên.
+// Khối riêng lẻ: data-reveal="left|right|up" [data-reveal-delay="0.12" (giây)] - vd: <div data-reveal="left">.
+// CSS ở style.css mục 22. Vùng chứa phần tử trượt nên có overflow-x-clip (hoặc <body> có overflow-x-hidden)
+// để không sinh thanh cuộn ngang trong lúc trượt.
+const PVReveal = (function () {
+    const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let io = null;
+
+    function getObserver() {
+        if (io || !('IntersectionObserver' in window)) return io;
+        io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                io.unobserve(el);
+                el.classList.add('pv-rv-go', 'is-in');   // bật chuyển động rồi mới hiện (trạng thái ẩn ban đầu không có chuyển động)
+                // Xong hiệu ứng thì gỡ class để thẻ trở lại đúng style/hover gốc của nó
+                setTimeout(function () {
+                    el.classList.remove('pv-rv', 'pv-rv-go', 'pv-rv--left', 'pv-rv--right', 'pv-rv--up', 'is-in');
+                    el.style.removeProperty('--pv-rv-delay');
+                }, 1500);
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        return io;
+    }
+
+    function arm(card, index, delay) {
+        if (!card || card.nodeType !== 1 || card.dataset.pvRv) return;
+        card.dataset.pvRv = '1';
+        const observer = getObserver();
+        if (!observer || REDUCED) return;   // trình duyệt cũ / chọn giảm chuyển động: hiện thẻ ngay, không hiệu ứng
+        card.style.setProperty('--pv-rv-delay', (delay != null ? delay : (index % 3) * 0.12) + 's');
+        // Áp dụng trạng thái ẩn ngay (không chuyển động, kể cả khi thẻ có transition riêng như .philosophy-card) để không bị nháy
+        card.style.transition = 'none';
+        card.classList.add('pv-rv');
+        void card.offsetWidth;                       // chốt trạng thái ẩn
+        card.style.removeProperty('transition');
+        observer.observe(card);
+    }
+
+    function watch(container) {
+        if (!container || container.dataset.pvRvWatch) return;
+        container.dataset.pvRvWatch = '1';
+        Array.prototype.forEach.call(container.children, arm);
+        new MutationObserver(function (mutations) {
+            mutations.forEach(function (m) {
+                m.addedNodes.forEach(function (node) {
+                    if (node.nodeType === 1) arm(node, Array.prototype.indexOf.call(container.children, node));
+                });
+            });
+        }).observe(container, { childList: true });
+    }
+
+    // Khối riêng lẻ có data-reveal="left|right|up"
+    function initSingles() {
+        document.querySelectorAll('[data-reveal]').forEach(function (el) {
+            if (el.dataset.pvRv) return;
+            const dir = el.dataset.reveal;
+            if (dir === 'left' || dir === 'right' || dir === 'up') el.classList.add('pv-rv--' + dir);
+            arm(el, 0, parseFloat(el.dataset.revealDelay) || 0);
+        });
+    }
+
+    function init() {
+        document.querySelectorAll('[data-reveal-cards]').forEach(watch);
+        initSingles();
+    }
+
+    return { init: init, watch: watch };
+})();
+window.PVReveal = PVReveal;
+
+// ==========================================
 // KHỞI TẠO TỰ ĐỘNG KHI TẢI TRANG
 // ==========================================
 document.addEventListener('DOMContentLoaded', function () {
@@ -703,4 +781,5 @@ document.addEventListener('DOMContentLoaded', function () {
     initSmoothScroll();
     initCookieBanner();
     PVSidebar.init();   // dựng sidebar Thông báo mới nhất + Tin mới nhất (nếu trang có [data-latest-sidebar])
+    PVReveal.init();    // thẻ/khối trượt vào khi cuộn (nếu trang có [data-reveal-cards] hoặc [data-reveal])
 });
