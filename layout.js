@@ -688,6 +688,7 @@ window.PVSidebar = PVSidebar;
 // ==========================================
 // Cách dùng: thêm thuộc tính data-reveal-cards vào khung lưới chứa các thẻ (thẻ là con trực tiếp của khung):
 //     <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-reveal-cards></div>
+// Danh sách dọc (không phải lưới 3 cột): data-reveal-cards="up" (hoặc "left" / "right") cho mọi thẻ cùng một hướng.
 // Thẻ do JS nạp sau (projects-loader.js, news-loader.js...) cũng được tự bắt nhờ MutationObserver.
 // Desktop (>=768px, lưới 3 cột): thẻ cột 1 trượt từ trái, cột 3 từ phải, cột 2 trượt lên; mobile: trượt lên.
 // Khối riêng lẻ: data-reveal="left|right|up" [data-reveal-delay="0.12" (giây)] - vd: <div data-reveal="left">.
@@ -732,11 +733,18 @@ const PVReveal = (function () {
     function watch(container) {
         if (!container || container.dataset.pvRvWatch) return;
         container.dataset.pvRvWatch = '1';
-        Array.prototype.forEach.call(container.children, arm);
+        const dir = container.dataset.revealCards;   // rỗng = theo cột (lưới 3 cột) | left | right | up = cả danh sách một hướng
+        function armChild(node, index) {
+            if (node.nodeType === 1 && !node.dataset.pvRv && (dir === 'left' || dir === 'right' || dir === 'up')) {
+                node.classList.add('pv-rv--' + dir);
+            }
+            arm(node, index);
+        }
+        Array.prototype.forEach.call(container.children, armChild);
         new MutationObserver(function (mutations) {
             mutations.forEach(function (m) {
                 m.addedNodes.forEach(function (node) {
-                    if (node.nodeType === 1) arm(node, Array.prototype.indexOf.call(container.children, node));
+                    if (node.nodeType === 1) armChild(node, Array.prototype.indexOf.call(container.children, node));
                 });
             });
         }).observe(container, { childList: true });

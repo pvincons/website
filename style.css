@@ -6096,6 +6096,892 @@ main {
   transform: none;
 }
 
+/* ==========================================
+23. Trang Dịch vụ (services.html): bố cục 2 cột kiểu trang tin - cột trái nội dung chính, cột phải ưu đãi / đánh giá / biểu mẫu
+========================================== */
+.svc-page {
+  background: #fff;
+  color: #334155;
+}
+
+.svc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 16px 64px;
+  overflow-x: clip;
+}
+
+.svc-anchor {
+  scroll-margin-top: 150px;
+}
+
+.svc-block {
+  margin-bottom: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.svc-block:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+@media (min-width: 1024px) {
+  .svc-layout {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 0;
+    padding: 36px 24px 72px;
+  }
+
+  .svc-main {
+    padding-right: 36px;
+  }
+
+  .svc-aside {
+    padding-left: 32px;
+    border-left: 1px solid #e5e7eb;
+  }
+}
+
+/* Tiêu đề mục: chữ in hoa, gạch chân nhấn màu đè lên đường kẻ mảnh */
+.svc-head {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.svc-title {
+  display: inline-block;
+  margin: 0 0 -1px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid #1e68a8;
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.svc-lead {
+  max-width: 62ch;
+  margin: 14px 0 0;
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.svc-empty {
+  margin: 0;
+  padding: 18px 0;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+/* Nút dùng chung */
+.svc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 2px;
+  background: #fff;
+  color: #1e68a8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.svc-btn:hover {
+  border-color: #e87e23;
+  color: #e87e23;
+}
+
+.svc-btn--solid {
+  border-color: #1e68a8;
+  background: #1e68a8;
+  color: #fff;
+}
+
+.svc-btn--solid:hover {
+  border-color: #e87e23;
+  background: #e87e23;
+  color: #fff;
+}
+
+.svc-btn--block {
+  width: 100%;
+  padding: 11px 14px;
+}
+
+/* ---- 1. Dịch vụ cốt lõi: hàng ảnh trái - chữ phải ---- */
+.svc-list {
+  margin-top: 8px;
+}
+
+.svc-item {
+  display: flex;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.svc-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.svc-thumb {
+  display: block;
+  flex: 0 0 280px;
+  aspect-ratio: 5 / 3;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.svc-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.svc-item:hover .svc-thumb img {
+  transform: scale(1.05);
+}
+
+.svc-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.svc-kicker {
+  color: #e87e23;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.svc-item h3 {
+  margin: 6px 0 8px;
+  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.svc-item p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.svc-points {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  color: #475569;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.svc-points li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.svc-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e87e23;
+}
+
+.svc-cta {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 14px;
+  color: #1e68a8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.svc-cta:hover {
+  color: #e87e23;
+}
+
+.svc-cta i {
+  margin-left: 4px;
+  font-size: 0.7rem;
+}
+
+@media (max-width: 639px) {
+  .svc-item {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .svc-thumb {
+    flex-basis: auto;
+    width: 100%;
+  }
+}
+
+/* ---- 2. Đơn giá dịch vụ (services-loader.js) ---- */
+.svc-prices {
+  margin-top: 8px;
+}
+
+.svc-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.svc-price:last-child {
+  border-bottom: 0;
+}
+
+.svc-price-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.svc-price-info h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.svc-price-info p {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.svc-price-info p i {
+  margin-right: 6px;
+  color: #e87e23;
+}
+
+.svc-price-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+@media (max-width: 639px) {
+  .svc-price {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .svc-price-actions .svc-btn {
+    flex: 1;
+  }
+}
+
+/* ---- 3. Liên hệ & hỗ trợ ---- */
+.svc-help {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+@media (min-width: 640px) {
+  .svc-help {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.svc-help-card {
+  display: block;
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.svc-help-card:hover {
+  border-color: #1e68a8;
+  background: #f8fafc;
+}
+
+.svc-help-card i {
+  color: #1e68a8;
+  font-size: 1.1rem;
+}
+
+.svc-help-card h3 {
+  margin: 10px 0 4px;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.svc-help-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+/* ---- 4. Câu hỏi thường gặp (thẻ <details>) ---- */
+.svc-faq {
+  margin-top: 8px;
+}
+
+.svc-faq-item {
+  border-bottom: 1px solid #eef0f3;
+}
+
+.svc-faq-item summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.svc-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.svc-faq-item summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: #e87e23;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.svc-faq-item[open] summary::after {
+  content: "\2212";
+}
+
+.svc-faq-item summary:hover {
+  color: #1e68a8;
+}
+
+.svc-faq-item p {
+  margin: 0 0 16px;
+  padding-right: 32px;
+  color: #475569;
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+/* ---- Cột phải: khối + slider dùng chung ---- */
+.svc-side-block {
+  margin-bottom: 36px;
+}
+
+.svc-side-block:last-child {
+  margin-bottom: 0;
+}
+
+.svc-slider {
+  position: relative;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.svc-slider-viewport {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.svc-slider-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+.svc-slider-arrow {
+  position: absolute;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  font-size: 0.8rem;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.svc-slider-arrow:hover {
+  background: #e87e23;
+  color: #fff;
+}
+
+.svc-slider-arrow--prev {
+  left: 0;
+}
+
+.svc-slider-arrow--next {
+  right: 0;
+}
+
+.svc-slider:hover .svc-slider-arrow,
+.svc-slider:focus-within .svc-slider-arrow {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .svc-slider-arrow {
+    opacity: 0.85;
+  }
+}
+
+.svc-slider-dots {
+  position: absolute;
+  right: 0;
+  bottom: 16px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.svc-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: width 0.25s, background-color 0.25s;
+}
+
+.svc-dot.is-active {
+  width: 22px;
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-slider-track {
+    transition: none;
+  }
+}
+
+/* Slide ưu đãi / khuyến mãi / quảng cáo */
+.svc-slide {
+  position: relative;
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  aspect-ratio: 5 / 6;
+  color: #fff;
+}
+
+.svc-slide--plain {
+  background: linear-gradient(135deg, #1e68a8, #0f3a63);
+}
+
+.svc-slide>img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.svc-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 22, 45, 0.93) 8%, rgba(10, 22, 45, 0.5) 55%, rgba(10, 22, 45, 0.12));
+}
+
+.svc-slide-body {
+  position: relative;
+  padding: 24px 22px 48px;
+}
+
+.svc-slide-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  background: #e87e23;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.svc-slide h3 {
+  margin: 12px 0 8px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.svc-slide p {
+  margin: 0 0 16px;
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.svc-slide-btn {
+  display: inline-block;
+  padding: 9px 16px;
+  background: #fff;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.svc-slide-btn:hover {
+  background: #e87e23;
+  color: #fff;
+}
+
+/* Đánh giá khách hàng */
+.svc-rating {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.svc-rating-num {
+  color: #0f172a;
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.svc-rating-count {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+.svc-stars {
+  color: #f59e0b;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.svc-stars .is-off {
+  color: #cbd5e1;
+}
+
+.svc-reviews {
+  margin-bottom: 14px;
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+}
+
+.svc-review {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 18px 18px 6px;
+}
+
+.svc-review blockquote {
+  display: -webkit-box;
+  margin: 10px 0 12px;
+  overflow: hidden;
+  color: #334155;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.svc-review figcaption b {
+  display: block;
+  color: #0f172a;
+  font-size: 0.85rem;
+}
+
+.svc-review figcaption small {
+  display: block;
+  margin-top: 2px;
+  color: #64748b;
+  font-size: 0.72rem;
+}
+
+.svc-reviews .svc-slider-dots {
+  position: static;
+  padding: 14px 0;
+}
+
+.svc-reviews .svc-dot {
+  background: #cbd5e1;
+}
+
+.svc-reviews .svc-dot.is-active {
+  background: #e87e23;
+}
+
+/* Biểu mẫu & tài liệu */
+.svc-filter {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 8px;
+}
+
+.svc-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 2px;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.svc-input:focus {
+  border-color: #1e68a8;
+  outline: 0;
+}
+
+.svc-docs {
+  display: flex;
+  flex-direction: column;
+}
+
+.svc-doc {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eef0f3;
+  color: inherit;
+  text-decoration: none;
+}
+
+.svc-doc:last-child {
+  border-bottom: 0;
+}
+
+.svc-doc-icon {
+  display: flex;
+  flex: 0 0 34px;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  background: #f1f5f9;
+  color: #e87e23;
+  font-size: 0.95rem;
+}
+
+.svc-doc-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.svc-doc-text b {
+  display: block;
+  color: #0f172a;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  transition: color 0.2s;
+}
+
+.svc-doc-text small {
+  display: block;
+  margin-top: 2px;
+  color: #64748b;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.svc-doc-tag {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 1px 6px;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 0.62rem;
+}
+
+.svc-doc-go {
+  flex: 0 0 auto;
+  align-self: center;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  transition: color 0.2s;
+}
+
+.svc-doc:hover .svc-doc-text b,
+.svc-doc:hover .svc-doc-go {
+  color: #1e68a8;
+}
+
+/* Cửa sổ gửi đánh giá */
+.svc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.svc-modal.is-open {
+  display: flex;
+}
+
+.svc-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 448px;
+  margin: auto;
+  padding: 24px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+}
+
+.svc-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  border: 0;
+  background: none;
+  color: #94a3b8;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.svc-modal-close:hover {
+  color: #475569;
+}
+
+.svc-modal-card h3 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.svc-modal-card>p {
+  margin: 0 0 16px;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.svc-field {
+  margin-bottom: 14px;
+}
+
+.svc-field label,
+.svc-field legend {
+  display: block;
+  margin-bottom: 4px;
+  padding: 0;
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.svc-field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.svc-rate {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.svc-rate-stars {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.svc-rate-stars input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.svc-rate-stars label {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.svc-rate-stars input:checked~label,
+.svc-rate-stars label:hover,
+.svc-rate-stars label:hover~label {
+  color: #f59e0b;
+}
+
+.svc-rate-stars input:focus-visible+label {
+  outline: 2px solid #1e68a8;
+  outline-offset: 2px;
+}
+
+/* Bổ sung utility Tailwind còn thiếu trong bản biên dịch: cửa sổ báo giá (services.html) cần z-index này để nằm trên thanh tab dính */
+.z-\[50\] {
+  z-index: 50;
+}
+
 .selection\:bg-brand-blue *::-moz-selection {
   --tw-bg-opacity: 1;
   background-color: rgb(30 104 168 / var(--tw-bg-opacity, 1));
