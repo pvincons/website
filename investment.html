@@ -17,6 +17,9 @@
     <link rel="preload" href="assets/fonts/Inter_18pt-Bold.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="assets/fonts/Oswald-Bold.ttf" as="font" type="font/ttf" crossorigin>
 
+    <!-- Thư viện Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+
     <!-- Thư viện Icon Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -111,8 +114,8 @@
         <section class="relative w-full">
             <div
                 class="relative w-full h-[20vh] min-h-[200px] md:h-[40vh] md:min-h-[400px] bg-slate-800 flex items-center justify-center overflow-hidden">
-                <img src="https://i.pinimg.com/736x/e1/60/6a/e1606a0c5d252b8658a741ab38312868.jpg?q=100&w=1920&auto=format&fit=crop" alt="Quan Hệ Đầu Tư"
-                    class="absolute inset-0 w-full h-full object-cover opacity-50 animate-bg-pan">
+                <img src="https://i.pinimg.com/736x/e1/60/6a/e1606a0c5d252b8658a741ab38312868.jpg?q=100&w=1920&auto=format&fit=crop"
+                    alt="Quan Hệ Đầu Tư" class="absolute inset-0 w-full h-full object-cover opacity-50 animate-bg-pan">
                 <div class="relative z-10 text-center px-4">
                     <h1
                         class="text-2xl sm:text-3xl md:text-4xl font-black text-white uppercase tracking-wider drop-shadow-md">
@@ -128,13 +131,13 @@
             <div id="navTabsContainer"
                 class="vnx-container flex items-center gap-3 sm:gap-5 overflow-x-auto whitespace-nowrap text-xs sm:text-sm font-normal 
                 uppercase justify-start sm:justify-center [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-               
-                <a href="#dieu-le"
-                    class="text-brand-orange transition-colors py-0.5 shrink-0">ĐIỀU LỆ CÔNG
+
+                <a href="#dieu-le" class="text-brand-orange transition-colors py-0.5 shrink-0">ĐIỀU LỆ CÔNG
                     TY</a>
                 <span class="text-slate-300 font-normal shrink-0">/</span>
 
-                 <a href="#doanh-nghiep" class="text-slate-600 hover:text-brand-orange transition-colors py-0.5 shrink-0">QUẢN TRỊ CÔNG
+                <a href="#doanh-nghiep"
+                    class="text-slate-600 hover:text-brand-orange transition-colors py-0.5 shrink-0">QUẢN TRỊ CÔNG
                     TY</a>
                 <span class="text-slate-300 font-normal shrink-0">/</span>
 
@@ -145,7 +148,7 @@
 
                 <a href="#thong-tin-co-dong"
                     class="text-slate-600 hover:text-brand-orange transition-colors py-0.5 shrink-0">THÔNG TIN CỔ ĐÔNG
-                    </a>
+                </a>
             </div>
         </nav>
 
@@ -160,13 +163,15 @@
                         <!-- 1. ĐIỀU LỆ CÔNG TY -->
                         <article id="dieu-le" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16">
                             <div class="flex items-center justify-between mb-6 sm:mb-8 pb-3 border-b border-slate-200">
-                                <span class="text-brand-blue font-bold text-xs sm:text-sm tracking-widest uppercase">
+                                <span style="font-family: 'Merriweather', Georgia, serif;"
+                                    class="text-brand-blue font-bold text-base sm:text-xl tracking-wide uppercase">
                                     Điều lệ công ty
                                 </span>
                             </div>
 
                             <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                                Điều lệ Công ty quy định nguyên tắc tổ chức, hoạt động, quyền và nghĩa vụ của thành viên/cổ đông.
+                                Điều lệ Công ty quy định nguyên tắc tổ chức, hoạt động, quyền và nghĩa vụ của thành
+                                viên/cổ đông.
                             </p>
 
                             <div class="divide-y divide-slate-200 border-t border-b border-slate-200">
@@ -174,7 +179,7 @@
                                     <div class="flex items-center gap-3 min-w-0">
                                         <i class="fa-regular fa-file-lines text-brand-blue text-lg shrink-0"></i>
                                         <span class="text-sm font-normal text-slate-800">
-                                            Điều lệ Công ty PV INCONS (Rev 2.0)
+                                            Điều lệ Công ty PV INCONS (Sửa đổi lần 1)
                                         </span>
                                     </div>
                                     <a href="/storage/investment/DIEU_LE_CONG_TY_TNHH_THUONG_MAI_VA_XAY_DUNG_PV_INCONS_Rev2.0.pdf"
@@ -186,7 +191,8 @@
                                 </div>
                             </div>
 
-                            <div class="mt-6 pt-3 border-t border-slate-200 flex items-center justify-end gap-2 text-xs text-slate-400">
+                            <div
+                                class="mt-6 pt-3 border-t border-slate-200 flex items-center justify-end gap-2 text-xs text-slate-400">
                                 <span>Chia sẻ:</span>
                                 <a href="#dieu-le" aria-label="Chia sẻ Điều lệ"
                                     class="w-6 h-6 inline-flex items-center justify-center rounded bg-slate-100 hover:bg-brand-blue hover:text-white text-slate-600 transition-colors">
@@ -198,13 +204,15 @@
                         <!-- 2. QUẢN TRỊ CÔNG TY -->
                         <article id="doanh-nghiep" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16">
                             <div class="flex items-center justify-between mb-6 sm:mb-8 pb-3 border-b border-slate-200">
-                                <span class="text-brand-blue font-bold text-xs sm:text-sm tracking-widest uppercase">
+                                <span style="font-family: 'Merriweather', Georgia, serif;"
+                                    class="text-brand-blue font-bold text-base sm:text-xl tracking-wide uppercase">
                                     Quản trị công ty
                                 </span>
                             </div>
 
                             <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                                Hệ thống quy chế quản trị, cơ chế vận hành Hội đồng Quản trị và chuẩn mực hoạt động của công ty.
+                                Hệ thống quy chế quản trị, cơ chế vận hành Hội đồng Quản trị và chuẩn mực hoạt động của
+                                công ty.
                             </p>
 
                             <div class="divide-y divide-slate-200 border-t border-b border-slate-200">
@@ -254,7 +262,8 @@
                                 </div>
                             </div>
 
-                            <div class="mt-6 pt-3 border-t border-slate-200 flex items-center justify-end gap-2 text-xs text-slate-400">
+                            <div
+                                class="mt-6 pt-3 border-t border-slate-200 flex items-center justify-end gap-2 text-xs text-slate-400">
                                 <span>Chia sẻ:</span>
                                 <a href="#doanh-nghiep" aria-label="Chia sẻ Quản trị công ty"
                                     class="w-6 h-6 inline-flex items-center justify-center rounded bg-slate-100 hover:bg-brand-blue hover:text-white text-slate-600 transition-colors">
@@ -266,17 +275,20 @@
                         <!-- 3. KẾT QUẢ KINH DOANH / BÁO CÁO TÀI CHÍNH -->
                         <article id="ket-qua-kinh-doanh" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16">
                             <div class="flex items-center justify-between mb-6 sm:mb-8 pb-3 border-b border-slate-200">
-                                <span class="text-brand-blue font-bold text-xs sm:text-sm tracking-widest uppercase">
+                               <span style="font-family: 'Merriweather', Georgia, serif;"
+                                    class="text-brand-blue font-bold text-base sm:text-xl tracking-wide uppercase">
                                     Kết quả kinh doanh
                                 </span>
                             </div>
 
                             <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                                Hệ thống báo cáo tài chính định kỳ, số liệu hoạt động kinh doanh và phân tích hiệu quả đầu tư.
+                                Hệ thống báo cáo tài chính định kỳ, số liệu hoạt động kinh doanh và phân tích hiệu quả
+                                đầu tư.
                             </p>
 
                             <!-- THANH TÌM KIẾM VÀ LỌC CHO KẾT QUẢ KINH DOANH -->
-                            <div class="mb-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                            <div
+                                class="mb-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
                                 <div class="relative flex-1">
                                     <input type="text" id="search-tai-chinh-cong-ty"
                                         placeholder="--- Tìm báo cáo tài chính ---"
@@ -306,7 +318,8 @@
                                 <!-- Dữ liệu từ JSON sẽ được nạp vào đây bởi investment-loader.js -->
                             </div>
 
-                            <div class="mt-6 pt-3 border-t border-slate-200 flex items-center justify-end gap-2 text-xs text-slate-400">
+                            <div
+                                class="mt-6 pt-3 border-t border-slate-200 flex items-center justify-end gap-2 text-xs text-slate-400">
                                 <span>Chia sẻ:</span>
                                 <a href="#ket-qua-kinh-doanh" aria-label="Chia sẻ Báo cáo tài chính"
                                     class="w-6 h-6 inline-flex items-center justify-center rounded bg-slate-100 hover:bg-brand-blue hover:text-white text-slate-600 transition-colors">
@@ -318,17 +331,20 @@
                         <!-- 4. CÔNG BỐ THÔNG TIN / THÔNG TIN CỔ ĐÔNG -->
                         <article id="thong-tin-co-dong" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16">
                             <div class="flex items-center justify-between mb-6 sm:mb-8 pb-3 border-b border-slate-200">
-                                <span class="text-brand-blue font-bold text-xs sm:text-sm tracking-widest uppercase">
+                               <span style="font-family: 'Merriweather', Georgia, serif;"
+                                    class="text-brand-blue font-bold text-base sm:text-xl tracking-wide uppercase">
                                     Thông tin cổ đông
                                 </span>
                             </div>
 
                             <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                                Các nghị quyết Đại hội đồng cổ đông/Hội đồng thành viên và tài liệu công bố thông tin chính thức đến nhà đầu tư.
+                                Các nghị quyết Đại hội đồng cổ đông/Hội đồng thành viên và tài liệu công bố thông tin
+                                chính thức đến nhà đầu tư.
                             </p>
 
                             <!-- THANH TÌM KIẾM VÀ LỌC CHO CÔNG BỐ THÔNG TIN -->
-                            <div class="mb-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                            <div
+                                class="mb-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
                                 <div class="relative flex-1">
                                     <input type="text" id="search-quan-he-co-dong"
                                         placeholder="--- Tìm tài liệu / thông tin ---"
@@ -358,7 +374,8 @@
                                 <!-- Dữ liệu từ JSON sẽ được nạp vào đây bởi investment-loader.js -->
                             </div>
 
-                            <div class="mt-6 pt-3 border-t border-slate-200 flex items-center justify-end gap-2 text-xs text-slate-400">
+                            <div
+                                class="mt-6 pt-3 border-t border-slate-200 flex items-center justify-end gap-2 text-xs text-slate-400">
                                 <span>Chia sẻ:</span>
                                 <a href="#cong-bo-thong-tin" aria-label="Chia sẻ Thông tin cổ đông"
                                     class="w-6 h-6 inline-flex items-center justify-center rounded bg-slate-100 hover:bg-brand-blue hover:text-white text-slate-600 transition-colors">
@@ -379,7 +396,7 @@
     </main>
 
     <script>
-       // SCRIPT TỰ ĐỘNG CUỘN NAV TAB
+        // SCRIPT TỰ ĐỘNG CUỘN NAV TAB
         window.initNavTabs = function () {
             const container = document.getElementById("navTabsContainer");
             if (!container) return;
