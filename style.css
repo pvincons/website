@@ -7751,3 +7751,51 @@ main {
 .\[\&\:\:-webkit-scrollbar\]\:hidden::-webkit-scrollbar {
   display: none;
 }
+
+/* =========================================================
+   TIN TỨC NỔI BẬT TRANG CHỦ: 1 tin lớn + 2 tin phụ + 4 tin hàng dưới
+   ========================================================= */
+#news-container.pv-featured { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 64rem; margin: 0 auto; }
+.pv-featured > :only-child { grid-column: 1 / -1 !important; }
+
+/* Đưa thẻ tin về dạng phẳng, ảnh trên - chữ dưới */
+.pv-featured > * { overflow: visible !important; position: relative; display: flex !important; flex-direction: column !important; align-items: stretch !important; min-width: 0; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; transform: none !important; }
+.pv-featured .news-card-thumb, .pv-featured img { width: 100% !important; height: auto !important; aspect-ratio: 5 / 3; object-fit: cover; flex: none !important; margin: 0 !important; border-radius: 0 !important; overflow: hidden; }
+.pv-featured .news-card-thumb img { height: 100% !important; }
+.pv-featured .news-card-body { width: 100% !important; padding: 10px 0 0 !important; }
+.pv-featured .news-meta-row, .pv-featured .news-mobile-badge, .pv-featured .news-readmore { display: none !important; }
+.pv-featured .news-summary { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 3 !important; overflow: hidden; margin: 6px 0 0 !important; font-size: 0.82rem !important; line-height: 1.55 !important; color: #475569 !important; }
+.pv-featured .news-title { margin: 0 !important; font-size: 0.95rem !important; line-height: 1.55 !important; font-weight: 700 !important; text-transform: none !important; color: #1f2937 !important; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 3 !important; overflow: hidden; }
+.pv-featured > *:hover .news-title { color: #8c6239 !important; }
+
+/* Tin lớn đầu tiên */
+.pv-featured > :first-child .news-title { font-size: 1.15rem !important; }
+.pv-featured > :first-child .news-summary { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2 !important; overflow: hidden; margin: 8px 0 0 !important; font-size: 0.875rem !important; line-height: 1.55 !important; color: #475569 !important; }
+
+/* Điện thoại: tin 2 trở đi thành danh sách ảnh nhỏ - tiêu đề */
+@media (max-width: 767px) {
+  .pv-featured > :not(:first-child):not(:only-child) { flex-direction: row !important; gap: 12px; padding-top: 16px !important; border-top: 1px solid #e5e7eb !important; }
+  .pv-featured > :not(:first-child) .news-card-thumb { width: 120px !important; align-self: flex-start !important; }
+  .pv-featured > :not(:first-child) .news-card-body { flex: 1; padding: 0 !important; }
+  .pv-featured > :not(:first-child) .news-summary { -webkit-line-clamp: 2 !important; }
+}
+
+/* Máy tính bảng / máy tính: lưới 4 cột như VnExpress */
+@media (min-width: 768px) {
+  #news-container.pv-featured { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 0; max-width: calc(64rem + 32px); margin-inline: max(-16px, calc((100% - 64rem) / 2 - 16px)); }
+  .pv-featured > * { padding: 0 16px !important; justify-content: flex-start !important; }
+  .pv-featured > :first-child { grid-column: 1 / span 3; grid-row: 1 / span 2; text-align: center; }
+  .pv-featured > :nth-child(2), .pv-featured > :nth-child(3) { grid-column: 4; }
+  .pv-featured > :first-child .news-title { font-size: 1.5rem !important; padding: 4px 24px 0; }
+  .pv-featured > :first-child .news-summary { padding: 0 32px; }
+
+  /* Đường kẻ dọc giữa các cột */
+  .pv-featured > :nth-child(n+2)::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #e5e7eb; }
+  .pv-featured > :nth-child(4n+4)::before { display: none; }
+
+  /* Đường kẻ ngang: giữa 2 tin phụ và trên mỗi hàng dưới */
+  .pv-featured > :nth-child(n+3)::after { content: ""; position: absolute; left: 0; right: 0; top: -11px; height: 1px; background: #e5e7eb; }
+  .pv-featured > :nth-child(3)::after { left: 16px; right: 16px; }
+  .pv-featured > :nth-child(4n+4)::after { left: 16px; }
+  .pv-featured > :nth-child(4n+7)::after { right: 16px; }
+}

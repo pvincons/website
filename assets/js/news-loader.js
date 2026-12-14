@@ -51,15 +51,17 @@ function renderCategoryPage(categoryKey, page) {
     const posts = categoriesData[categoryKey] || [];
     
     // Cắt mảng để lấy đúng số bài cho trang hiện tại
-    const startIndex = (page - 1) * ITEMS_PER_PAGE;
-    const endIndex = startIndex + ITEMS_PER_PAGE;
+    // Khung có data-limit="N": chỉ lấy N tin mới nhất, không phân trang
+    const limit = Number(container.dataset.limit) || 0;
+    const startIndex = limit ? 0 : (page - 1) * ITEMS_PER_PAGE;
+    const endIndex = startIndex + (limit || ITEMS_PER_PAGE);
     const itemsToDisplay = posts.slice(startIndex, endIndex);
 
     // 1. Render danh sách bài viết
     container.innerHTML = itemsToDisplay.map(post => createPostCardHTML(post)).join('');
 
     // 2. Render nút phân trang ngay dưới container
-    renderPaginationControls(categoryKey, container, posts.length, page);
+    if (!limit) renderPaginationControls(categoryKey, container, posts.length, page);
 }
 
 function createPostCardHTML(post) {
