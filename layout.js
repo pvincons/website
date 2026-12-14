@@ -209,6 +209,7 @@ async function loadLayout(pageId) {
         initMobileMenu();
         updateActiveTab(pageId);
         initVisitorCounter();
+        PVReveal.init();   // footer/header được nạp bằng fetch sau DOMContentLoaded nên cần bắt thêm các khối [data-reveal] mới chèn
 
     } catch (error) {
         console.error('Lỗi khi nạp Header/Footer:', error);
@@ -691,7 +692,9 @@ window.PVSidebar = PVSidebar;
 // Danh sách dọc (không phải lưới 3 cột): data-reveal-cards="up" (hoặc "left" / "right") cho mọi thẻ cùng một hướng.
 // Thẻ do JS nạp sau (projects-loader.js, news-loader.js...) cũng được tự bắt nhờ MutationObserver.
 // Desktop (>=768px, lưới 3 cột): thẻ cột 1 trượt từ trái, cột 3 từ phải, cột 2 trượt lên; mobile: trượt lên.
-// Khối riêng lẻ: data-reveal="left|right|up" [data-reveal-delay="0.12" (giây)] - vd: <div data-reveal="left">.
+// Khối riêng lẻ: data-reveal="left|right|up" [data-reveal-delay="0.12" (giây)] [data-reveal-xs] - vd: <div data-reveal="left">.
+// Mặc định trên điện thoại (<768px) mọi khối trượt lên; thêm data-reveal-xs để giữ hướng trái/phải (vùng chứa cần overflow-x-clip).
+// data-reveal-distance="140" đổi quãng trượt ngang (px) trên màn hình từ 768px trở lên.
 // CSS ở style.css mục 22. Vùng chứa phần tử trượt nên có overflow-x-clip (hoặc <body> có overflow-x-hidden)
 // để không sinh thanh cuộn ngang trong lúc trượt.
 const PVReveal = (function () {
@@ -708,11 +711,12 @@ const PVReveal = (function () {
                 el.classList.add('pv-rv-go', 'is-in');   // bật chuyển động rồi mới hiện (trạng thái ẩn ban đầu không có chuyển động)
                 // Xong hiệu ứng thì gỡ class để thẻ trở lại đúng style/hover gốc của nó
                 setTimeout(function () {
-                    el.classList.remove('pv-rv', 'pv-rv-go', 'pv-rv--left', 'pv-rv--right', 'pv-rv--up', 'is-in');
+                    el.classList.remove('pv-rv', 'pv-rv-go', 'pv-rv--left', 'pv-rv--right', 'pv-rv--up', 'pv-rv--xs', 'is-in');
                     el.style.removeProperty('--pv-rv-delay');
+                    el.style.removeProperty('--pv-rv-dx');
                 }, 1500);
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        }, { threshold: 0.12 });   // không đặt rootMargin âm: khối sát đáy trang (vd thanh bản quyền footer) sẽ không bao giờ lọt vào vùng quan sát
         return io;
     }
 
@@ -756,6 +760,9 @@ const PVReveal = (function () {
             if (el.dataset.pvRv) return;
             const dir = el.dataset.reveal;
             if (dir === 'left' || dir === 'right' || dir === 'up') el.classList.add('pv-rv--' + dir);
+            if (el.hasAttribute('data-reveal-xs')) el.classList.add('pv-rv--xs');   // giữ hướng ngang cả trên điện thoại
+            const dist = parseFloat(el.dataset.revealDistance);                      // quãng trượt ngang (px), mặc định 70
+            if (dist > 0) el.style.setProperty('--pv-rv-dx', dist + 'px');
             arm(el, 0, parseFloat(el.dataset.revealDelay) || 0);
         });
     }

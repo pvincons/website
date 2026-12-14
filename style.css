@@ -6079,11 +6079,11 @@ main {
 
   /* Hướng chỉ định riêng (data-reveal) được ưu tiên hơn quy tắc theo cột */
   .pv-rv.pv-rv--left:nth-child(n) {
-    transform: translateX(-70px);
+    transform: translateX(calc(var(--pv-rv-dx, 70px) * -1));
   }
 
   .pv-rv.pv-rv--right:nth-child(n) {
-    transform: translateX(70px);
+    transform: translateX(var(--pv-rv-dx, 70px));
   }
 
   .pv-rv.pv-rv--up:nth-child(n) {
@@ -6094,6 +6094,22 @@ main {
 .pv-rv.is-in:nth-child(n) {
   opacity: 1;
   transform: none;
+}
+
+/* data-reveal-xs: giữ hướng ngang cả trên điện thoại (vùng chứa cần overflow-x-clip để không sinh thanh cuộn ngang) */
+@media (max-width: 767px) {
+  .pv-rv.pv-rv--xs.pv-rv--left:nth-child(n) {
+    transform: translateX(-48px);
+  }
+
+  .pv-rv.pv-rv--xs.pv-rv--right:nth-child(n) {
+    transform: translateX(48px);
+  }
+
+  .pv-rv.pv-rv--xs.is-in:nth-child(n) {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ==========================================
@@ -6124,7 +6140,7 @@ main {
 }
 
 .svc-anchor {
-  scroll-margin-top: 135px;
+  scroll-margin-top: 150px;
 }
 
 .svc-block {
