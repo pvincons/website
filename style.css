@@ -6060,7 +6060,7 @@ main {
 }
 
 .pv-rv.pv-rv-go {
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: opacity var(--pv-rv-dur, 0.7s) ease, transform var(--pv-rv-dur, 0.7s) cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 @media (min-width: 768px) {

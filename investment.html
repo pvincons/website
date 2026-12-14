@@ -153,7 +153,7 @@
         </nav>
 
         <!-- BỐ CỤC CHÍNH 2 CỘT CHIỀU NGANG RỘNG KIỂU VNEXPRESS -->
-        <section class="vnx-fullbleed py-10 sm:py-14 bg-white">
+        <section class="vnx-fullbleed overflow-x-clip py-10 sm:py-14 bg-white">
             <div class="vnx-container">
                 <div class="vnx-main-layout">
 
@@ -162,7 +162,7 @@
 
                         <!-- 1. ĐIỀU LỆ CÔNG TY -->
                         <article id="dieu-le" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16">
-                            <div class="flex items-center justify-between mb-6 sm:mb-8 pb-3 border-b border-slate-200">
+                            <div class="flex items-center justify-between mb-6 sm:mb-8 pb-3 border-b border-slate-200" data-reveal="up">
                                 <span style="font-family: 'Merriweather', Georgia, serif;"
                                     class="text-brand-blue font-bold text-base sm:text-xl tracking-wide uppercase">
                                     Điều lệ công ty
@@ -174,7 +174,7 @@
                                 viên/cổ đông.
                             </p>
 
-                            <div class="divide-y divide-slate-200 border-t border-b border-slate-200">
+                            <div class="divide-y divide-slate-200 border-t border-b border-slate-200" data-reveal-cards="up">
                                 <div class="flc-doc-row">
                                     <div class="flex items-center gap-3 min-w-0">
                                         <i class="fa-regular fa-file-lines text-brand-blue text-lg shrink-0"></i>
@@ -203,7 +203,7 @@
 
                         <!-- 2. QUẢN TRỊ CÔNG TY -->
                         <article id="doanh-nghiep" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16">
-                            <div class="flex items-center justify-between mb-6 sm:mb-8 pb-3 border-b border-slate-200">
+                            <div class="flex items-center justify-between mb-6 sm:mb-8 pb-3 border-b border-slate-200" data-reveal="up">
                                 <span style="font-family: 'Merriweather', Georgia, serif;"
                                     class="text-brand-blue font-bold text-base sm:text-xl tracking-wide uppercase">
                                     Quản trị công ty
@@ -215,7 +215,7 @@
                                 công ty.
                             </p>
 
-                            <div class="divide-y divide-slate-200 border-t border-b border-slate-200">
+                            <div class="divide-y divide-slate-200 border-t border-b border-slate-200" data-reveal-cards="up">
                                 <div class="flc-doc-row">
                                     <div class="flex items-center gap-3 min-w-0">
                                         <i class="fa-regular fa-file-lines text-brand-blue text-lg shrink-0"></i>
@@ -274,7 +274,7 @@
 
                         <!-- 3. KẾT QUẢ KINH DOANH / BÁO CÁO TÀI CHÍNH -->
                         <article id="ket-qua-kinh-doanh" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16">
-                            <div class="flex items-center justify-between mb-6 sm:mb-8 pb-3 border-b border-slate-200">
+                            <div class="flex items-center justify-between mb-6 sm:mb-8 pb-3 border-b border-slate-200" data-reveal="up">
                                <span style="font-family: 'Merriweather', Georgia, serif;"
                                     class="text-brand-blue font-bold text-base sm:text-xl tracking-wide uppercase">
                                     Kết quả kinh doanh
@@ -288,7 +288,7 @@
 
                             <!-- THANH TÌM KIẾM VÀ LỌC CHO KẾT QUẢ KINH DOANH -->
                             <div
-                                class="mb-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                                class="mb-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between" data-reveal="up">
                                 <div class="relative flex-1">
                                     <input type="text" id="search-tai-chinh-cong-ty"
                                         placeholder="--- Tìm báo cáo tài chính ---"
@@ -306,14 +306,14 @@
                             </div>
 
                             <!-- TIÊU ĐỀ 4 CỘT -->
-                            <div class="flc-doc-header-4col">
+                            <div class="flc-doc-header-4col" data-reveal="up">
                                 <div>Tên tài liệu</div>
                                 <div>Ngày phát hành</div>
                                 <div>Danh mục</div>
                             </div>
 
                             <!-- KHU VỰC RENDER DỮ LIỆU BÁO CÁO TÀI CHÍNH TỪ JSON -->
-                            <div data-category="tai-chinh-cong-ty"
+                            <div data-category="tai-chinh-cong-ty" data-reveal="up" data-reveal-delay="0.12"
                                 class="flc-dynamic-list divide-y divide-slate-200 border-t border-b border-slate-200">
                                 <!-- Dữ liệu từ JSON sẽ được nạp vào đây bởi investment-loader.js -->
                             </div>
@@ -330,7 +330,7 @@
 
                         <!-- 4. CÔNG BỐ THÔNG TIN / THÔNG TIN CỔ ĐÔNG -->
                         <article id="thong-tin-co-dong" class="scroll-mt-[100px] sm:scroll-mt-30 py-8 sm:py-16">
-                            <div class="flex items-center justify-between mb-6 sm:mb-8 pb-3 border-b border-slate-200">
+                            <div class="flex items-center justify-between mb-6 sm:mb-8 pb-3 border-b border-slate-200" data-reveal="up">
                                <span style="font-family: 'Merriweather', Georgia, serif;"
                                     class="text-brand-blue font-bold text-base sm:text-xl tracking-wide uppercase">
                                     Thông tin cổ đông
@@ -344,7 +344,7 @@
 
                             <!-- THANH TÌM KIẾM VÀ LỌC CHO CÔNG BỐ THÔNG TIN -->
                             <div
-                                class="mb-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                                class="mb-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between" data-reveal="up">
                                 <div class="relative flex-1">
                                     <input type="text" id="search-quan-he-co-dong"
                                         placeholder="--- Tìm tài liệu / thông tin ---"
@@ -362,14 +362,14 @@
                             </div>
 
                             <!-- TIÊU ĐỀ 4 CỘT -->
-                            <div class="flc-doc-header-4col">
+                            <div class="flc-doc-header-4col" data-reveal="up">
                                 <div>Tên tài liệu</div>
                                 <div>Ngày phát hành</div>
                                 <div>Danh mục</div>
                             </div>
 
                             <!-- KHU VỰC RENDER DỮ LIỆU THÔNG TIN CỔ ĐÔNG TỪ JSON -->
-                            <div data-category="quan-he-co-dong"
+                            <div data-category="quan-he-co-dong" data-reveal="up" data-reveal-delay="0.12"
                                 class="flc-dynamic-list divide-y divide-slate-200 border-t border-b border-slate-200">
                                 <!-- Dữ liệu từ JSON sẽ được nạp vào đây bởi investment-loader.js -->
                             </div>
@@ -387,7 +387,7 @@
                     </div>
 
                     <!-- CỘT PHẢI: Thông báo mới nhất + Tin mới nhất (layout.js tự dựng và nạp dữ liệu từ website.db) -->
-                    <aside id="latestSidebar" class="vnx-sidebar-col w-full space-y-8" data-latest-sidebar
+                    <aside id="latestSidebar" class="vnx-sidebar-col w-full space-y-8" data-latest-sidebar data-reveal="right"
                         aria-label="Thông báo và tin mới nhất"></aside>
 
                 </div>

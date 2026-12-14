@@ -694,7 +694,7 @@ window.PVSidebar = PVSidebar;
 // Desktop (>=768px, lưới 3 cột): thẻ cột 1 trượt từ trái, cột 3 từ phải, cột 2 trượt lên; mobile: trượt lên.
 // Khối riêng lẻ: data-reveal="left|right|up" [data-reveal-delay="0.12" (giây)] [data-reveal-xs] - vd: <div data-reveal="left">.
 // Mặc định trên điện thoại (<768px) mọi khối trượt lên; thêm data-reveal-xs để giữ hướng trái/phải (vùng chứa cần overflow-x-clip).
-// data-reveal-distance="140" đổi quãng trượt ngang (px) trên màn hình từ 768px trở lên.
+// data-reveal-distance="140" đổi quãng trượt ngang (px) trên màn hình từ 768px trở lên; data-reveal-duration="1.5" đổi thời lượng (giây).
 // CSS ở style.css mục 22. Vùng chứa phần tử trượt nên có overflow-x-clip (hoặc <body> có overflow-x-hidden)
 // để không sinh thanh cuộn ngang trong lúc trượt.
 const PVReveal = (function () {
@@ -709,12 +709,14 @@ const PVReveal = (function () {
                 const el = entry.target;
                 io.unobserve(el);
                 el.classList.add('pv-rv-go', 'is-in');   // bật chuyển động rồi mới hiện (trạng thái ẩn ban đầu không có chuyển động)
-                // Xong hiệu ứng thì gỡ class để thẻ trở lại đúng style/hover gốc của nó
+                // Xong hiệu ứng (trễ + thời lượng) thì gỡ class để thẻ trở lại đúng style/hover gốc của nó
+                const wait = (parseFloat(el.style.getPropertyValue('--pv-rv-delay')) || 0) + (parseFloat(el.style.getPropertyValue('--pv-rv-dur')) || 0.7);
                 setTimeout(function () {
                     el.classList.remove('pv-rv', 'pv-rv-go', 'pv-rv--left', 'pv-rv--right', 'pv-rv--up', 'pv-rv--xs', 'is-in');
                     el.style.removeProperty('--pv-rv-delay');
                     el.style.removeProperty('--pv-rv-dx');
-                }, 1500);
+                    el.style.removeProperty('--pv-rv-dur');
+                }, wait * 1000 + 600);
             });
         }, { threshold: 0.12 });   // không đặt rootMargin âm: khối sát đáy trang (vd thanh bản quyền footer) sẽ không bao giờ lọt vào vùng quan sát
         return io;
@@ -763,6 +765,8 @@ const PVReveal = (function () {
             if (el.hasAttribute('data-reveal-xs')) el.classList.add('pv-rv--xs');   // giữ hướng ngang cả trên điện thoại
             const dist = parseFloat(el.dataset.revealDistance);                      // quãng trượt ngang (px), mặc định 70
             if (dist > 0) el.style.setProperty('--pv-rv-dx', dist + 'px');
+            const dur = parseFloat(el.dataset.revealDuration);                       // thời lượng trượt (giây), mặc định 0.7
+            if (dur > 0) el.style.setProperty('--pv-rv-dur', dur + 's');
             arm(el, 0, parseFloat(el.dataset.revealDelay) || 0);
         });
     }
