@@ -1,66 +1,81 @@
 document.addEventListener('DOMContentLoaded', async () => {
-    const container = document.querySelector('#co-hoi-nghe-nghiep .grid');
+    const list = document.getElementById('hr-jobs-list');
+    if (!list) return;
 
-    if (!container) return;
+    const form = document.getElementById('hr-search');
+    const keyword = document.getElementById('hr-keyword');
+    const typeSelect = document.getElementById('hr-type');
+    const locationSelect = document.getElementById('hr-location');
+    const EMAIL = 'workspace.pvi@gmail.com';
+    let jobs = [];
+
+    const note = (text) => list.innerHTML = `<tr><td colspan="4">${text}</td></tr>`;
+
+    const renderRow = (job, i) => {
+        const link = job.applyLink && job.applyLink !== '#'
+            ? job.applyLink
+            : `mailto:${EMAIL}?subject=${encodeURIComponent('Ứng tuyển: ' + job.title)}`;
+        const details = [['Hạn nộp', job.deadline], ['Mức lương', job.salary], ['Số lượng', job.quantity], ['Yêu cầu', job.requirement]]
+            .filter(([, value]) => value)
+            .map(([label, value]) => `<div><strong>${label}:</strong> ${value}</div>`)
+            .join('');
+
+        return `
+            <tr class="hr-item">
+                <td class="hr-no">${i + 1}</td>
+                <td><button type="button" class="hr-pos" aria-expanded="false">${job.title}</button></td>
+                <td>${job.type || ''}</td>
+                <td>${job.location || ''}</td>
+            </tr>
+            <tr class="hr-detail" hidden>
+                <td colspan="4">${details}<a href="${link}" class="hr-btn">Ứng tuyển ngay</a></td>
+            </tr>`;
+    };
+
+    // Tìm không phân biệt hoa thường và dấu tiếng Việt
+    const plain = (text) => String(text || '').toLowerCase().normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+
+    const render = () => {
+        const shown = jobs.filter(job =>
+            plain(job.title).includes(plain(keyword.value.trim())) &&
+            (!typeSelect.value || job.type === typeSelect.value) &&
+            (!locationSelect.value || job.location === locationSelect.value));
+
+        if (shown.length) list.innerHTML = shown.map(renderRow).join('');
+        else note(jobs.length
+            ? 'Không có vị trí phù hợp. Bạn hãy chọn lại bộ lọc.'
+            : 'Hiện chưa có vị trí đang tuyển. Bạn vẫn có thể gửi CV qua email.');
+    };
+
+    const fillOptions = (select, key) => {
+        [...new Set(jobs.map(job => job[key]).filter(Boolean))].sort()
+            .forEach(value => select.add(new Option(value, value)));
+    };
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        render();
+    });
+
+    list.addEventListener('click', (e) => {
+        const button = e.target.closest('.hr-pos');
+        if (!button) return;
+        const row = button.closest('tr');
+        const open = row.classList.toggle('open');
+        row.nextElementSibling.hidden = !open;
+        button.setAttribute('aria-expanded', open);
+    });
 
     try {
         // Dữ liệu nạp từ SQLite: content/website.db (bảng posts_hr)
         const data = await PVDB.getPosts('hr');
-        
-        // Lọc các mục có category 'tuyen-dung'
-        const recruitmentJobs = data.filter(job => job.category === 'tuyen-dung');
-
-        if (recruitmentJobs.length === 0) return;
-
-        // Render badge tương ứng theo loại hình công việc
-        const renderBadge = (type) => {
-            const isIntern = type.includes('Thực tập');
-            const badgeClass = isIntern 
-                ? 'bg-amber-50 text-amber-600 border-amber-100' 
-                : 'bg-blue-50 text-brand-blue border-blue-100';
-
-            return `<span class="px-3 py-1 ${badgeClass} text-xs font-semibold rounded-full border">${type}</span>`;
-        };
-
-        // Template thẻ vị trí tuyển dụng
-        const renderJobCard = (job) => `
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 transition-all shadow-sm hover:shadow-md flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-3">
-                        ${renderBadge(job.type)}
-                        <span class="text-xs text-slate-400">${job.deadline}</span>
-                    </div>
-                    <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2 hover:text-brand-blue transition-colors">
-                        ${job.title}
-                    </h3>
-                    <ul class="text-xs sm:text-sm text-slate-600 space-y-2 mb-4">
-                        <li class="flex items-center gap-2">
-                            <i class="fa-solid fa-location-dot text-brand-orange w-4"></i>
-                            <span>${job.location}</span>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <i class="fa-solid fa-money-bill-wave text-brand-orange w-4"></i>
-                            <span>${job.salary}</span>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <i class="fa-solid fa-check-circle text-brand-orange w-4"></i>
-                            <span>${job.requirement}</span>
-                        </li>
-                    </ul>
-                </div>
-                <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
-                    <span class="text-xs text-slate-500">${job.quantity}</span>
-                    <a href="${job.applyLink || '#'}" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-orange transition-colors">
-                        Ứng tuyển ngay <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                    </a>
-                </div>
-            </div>
-        `;
-
-        // Render đồng loạt vào DOM
-        container.innerHTML = recruitmentJobs.map(renderJobCard).join('');
-
+        jobs = data.filter(job => job.category === 'tuyen-dung');
+        fillOptions(typeSelect, 'type');
+        fillOptions(locationSelect, 'location');
+        render();
     } catch (error) {
         console.error('Lỗi quá trình xử lý hr-loader.js:', error);
+        note('Chưa tải được danh sách vị trí. Bạn hãy tải lại trang.');
     }
 });
