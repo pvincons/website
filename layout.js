@@ -236,6 +236,18 @@ function initMobileMenu() {
         });
         window.addEventListener('resize', updateMobileMenuHeight);
         window.addEventListener('scroll', updateMobileMenuHeight, { passive: true });
+
+        // Chạm vào phần nền bị đẩy sang trái (hoặc bất kỳ chỗ nào ngoài menu) -> đóng menu
+        document.addEventListener('click', (e) => {
+            if (mobileMenu.classList.contains('hidden')) return;
+            if (mobileMenu.contains(e.target) || mobileMenuBtn.contains(e.target)) return;
+            mobileMenu.classList.add('hidden');
+            // Chạm vào nền (main/footer) chỉ để đóng menu, không kích hoạt link/nút bên dưới
+            if (e.target.closest('main, footer')) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        }, true);
         mobileMenuBtn._hasListener = true;
     }
 }
