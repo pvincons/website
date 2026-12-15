@@ -59,8 +59,8 @@
     },
     hr: {
       table: 'posts_hr',
-      cols: ['category', 'label', 'categoryLabel', 'date', 'title', 'type', 'deadline',
-        'location', 'salary', 'requirement', 'quantity', 'applyLink']
+      cols: ['category', 'categoryLabel', 'date', 'title', 'deadline',
+        'location', 'salary', 'requirement', 'quantity', 'jobDesc', 'applyLink']   // categoryLabel = lĩnh vực; jobDesc = đường dẫn PDF mô tả công việc (storage)
     }
   };
 
