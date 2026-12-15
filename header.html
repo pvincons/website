@@ -56,6 +56,44 @@
         animation: slideInFromRight 0.25s ease-out forwards;
     }
 
+    /* Menu mobile: cao hết màn hình đến đáy, cuộn được nếu nội dung dài */
+    #mobileMenu {
+        height: calc(100vh - 5rem);
+        height: calc(100dvh - 5rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    /* Ẩn nút gọi/chat nổi khi menu mobile đang mở (chỉ áp dụng dưới breakpoint xl) */
+    @media (max-width: 1279px) {
+        body:has(#mobileMenu:not(.hidden)) .chat-float-btn {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+
+        /* Hiệu ứng đẩy nền: nội dung phía sau trượt sang trái khi menu mở */
+        body > main,
+        body > footer {
+            transition: transform 0.25s ease-out, filter 0.25s ease-out;
+        }
+
+        /* Đẩy nền sang trái đúng bằng độ rộng menu (w-3/4 = 75vw) và làm mờ tối nền */
+        html:has(#mobileMenu:not(.hidden)) body > main,
+        html:has(#mobileMenu:not(.hidden)) body > footer {
+            transform: translateX(-75vw);
+            filter: brightness(0.5); /* chỉnh 0.5: nhỏ hơn = tối hơn */
+        }
+
+        /* Từ md trở lên menu rộng w-1/2 = 50vw */
+        @media (min-width: 768px) {
+            html:has(#mobileMenu:not(.hidden)) body > main,
+            html:has(#mobileMenu:not(.hidden)) body > footer {
+                transform: translateX(-50vw);
+            }
+        }
+    }
+
     /* =========================================================
        BẮT BUỘC: LOGIC HIỂN THỊ CỜ BẰNG CSS ĐỂ ĐẢM BẢO CHÍNH XÁC
        ========================================================= */

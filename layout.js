@@ -216,13 +216,26 @@ async function loadLayout(pageId) {
     }
 }
 
+// Chiều cao menu mobile = từ đáy header đến đáy màn hình
+function updateMobileMenuHeight() {
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (!mobileMenu || mobileMenu.classList.contains('hidden')) return;
+    const header = mobileMenu.closest('header');
+    if (!header) return;
+    const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    mobileMenu.style.height = Math.max(vh - header.getBoundingClientRect().bottom, 0) + 'px';
+}
+
 function initMobileMenu() {
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     if (mobileMenuBtn && mobileMenu && !mobileMenuBtn._hasListener) {
         mobileMenuBtn.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
+            updateMobileMenuHeight();
         });
+        window.addEventListener('resize', updateMobileMenuHeight);
+        window.addEventListener('scroll', updateMobileMenuHeight, { passive: true });
         mobileMenuBtn._hasListener = true;
     }
 }
