@@ -13,19 +13,7 @@
     <link rel="shortcut icon" href="https://pvincons.com/favicon.ico">
     <link rel="apple-touch-icon" href="https://pvincons.com/assets/pic/favicon.png">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        /* Tailwind CDN chỉ bổ sung các class còn thiếu trong style.css.
-           - preflight: false -> không reset lại CSS nền (style.css đã có sẵn), tránh làm lệch header/footer
-           - font-sans = Inter -> khớp với style.css, không bị ghi đè bằng font hệ thống (Segoe UI) */
-        tailwind.config = {
-            corePlugins: { preflight: false },
-            theme: { extend: { fontFamily: { sans: 'Inter, sans-serif' } } }
-        };
-    </script>
-
-    <!-- Preload Font nội bộ (giống news.html) -->
+    <!-- Preload Font nội bộ -->
     <link rel="preload" href="/assets/fonts/Inter_18pt-Regular.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="/assets/fonts/Inter_18pt-Bold.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="/assets/fonts/Oswald-Bold.ttf" as="font" type="font/ttf" crossorigin>
@@ -33,7 +21,7 @@
     <!-- Thư viện Icon Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- File CSS dùng chung (Giữ nguyên style chuẩn của hệ thống) -->
+    <!-- File CSS dùng chung -->
     <link rel="stylesheet" href="/style.css">
 
     <!-- Thẻ Canonical chuẩn SEO -->
@@ -115,94 +103,873 @@
 }
 </script>
     <style>
-        /* Giữ nền trắng cho vùng nội dung (trước đây lấy từ 001.css, file này chỉ dành cho bài viết tin tức) */
+        /* =====================================================
+           TRANG BẢNG GIÁ TƯ VẤN GIÁM SÁT - GIAO DIỆN PHẲNG
+           (đồng bộ ngôn ngữ thiết kế với phap_ly_bds.html)
+           ===================================================== */
+        body {
+            background: #fff;
+            color: #334155;
+        }
+
         main {
             background-color: #fff;
         }
 
-        /* Font chữ dùng chung hệ thống (Inter từ style.css) - đồng bộ với news.html; chỉ giữ lại định dạng tiêu đề */
         main h1,
         main h2,
         main h3 {
-            letter-spacing: 0 !important;
             text-wrap: balance;
         }
 
-        main h1 {
-            font-weight: 700 !important;
-            line-height: 1.5 !important;
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
 
-        main h2 {
-            font-weight: 700 !important;
-            line-height: 1.5 !important;
+        .pl-wrap {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-left: 16px;
+            padding-right: 16px;
         }
 
-        main h3 {
-            font-weight: 600 !important;
-            line-height: 1.4 !important;
+        @media (min-width: 640px) {
+            .pl-wrap {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
         }
 
-        /* Tối ưu giao diện bảng trên điện thoại (< 768px): chuyển thành thẻ xếp dọc, loại bỏ cuộn ngang */
-        @media screen and (max-width: 767px) {
-            .responsive-table {
-                min-width: 100% !important;
+        @media (min-width: 1024px) {
+            .pl-wrap {
+                padding-left: 32px;
+                padding-right: 32px;
+            }
+        }
+
+        /* ---------- Hero phẳng ---------- */
+        .pl-hero {
+            background: #0d3d6b;
+            color: #fff;
+            padding: 24px 0 28px;
+        }
+
+        .pl-crumb {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px 8px;
+            margin-bottom: 18px;
+            color: #bfdbfe;
+            font-size: 0.78rem;
+        }
+
+        .pl-crumb a {
+            color: #bfdbfe;
+            transition: color 0.2s;
+        }
+
+        .pl-crumb a:hover {
+            color: #fff;
+        }
+
+        .pl-crumb i.fa-chevron-right {
+            font-size: 9px;
+        }
+
+        .pl-crumb span {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .pl-h1 {
+            margin: 0 0 14px;
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 800;
+            line-height: 1.45;
+        }
+
+        @media (min-width: 640px) {
+            .pl-h1 {
+                font-size: 1.9rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .pl-h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        .pl-hero-lead {
+            max-width: 1100px;
+            margin: 0 0 22px;
+            color: #dbeafe;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        @media (min-width: 640px) {
+            .pl-hero-lead {
+                font-size: 1rem;
+            }
+        }
+
+        .pl-hero-lead .pl-hot {
+            color: #fbbf24;
+            font-weight: 700;
+        }
+
+        .pl-hero-lead strong {
+            color: #fff;
+        }
+
+        .pl-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: #bfdbfe;
+            font-size: 0.78rem;
+        }
+
+        @media (min-width: 640px) {
+            .pl-meta {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                font-size: 0.85rem;
+            }
+        }
+
+        .pl-meta-left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 20px;
+        }
+
+        .pl-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pl-author img {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            padding: 4px;
+            border-radius: 50%;
+            background: #fff;
+        }
+
+        .pl-author b {
+            display: block;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .pl-author small {
+            display: block;
+            color: #bfdbfe;
+            font-size: 0.72rem;
+        }
+
+        .pl-hero-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .pl-hbtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 2px;
+            background: transparent;
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .pl-hbtn:hover {
+            border-color: #e87e23;
+            background: #e87e23;
+        }
+
+        .pl-meta-right {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 18px;
+        }
+
+        .pl-meta-right i {
+            margin-right: 6px;
+            color: #fbbf24;
+        }
+
+        /* ---------- Thân trang ---------- */
+        .pl-page {
+            padding-top: 28px;
+            padding-bottom: 64px;
+        }
+
+        .pl-block {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .pl-block:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+        .pl-head {
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .pl-title {
+            display: inline-block;
+            max-width: 100%;
+            margin: 0 0 -1px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #1e68a8;
+            color: #0f172a;
+            font-size: 0.95rem;
+            font-weight: 800;
+            line-height: 1.5;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .pl-lead {
+            max-width: 100ch;
+            margin: 14px 0 0;
+            color: #64748b;
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        .pl-hint {
+            display: none;
+            margin: 10px 0 0;
+            color: #1e68a8;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .pl-hint i {
+            margin-right: 6px;
+        }
+
+        @media (max-width: 767px) {
+            .pl-hint {
                 display: block;
             }
+        }
 
-            .responsive-table thead {
-                display: none;
-            }
+        /* ---------- Bảng gói giám sát phẳng ---------- */
+        .pl-table {
+            width: 100%;
+            margin-top: 8px;
+            text-align: left;
+            border-collapse: collapse;
+        }
 
-            .responsive-table tbody {
+        .pl-table thead th {
+            padding: 12px 16px;
+            border-bottom: 2px solid #0f172a;
+            color: #475569;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .pl-table thead th small {
+            display: block;
+            color: #94a3b8;
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        .pl-table tbody tr {
+            border-bottom: 1px solid #eef0f3;
+            transition: background-color 0.2s;
+        }
+
+        .pl-table tbody tr:last-child {
+            border-bottom: 0;
+        }
+
+        .pl-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .pl-table tbody tr.pl-hl {
+            background: #fffaf3;
+            box-shadow: inset 3px 0 0 #e87e23;
+        }
+
+        .pl-table td {
+            padding: 20px 16px;
+            vertical-align: top;
+            color: #475569;
+            font-size: 0.85rem;
+        }
+
+        .pl-table th.pl-w-pkg,
+        .pl-table td.pl-pkg {
+            width: 21%;
+        }
+
+        .pl-table th.pl-w-pct,
+        .pl-table td.price-cell--pct {
+            width: 130px;
+        }
+
+        .pl-table th.pl-w-mo,
+        .pl-table td.price-cell--mo {
+            width: 155px;
+        }
+
+        .pl-pkg p {
+            margin: 0;
+        }
+
+        .pl-pkg p:first-child {
+            color: #0f172a;
+            font-size: 0.92rem;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .service-code {
+            margin-top: 4px !important;
+            color: #94a3b8;
+            font-size: 0.72rem;
+        }
+
+        .price-cell {
+            color: #c76a14;
+            font-size: 1rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .desc-cell p {
+            margin: 0;
+            line-height: 1.65;
+        }
+
+        .desc-cell .pl-cond {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-left: 3px solid #e87e23;
+            background: #fff7ed;
+            color: #92400e;
+            font-size: 0.78rem;
+        }
+
+        .desc-cell .pl-cond strong {
+            color: #78350f;
+        }
+
+        .desc-cell .pl-scope {
+            margin-top: 10px;
+        }
+
+        .desc-cell .pl-scope-title {
+            margin-bottom: 6px;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .desc-cell ul {
+            display: grid;
+            gap: 6px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            line-height: 1.65;
+        }
+
+        .desc-cell li {
+            position: relative;
+            padding-left: 14px;
+        }
+
+        .desc-cell li::before {
+            content: "";
+            position: absolute;
+            top: 0.65em;
+            left: 0;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #e87e23;
+        }
+
+        .desc-cell strong {
+            color: #0f172a;
+        }
+
+        @media screen and (max-width: 767px) {
+
+            .pl-table,
+            .pl-table tbody {
                 display: block;
                 width: 100%;
             }
 
-            .responsive-table tr {
-                display: block;
-                padding: 1rem 1.125rem;
+            .pl-table thead {
+                display: none;
             }
 
-            .responsive-table td {
+            .pl-table tbody tr {
+                display: block;
+                padding: 16px 0;
+            }
+
+            .pl-table td {
                 display: block;
                 width: 100% !important;
                 padding: 0 !important;
                 text-align: left !important;
             }
 
-            .responsive-table td.price-cell {
+            .pl-table td.price-cell {
                 display: inline-flex;
                 align-items: baseline;
                 gap: 0.35rem;
-                margin-top: 0.5rem;
-                margin-bottom: 0.625rem;
-                padding: 0.25rem 0.65rem !important;
-                background-color: #fffbeb;
-                border: 1px solid #fde68a;
-                border-radius: 0.5rem;
-                font-size: 0.95rem;
+                margin: 8px 12px 10px 0;
+                padding: 2px 0 2px 10px !important;
+                width: auto !important;
+                border-left: 3px solid #e87e23;
+                font-size: 0.98rem;
             }
 
-            .responsive-table td.price-cell::after {
+            .pl-table td.price-cell::after {
                 content: attr(data-unit);
+                color: #92400e;
                 font-size: 0.75rem;
                 font-weight: 500;
-                color: #92400e;
             }
 
-            .responsive-table td.desc-cell {
-                padding-top: 0.5rem !important;
+            .pl-table td.desc-cell {
+                padding-top: 10px !important;
                 border-top: 1px dashed #e2e8f0;
-                font-size: 0.85rem;
-                line-height: 1.55;
+                font-size: 0.83rem;
+            }
+
+            .pl-table tbody tr.pl-hl {
+                padding-left: 12px;
             }
         }
 
-        /* ===== In / Xuất PDF khổ A4 (chỉ in phần nội dung trong <main>) =====
-           Mục tiêu: bản in giống giao diện máy tính.
-           Cách làm: bố cục main được dàn như trên màn hình rộng (~1240px) rồi thu nhỏ
-           bằng zoom để vừa khổ A4 (210mm = 794px). */
+        /* ---------- Bảng kiểm chi tiết (60 hạng mục) ---------- */
+        .pl-scroll {
+            position: relative;
+            margin-top: 8px;
+            overflow-x: auto;
+        }
+
+        .pl-check {
+            width: 100%;
+            min-width: 680px;
+            text-align: left;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+
+        .pl-check thead th {
+            padding: 12px;
+            border-bottom: 2px solid #0f172a;
+            background: #fff;
+            color: #475569;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .pl-check thead th small {
+            display: block;
+            color: #94a3b8;
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        .pl-check thead th.pl-col-first {
+            min-width: 250px;
+            text-align: left;
+        }
+
+        .pl-check thead th.pl-col-hot {
+            color: #c76a14;
+            box-shadow: inset 0 3px 0 #e87e23;
+        }
+
+        .pl-check thead th.pl-col-hot small {
+            color: #c76a14;
+        }
+
+        .pl-check tbody tr {
+            border-bottom: 1px solid #eef0f3;
+        }
+
+        .pl-check tbody tr:last-child {
+            border-bottom: 0;
+        }
+
+        .pl-check tbody tr:hover td {
+            background: #f8fafc;
+        }
+
+        .pl-check tbody tr.pl-grp:hover td {
+            background: #f1f5f9;
+        }
+
+        .pl-check td {
+            padding: 14px 12px;
+            background: #fff;
+            color: #64748b;
+            font-size: 0.74rem;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .pl-check td.pl-col-first {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            min-width: 250px;
+            padding-left: 0;
+            border-right: 1px solid #eef0f3;
+            text-align: left;
+        }
+
+        .pl-check td.pl-col-hot {
+            background: #fffaf3;
+        }
+
+        .pl-check tr.pl-grp td {
+            padding-top: 12px;
+            padding-bottom: 12px;
+            background: #f1f5f9;
+            border-top: 1px solid #cbd5e1;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .pl-check tr.pl-grp td.pl-col-first {
+            padding-left: 10px;
+        }
+
+        .pl-check tr.pl-grp td.pl-col-hot {
+            background: #fef3c7;
+        }
+
+        .pl-badge {
+            display: inline-block;
+            margin-right: 8px;
+            padding: 2px 6px;
+            border-radius: 2px;
+            background: #0f172a;
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            vertical-align: middle;
+        }
+
+        .pl-check td p {
+            margin: 0;
+        }
+
+        .pl-check td.pl-col-first p:first-child {
+            color: #0f172a;
+            font-size: 0.84rem;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        .pl-check td.pl-col-first p:last-child {
+            margin-top: 3px;
+            color: #64748b;
+            font-size: 0.72rem;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .pl-check tr.pl-grp td.pl-col-first p:last-child {
+            font-style: italic;
+        }
+
+        .pl-freq-main {
+            color: #0f172a !important;
+            font-size: 0.8rem !important;
+            font-weight: 700 !important;
+        }
+
+        .pl-freq-sub {
+            margin-top: 2px !important;
+            color: #64748b !important;
+            font-size: 0.68rem !important;
+        }
+
+        .pl-check .pl-ok {
+            color: #059669;
+            font-size: 0.9rem;
+        }
+
+        .pl-check .pl-no {
+            color: #cbd5e1;
+        }
+
+        /* ---------- Ghi chú: 2 cột phẳng ---------- */
+        .pl-notes {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 32px;
+        }
+
+        @media (min-width: 768px) {
+            .pl-notes {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0;
+            }
+
+            .pl-notes>div:first-child {
+                padding-right: 32px;
+            }
+
+            .pl-notes>div:last-child {
+                padding-left: 32px;
+                border-left: 1px solid #e5e7eb;
+            }
+        }
+
+        .pl-notes h3 {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 0 0 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5e7eb;
+            color: #0f172a;
+            font-size: 0.92rem;
+            font-weight: 800;
+            line-height: 1.45;
+        }
+
+        .pl-notes h3 i {
+            margin-top: 3px;
+            font-size: 0.95rem;
+        }
+
+        .pl-notes ul {
+            display: grid;
+            gap: 12px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            color: #475569;
+            font-size: 0.83rem;
+            line-height: 1.7;
+        }
+
+        .pl-notes li i {
+            margin-right: 8px;
+            font-size: 0.75rem;
+        }
+
+        .pl-notes strong {
+            color: #0f172a;
+        }
+
+        .pl-notes a {
+            color: #1e68a8;
+            font-weight: 600;
+        }
+
+        .pl-notes a:hover {
+            text-decoration: underline;
+        }
+
+        /* ---------- CTA phẳng ---------- */
+        .pl-cta {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 28px 20px;
+            background: #0d3d6b;
+            color: #fff;
+        }
+
+        @media (min-width: 640px) {
+            .pl-cta {
+                padding: 32px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .pl-cta {
+                flex-direction: row;
+                padding: 36px 40px;
+            }
+        }
+
+        .pl-cta-text {
+            max-width: 720px;
+            text-align: center;
+        }
+
+        @media (min-width: 1024px) {
+            .pl-cta-text {
+                text-align: left;
+            }
+        }
+
+        .pl-cta h2 {
+            margin: 0 0 8px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            line-height: 1.35;
+        }
+
+        @media (min-width: 640px) {
+            .pl-cta h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+        .pl-cta p {
+            margin: 0;
+            color: #bfdbfe;
+            font-size: 0.85rem;
+            line-height: 1.7;
+        }
+
+        .pl-cta-btns {
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            gap: 10px;
+            width: 100%;
+        }
+
+        @media (min-width: 640px) {
+            .pl-cta-btns {
+                flex-direction: row;
+                width: auto;
+            }
+        }
+
+        .pl-cbtn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 2px;
+            background: transparent;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .pl-cbtn:hover {
+            border-color: #e87e23;
+            background: #e87e23;
+        }
+
+        .pl-cbtn i {
+            color: #fbbf24;
+        }
+
+        .pl-cbtn:hover i {
+            color: #fff;
+        }
+
+        .pl-cbtn--solid {
+            border-color: #e87e23;
+            background: #e87e23;
+        }
+
+        .pl-cbtn--solid i {
+            color: #fff;
+        }
+
+        .pl-cbtn--solid:hover {
+            border-color: #c76a14;
+            background: #c76a14;
+        }
+
+        /* ---------- Từ khóa ---------- */
+        .pl-tags {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .pl-tags-label {
+            margin-right: 4px;
+            color: #475569;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .pl-tags-label i {
+            margin-right: 4px;
+            color: #1e68a8;
+        }
+
+        .pl-tags a {
+            padding: 3px 10px;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .pl-tags a:hover {
+            border-color: #1e68a8;
+            color: #1e68a8;
+        }
+
+        /* ---------- In / Xuất PDF A4 ---------- */
         @page {
             size: A4 portrait;
             margin: 12mm 0;
@@ -213,20 +980,21 @@
         }
 
         @media print {
-            html, body {
+
+            html,
+            body {
                 background: #fff !important;
                 width: 210mm;
                 margin: 0 !important;
             }
 
-            /* Giữ nguyên màu nền / gradient khi in */
-            main, main * {
+            main,
+            main * {
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
 
-            /* Ẩn header, footer, chat widget và mọi thứ nằm ngoài <main> */
-            body > *:not(main) {
+            body>*:not(main) {
                 display: none !important;
             }
 
@@ -234,66 +1002,60 @@
                 display: none !important;
             }
 
-            /* Dàn trang như màn hình desktop rồi thu nhỏ vừa A4 */
             main {
                 zoom: 0.64;
                 padding-bottom: 0 !important;
             }
 
-            /* Khoảng đệm hai bên giống bản desktop (lg:px-8) */
-            main > section:first-of-type > .relative,
-            main > div {
+            .pl-wrap {
                 padding-left: 2rem !important;
                 padding-right: 2rem !important;
             }
 
-            /* Khối CTA cuối trang: bố cục ngang như desktop */
-            main > div > section:last-of-type {
-                flex-direction: row !important;
+            .pl-page {
+                padding-bottom: 0 !important;
             }
 
-            main > div > section:last-of-type > div:first-child {
-                text-align: left !important;
-            }
-
-            /* Bỏ đổ bóng, cho nội dung chảy sang trang kế tiếp */
-            main section,
-            main .shadow-sm,
-            main .shadow-xl {
-                box-shadow: none !important;
+            .pl-scroll {
                 overflow: visible !important;
             }
 
-            main .overflow-x-auto {
-                overflow: visible !important;
-            }
-
-            main table {
+            .pl-table,
+            .pl-check {
                 width: 100% !important;
+                min-width: 0 !important;
             }
 
-            /* Không cắt đôi hàng / mục, lặp lại tiêu đề bảng ở trang mới */
-            main thead {
+            .pl-check td.pl-col-first {
+                position: static !important;
+            }
+
+            .pl-table thead,
+            .pl-check thead {
                 display: table-header-group;
             }
 
-            main tr,
-            main li,
-            main .grid > div,
-            main > div > section:last-of-type {
+            .pl-table tr,
+            .pl-check tr,
+            .pl-notes>div,
+            .pl-cta {
                 break-inside: avoid;
                 page-break-inside: avoid;
             }
 
-            main h1, main h2, main h3 {
-                break-after: avoid;
-                page-break-after: avoid;
+            .pl-cta {
+                flex-direction: row !important;
             }
 
-            /* Cột đầu cố định (sticky) không cần khi in */
-            main .sticky {
-                position: static !important;
-                box-shadow: none !important;
+            .pl-cta-text {
+                text-align: left !important;
+            }
+
+            main h1,
+            main h2,
+            main h3 {
+                break-after: avoid;
+                page-break-after: avoid;
             }
         }
     </style>
@@ -305,892 +1067,821 @@
     <div id="header-placeholder"></div>
 
     <!-- Nội dung chính -->
-    <main class="pb-14 md:pb-16">
+    <main>
         <!-- Hero -->
-        <section
-            class="relative bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#1e68a8] text-white pt-8 pb-14 md:py-16 overflow-hidden">
-            <div
-                class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]">
-            </div>
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <nav class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs md:text-sm text-blue-200 mb-4 md:mb-6">
-                    <a href="/" class="hover:text-white transition"><i class="fa-solid fa-house mr-1"></i>Trang chủ</a>
-                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    <a href="/services.html" class="hover:text-white transition">Dịch vụ</a>
-                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    <span class="text-white font-medium">Báo giá giám sát</span>
+        <section class="pl-hero">
+            <div class="pl-wrap">
+                <nav class="pl-crumb">
+                    <a href="/"><i class="fa-solid fa-house" style="margin-right:4px"></i>Trang chủ</a>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <a href="/services.html">Dịch vụ</a>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <span>Báo giá giám sát</span>
                 </nav>
 
                 <div>
-                    <h1 class="max-w-6xl text-xl sm:text-3xl md:text-4xl mb-3 md:mb-4">
+                    <h1 class="pl-h1">
                         BẢNG GIÁ DỊCH VỤ TƯ VẤN GIÁM SÁT CÔNG TRÌNH - THAM KHẢO
                     </h1>
-                    <p class="max-w-6xl text-sm sm:text-lg text-blue-100 leading-relaxed mb-6 md:mb-8 font-light">
+                    <p class="pl-hero-lead">
                         Dịch vụ tư vấn giám sát xây dựng, hiện thực hóa hồ sơ thiết kế với độ chính xác cao và bảo vệ quyền lợi của Chủ đầu tư trước đơn vị thi công. Liên hệ: <span
-                            class="font-bold">0939 751 194</span> để nhận báo giá chính xác và chi tiết theo dự án của
+                            class="pl-hot">0939 751 194</span> để nhận báo giá chính xác và chi tiết theo dự án của
                         bạn.
                     </p>
-                    
-                    <div
-                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pt-4 md:pt-5 border-t border-white/15 text-xs sm:text-sm text-blue-100">
-                        <div class="flex flex-wrap items-center justify-between w-full sm:w-auto gap-x-4 gap-y-3">
-                            <div class="flex items-center space-x-3">
-                                <img src="https://pvincons.com/assets/pic/favicon.png" alt="PV INCONS"
-                                    class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-white p-1 shadow shrink-0">
+
+                    <div class="pl-meta">
+                        <div class="pl-meta-left">
+                            <div class="pl-author">
+                                <img src="https://pvincons.com/assets/pic/favicon.png" alt="PV INCONS">
                                 <div>
-                                    <p class="font-bold text-white">Phòng kinh doanh</p>
-                                    <p class="text-[11px] sm:text-xs text-blue-200">Áp dụng từ ngày 01/06/2026</p>
+                                    <b>Phòng kinh doanh</b>
+                                    <small>Áp dụng từ ngày 01/06/2026</small>
                                 </div>
                             </div>
-                            <div class="no-print flex items-center gap-2 shrink-0">
-                                <button
+                            <div class="no-print pl-hero-btns">
+                                <button type="button"
                                     onclick="navigator.clipboard.writeText(window.location.href); alert('Đã sao chép liên kết chia sẻ!');"
-                                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 transition text-[11px] sm:text-xs font-semibold text-white whitespace-nowrap">
+                                    class="pl-hbtn">
                                     <i class="fa-solid fa-share-nodes"></i>
                                     <span>Chia sẻ link</span>
                                 </button>
                                 <button type="button" onclick="printPricingPage()" title="In hoặc lưu thành PDF khổ A4"
-                                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 transition text-[11px] sm:text-xs font-semibold text-white whitespace-nowrap">
+                                    class="pl-hbtn">
                                     <i class="fa-solid fa-print"></i>
                                     <span>In / Xuất PDF</span>
                                 </button>
                             </div>
                         </div>
-                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm">
-                            <span><i class="fa-regular fa-calendar mr-1.5 text-amber-400"></i>Cập nhật 2026</span>
-                            <span><i class="fa-solid fa-clipboard-check mr-1.5 text-amber-400"></i>Bảng kiểm 60 hạng mục</span>
+                        <div class="pl-meta-right">
+                            <span><i class="fa-regular fa-calendar"></i>Cập nhật 2026</span>
+                            <span><i class="fa-solid fa-clipboard-check"></i>Bảng kiểm 60 hạng mục</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 -mt-6 md:-mt-8 relative z-20 space-y-6 md:space-y-10">
+        <div class="pl-wrap pl-page">
 
             <!-- PHẦN A: BẢNG GIÁ CÁC GÓI GIÁM SÁT -->
-            <section class="bg-white rounded-xl md:rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="p-4 sm:p-6 md:p-8 border-b border-slate-100">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <span
-                            class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-50 text-[#1e68a8] border border-blue-200">
-                            <i class="fa-solid fa-helmet-safety mr-1.5"></i> PHẦN A • SUPERVISION SERVICE PACKAGES
-                        </span>
-                        <span class="text-[11px] sm:text-xs font-medium text-slate-500">Áp dụng từ ngày 01/06/2026</span>
-                    </div>
-                    <h2 class="text-xl sm:text-2xl md:text-3xl text-slate-900">Bảng giá dịch vụ giám sát công trình
-                    </h2>
-                    <p class="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">Giá trọn gói tính theo % giá trị
-                        hợp đồng thi công; giá theo tháng chỉ áp dụng cho công trình có thời gian thi công ngắn hoặc quy
-                        mô đặc thù (xem ghi chú bên dưới).</p>
+            <section class="pl-block">
+                <div class="pl-head">
+                    <h2 class="pl-title">A. Bảng giá dịch vụ giám sát công trình</h2>
                 </div>
+                <p class="pl-lead">Giá trọn gói tính theo % giá trị hợp đồng thi công; giá theo tháng chỉ áp dụng cho công trình có thời gian thi công ngắn hoặc quy mô đặc thù (xem ghi chú bên dưới).</p>
 
-                <div>
-                    <table class="responsive-table w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
-                                <th class="py-3.5 px-6 font-semibold w-64">Gói dịch vụ giám sát</th>
-                                <th class="py-3.5 px-6 font-semibold w-40">Giá trọn gói<br><span
-                                        class="text-[10px] font-normal normal-case text-slate-300">% giá trị hợp đồng
-                                        (**)</span></th>
-                                <th class="py-3.5 px-6 font-semibold w-40">Giá theo tháng<br><span
-                                        class="text-[10px] font-normal normal-case text-slate-300">đ/tháng (*)</span>
-                                </th>
-                                <th class="py-3.5 px-6 font-semibold">Giá trị & phạm vi công việc</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200 text-sm text-slate-700">
-                            <tr class="hover:bg-blue-50/40 transition">
-                                <td class="py-4 px-6">
-                                    <p class="font-bold text-slate-900 text-[15px] md:text-sm">1. Gói Tiêu Chuẩn</p>
-                                    <p class="text-xs text-slate-500 mt-0.5">Standard</p>
-                                </td>
-                                <td class="price-cell mr-2 py-4 px-6 font-bold text-[#D97706] whitespace-nowrap text-base"
-                                    data-unit="giá trị hợp đồng (**)">3,0%</td>
-                                <td class="price-cell py-4 px-6 font-bold text-[#D97706] whitespace-nowrap text-base"
-                                    data-unit="đ/tháng (*)">15.000.000</td>
-                                <td class="desc-cell py-4 px-6">
-                                    <div class="space-y-2.5 text-slate-600">
-                                        <p><strong class="text-slate-900">Giá trị trọng tâm:</strong> Hiện thực hóa hồ
-                                            sơ thiết kế với độ chính xác. Bảo vệ quyền lợi kiến trúc, kỹ thuật của Chủ
-                                            đầu tư trước đơn vị thi công.</p>
-                                        <div>
-                                            <p class="font-semibold text-slate-900">Phạm vi công việc:</p>
-                                            <ul class="list-disc list-inside space-y-1 mt-1">
-                                                <li>Kiểm tra, gửi văn bản thông báo đến chủ đầu tư các công việc đã
-                                                    nghiệm thu.</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-blue-50/40 transition bg-slate-50/50">
-                                <td class="py-4 px-6">
-                                    <p class="font-bold text-slate-900 text-[15px] md:text-sm">2. Gói Chuyên Nghiệp</p>
-                                    <p class="text-xs text-slate-500 mt-0.5">Professional</p>
-                                </td>
-                                <td class="price-cell mr-2 py-4 px-6 font-bold text-[#D97706] whitespace-nowrap text-base"
-                                    data-unit="giá trị hợp đồng (**)">5,0%</td>
-                                <td class="price-cell py-4 px-6 font-bold text-[#D97706] whitespace-nowrap text-base"
-                                    data-unit="đ/tháng (*)">25.000.000</td>
-                                <td class="desc-cell py-4 px-6">
-                                    <div class="space-y-2.5 text-slate-600">
-                                        <p><strong class="text-slate-900">Giá trị trọng tâm:</strong> Hiện thực hóa hồ
-                                            sơ thiết kế với độ chính xác cao. Kiểm soát sự đồng bộ chất lượng, thẩm mỹ,
-                                            kiến trúc, kết cấu và kỹ thuật.</p>
-                                        <div>
-                                            <p class="font-semibold text-slate-900">Phạm vi công việc:</p>
-                                            <ul class="list-disc list-inside space-y-1 mt-1">
-                                                <li>Kiểm tra, gửi văn bản thông báo đến chủ đầu tư các công việc đã
-                                                    nghiệm thu. Yêu cầu nhà thầu báo cáo các bước trung gian.</li>
-                                                <li>Kiểm tra, đôn đốc công tác an toàn lao động và vệ sinh tại công
-                                                    trường.</li>
-                                                <li>Báo cáo tiến độ và hình ảnh qua <strong>Hệ thống CDE</strong> (dữ liệu trung tâm khách hàng trực tuyến) mỗi tuần
-                                                    làm việc.</li>
-                                                <li>Hỗ trợ chủ đầu tư giải quyết các phát sinh tại hiện trường.</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-amber-50/60 transition bg-amber-50/30">
-                                <td class="py-4 px-6">
-                                    <p class="font-bold text-slate-900 text-[15px] md:text-sm"><i
-                                            class="fa-solid fa-crown text-[#D97706] mr-1.5"></i>3. Quản Lý & Giám Sát Toàn
-                                        Diện</p>
-                                    <p class="text-xs text-slate-500 mt-0.5">Premium / BIM base</p>
-                                </td>
-                                <td class="price-cell mr-2 py-4 px-6 font-bold text-[#D97706] whitespace-nowrap text-base"
-                                    data-unit="giá trị hợp đồng (**)">8,0%</td>
-                                <td class="price-cell py-4 px-6 font-bold text-[#D97706] whitespace-nowrap text-base"
-                                    data-unit="đ/tháng (*)">45.000.000</td>
-                                <td class="desc-cell py-4 px-6">
-                                    <div class="space-y-2.5 text-slate-600">
-                                        <p class="text-xs leading-relaxed text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-                                            <i class="fa-solid fa-cube mr-1.5"></i><strong>Điều kiện áp dụng:</strong> Gói
-                                            này chỉ sử dụng cho hồ sơ thiết kế của công ty phát hành hoặc hồ sơ thiết kế
-                                            của công ty khác có sử dụng công nghệ <strong>BIM (Building Information
-                                                Modeling)</strong>, số hóa 3D Coordination trong việc triển khai hồ sơ kỹ
-                                            thuật thi công.</p>
-                                        <p><strong class="text-slate-900">Giá trị trọng tâm:</strong> Hiện thực hóa hồ
-                                            sơ thiết kế với độ chính xác tuyệt đối. Sử dụng công nghệ để kiểm soát
-                                            tuyệt đối sai sót và đảm bảo chất lượng, thẩm mỹ cao cấp nhất.</p>
-                                        <div>
-                                            <p class="font-semibold text-slate-900">Phạm vi công việc:</p>
-                                            <ul class="list-disc list-inside space-y-1 mt-1">
-                                                <li>Kiểm tra, gửi văn bản thông báo đến chủ đầu tư các công việc đã
-                                                    nghiệm thu.</li>
-                                                <li>Kiểm soát công trình bằng <strong>mô hình 3D</strong>, tối ưu hóa
-                                                    bằng công nghệ BIM, phối hợp bản vẽ dựa trên mô hình số hóa 3D
-                                                    Coordination, đảm bảo thi công đúng từng mm so với Hồ sơ thiết kế và
-                                                    bản vẽ Shopdrawing.</li>
-                                                <li>Quản lý tiến độ chặt chẽ, đảm bảo nhà thầu thi công đúng kế hoạch
-                                                    và theo tiến độ hợp đồng.</li>
-                                                <li>Giám sát kỹ việc lắp ghép phối màu đá, gạch ốp, lát đường ron, lắp
-                                                    đặt hệ thống Smart Home.</li>
-                                                <li>Thay mặt chủ nhà nghiệm thu, kiểm soát khối lượng và các chi phí
-                                                    phát sinh trong công trình.</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                <table class="pl-table">
+                    <thead>
+                        <tr>
+                            <th class="pl-w-pkg">Gói dịch vụ giám sát</th>
+                            <th class="pl-w-pct" style="white-space:nowrap">Giá trọn gói<small>% giá trị hợp đồng (**)</small></th>
+                            <th class="pl-w-mo" style="white-space:nowrap">Giá theo tháng<small>đ/tháng (*)</small></th>
+                            <th>Giá trị &amp; phạm vi công việc</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="pl-pkg">
+                                <p>1. Gói Tiêu Chuẩn</p>
+                                <p class="service-code">Standard</p>
+                            </td>
+                            <td class="price-cell price-cell--pct" data-unit="giá trị hợp đồng (**)">3,0%</td>
+                            <td class="price-cell price-cell--mo" data-unit="đ/tháng (*)">15.000.000</td>
+                            <td class="desc-cell">
+                                <p><strong>Giá trị trọng tâm:</strong> Hiện thực hóa hồ sơ thiết kế với độ chính xác. Bảo vệ quyền lợi kiến trúc, kỹ thuật của Chủ đầu tư trước đơn vị thi công.</p>
+                                <div class="pl-scope">
+                                    <p class="pl-scope-title">Phạm vi công việc:</p>
+                                    <ul>
+                                        <li>Kiểm tra, gửi văn bản thông báo đến chủ đầu tư các công việc đã nghiệm thu.</li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="pl-pkg">
+                                <p>2. Gói Chuyên Nghiệp</p>
+                                <p class="service-code">Professional</p>
+                            </td>
+                            <td class="price-cell price-cell--pct" data-unit="giá trị hợp đồng (**)">5,0%</td>
+                            <td class="price-cell price-cell--mo" data-unit="đ/tháng (*)">25.000.000</td>
+                            <td class="desc-cell">
+                                <p><strong>Giá trị trọng tâm:</strong> Hiện thực hóa hồ sơ thiết kế với độ chính xác cao. Kiểm soát sự đồng bộ chất lượng, thẩm mỹ, kiến trúc, kết cấu và kỹ thuật.</p>
+                                <div class="pl-scope">
+                                    <p class="pl-scope-title">Phạm vi công việc:</p>
+                                    <ul>
+                                        <li>Kiểm tra, gửi văn bản thông báo đến chủ đầu tư các công việc đã nghiệm thu. Yêu cầu nhà thầu báo cáo các bước trung gian.</li>
+                                        <li>Kiểm tra, đôn đốc công tác an toàn lao động và vệ sinh tại công trường.</li>
+                                        <li>Báo cáo tiến độ và hình ảnh qua <strong>Hệ thống CDE</strong> (dữ liệu trung tâm khách hàng trực tuyến) mỗi tuần làm việc.</li>
+                                        <li>Hỗ trợ chủ đầu tư giải quyết các phát sinh tại hiện trường.</li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="pl-hl">
+                            <td class="pl-pkg">
+                                <p><i class="fa-solid fa-crown" style="color:#e87e23;margin-right:6px"></i>3. Quản Lý &amp; Giám Sát Toàn Diện</p>
+                                <p class="service-code">Premium / BIM base</p>
+                            </td>
+                            <td class="price-cell price-cell--pct" data-unit="giá trị hợp đồng (**)">8,0%</td>
+                            <td class="price-cell price-cell--mo" data-unit="đ/tháng (*)">45.000.000</td>
+                            <td class="desc-cell">
+                                <p class="pl-cond">
+                                    <i class="fa-solid fa-cube" style="margin-right:6px"></i><strong>Điều kiện áp dụng:</strong> Gói này chỉ sử dụng cho hồ sơ thiết kế của công ty phát hành hoặc hồ sơ thiết kế của công ty khác có sử dụng công nghệ <strong>BIM (Building Information Modeling)</strong>, số hóa 3D Coordination trong việc triển khai hồ sơ kỹ thuật thi công.
+                                </p>
+                                <p><strong>Giá trị trọng tâm:</strong> Hiện thực hóa hồ sơ thiết kế với độ chính xác tuyệt đối. Sử dụng công nghệ để kiểm soát tuyệt đối sai sót và đảm bảo chất lượng, thẩm mỹ cao cấp nhất.</p>
+                                <div class="pl-scope">
+                                    <p class="pl-scope-title">Phạm vi công việc:</p>
+                                    <ul>
+                                        <li>Kiểm tra, gửi văn bản thông báo đến chủ đầu tư các công việc đã nghiệm thu.</li>
+                                        <li>Kiểm soát công trình bằng <strong>mô hình 3D</strong>, tối ưu hóa bằng công nghệ BIM, phối hợp bản vẽ dựa trên mô hình số hóa 3D Coordination, đảm bảo thi công đúng từng mm so với Hồ sơ thiết kế và bản vẽ Shopdrawing.</li>
+                                        <li>Quản lý tiến độ chặt chẽ, đảm bảo nhà thầu thi công đúng kế hoạch và theo tiến độ hợp đồng.</li>
+                                        <li>Giám sát kỹ việc lắp ghép phối màu đá, gạch ốp, lát đường ron, lắp đặt hệ thống Smart Home.</li>
+                                        <li>Thay mặt chủ nhà nghiệm thu, kiểm soát khối lượng và các chi phí phát sinh trong công trình.</li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </section>
 
             <!-- PHẦN B: BẢNG KIỂM CHI TIẾT CÔNG VIỆC THỰC HIỆN -->
-            <section class="bg-white rounded-xl md:rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="p-4 sm:p-6 md:p-8 border-b border-slate-100">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <span
-                            class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                            <i class="fa-solid fa-list-check mr-1.5"></i> PHẦN B • DETAILED WORK CHECKLIST
-                        </span>
-                        <span class="text-[11px] sm:text-xs text-slate-500"><i
-                                class="fa-solid fa-check text-emerald-600 mr-1"></i>Có thực hiện <i
-                                class="fa-solid fa-minus text-slate-300 ml-3 mr-1"></i>Không bao gồm</span>
-                    </div>
-                    <h2 class="text-lg sm:text-xl md:text-2xl text-slate-900">Bảng kiểm chi tiết công việc thực hiện</h2>
-                    <p class="text-slate-600 text-xs sm:text-sm mt-1">Đối chiếu chi tiết hạng mục kiểm tra, giám sát
-                        tương ứng với 3 gói dịch vụ giám sát (Detailed Work Performance Checklist).</p>
-                    <p class="md:hidden text-[11px] text-[#1e68a8] font-medium mt-2 flex items-center gap-1.5">
-                        <i class="fa-solid fa-arrows-left-right"></i> Vuốt ngang bảng để xem đầy đủ 3 gói giám sát
-                    </p>
+            <section class="pl-block">
+                <div class="pl-head">
+                    <h2 class="pl-title">B. Bảng kiểm chi tiết công việc thực hiện</h2>
                 </div>
+                <p class="pl-lead">Đối chiếu chi tiết hạng mục kiểm tra, giám sát tương ứng với 3 gói dịch vụ giám sát (Detailed Work Performance Checklist).</p>
+                <p class="pl-hint">
+                    <i class="fa-solid fa-arrows-left-right"></i> Vuốt ngang bảng để xem đầy đủ 3 gói giám sát
+                </p>
 
-                <div class="overflow-x-auto relative">
-                    <table class="w-full text-left border-collapse min-w-[640px] text-xs sm:text-sm">
+                <div class="pl-scroll">
+                    <table class="pl-check">
                         <thead>
-                            <tr class="bg-slate-900 text-white text-[11px] sm:text-xs uppercase tracking-wider">
-                                <th
-                                    class="sticky left-0 z-20 bg-slate-900 py-3 px-4 sm:px-6 font-semibold min-w-[210px] sm:min-w-[300px] shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
-                                    Hạng mục kiểm tra</th>
-                                <th class="py-3 px-3 sm:px-4 font-semibold text-center w-28 sm:w-36">Tiêu chuẩn<br><span
-                                        class="text-[10px] font-normal normal-case text-slate-300">22 hạng mục</span></th>
-                                <th class="py-3 px-3 sm:px-4 font-semibold text-center w-28 sm:w-36">Chuyên nghiệp<br><span
-                                        class="text-[10px] font-normal normal-case text-slate-300">41 hạng mục</span></th>
-                                <th class="py-3 px-3 sm:px-4 font-semibold text-center w-28 sm:w-40 bg-amber-600">Toàn
-                                    diện<br><span class="text-[10px] font-normal normal-case text-amber-100">60 hạng mục</span></th>
+                            <tr>
+                                <th class="pl-col-first">Hạng mục kiểm tra</th>
+                                <th style="width:7.5rem">Tiêu chuẩn<small>22 hạng mục</small></th>
+                                <th style="width:8rem">Chuyên nghiệp<small>41 hạng mục</small></th>
+                                <th class="pl-col-hot" style="width:8.5rem">Toàn diện<small>60 hạng mục</small></th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-200 text-slate-700">
-                            <tr class="bg-slate-100">
-                                <td class="sticky left-0 z-10 bg-slate-100 py-3 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-bold text-slate-900"><span class="inline-flex items-center px-1.5 py-0.5 mr-2 rounded bg-slate-900 text-white text-[10px] font-bold tracking-wider">TIM</span>Thời gian / tần suất giám sát</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 italic mt-0.5">Monitoring time/frequency</p>
-                                </td>
-                                <td class="py-3 px-3 text-center">
-                                    <p class="font-semibold text-slate-900 text-xs sm:text-sm">14 – 16 lần</p>
-                                    <p class="text-[11px] text-slate-500">xác suất</p>
-                                </td>
-                                <td class="py-3 px-3 text-center">
-                                    <p class="font-semibold text-slate-900 text-xs sm:text-sm">3 – 4 lần/tuần</p>
-                                    <p class="text-[11px] text-slate-500">(1 lần × 2 giờ) • tần suất cao</p>
-                                </td>
-                                <td class="py-3 px-3 text-center bg-amber-50/70">
-                                    <p class="font-semibold text-slate-900 text-xs sm:text-sm">Thường trực</p>
-                                    <p class="text-[11px] text-slate-500">tại công trình • toàn diện</p>
-                                </td>
-                            </tr>
-                            <tr class="bg-slate-100">
-                                <td class="sticky left-0 z-10 bg-slate-100 py-3 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-bold text-slate-900"><span class="inline-flex items-center px-1.5 py-0.5 mr-2 rounded bg-slate-900 text-white text-[10px] font-bold tracking-wider">MAT</span>Kiểm soát chất lượng vật liệu đầu vào công trình</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 italic mt-0.5">Quality control of materials used in construction projects.</p>
-                                </td>
-                                <td class="py-3 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600 bg-amber-50/70"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">1. Kiểm tra CO/CQ</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Check CO/CQ</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">2. Kiểm tra chỉ tiêu kỹ thuật</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Checking technical specifications</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">3. Kiểm soát chất lượng / mẫu mã / độ đồng bộ vật liệu</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Quality control / design / material consistency</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">4. Kiểm soát khối lượng / số lượng</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Volume/Quantity Control</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="bg-slate-100">
-                                <td class="sticky left-0 z-10 bg-slate-100 py-3 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-bold text-slate-900"><span class="inline-flex items-center px-1.5 py-0.5 mr-2 rounded bg-slate-900 text-white text-[10px] font-bold tracking-wider">WOK</span>Nội dung công việc thực hiện</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 italic mt-0.5">Job content to be performed</p>
-                                </td>
-                                <td class="py-3 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600 bg-amber-50/70"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="bg-slate-100">
-                                <td class="sticky left-0 z-10 bg-slate-100 py-3 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-bold text-slate-900"><span class="inline-flex items-center px-1.5 py-0.5 mr-2 rounded bg-slate-900 text-white text-[10px] font-bold tracking-wider">STR</span>Kết cấu thép và bê tông cốt thép</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 italic mt-0.5">Steel and reinforced concrete structures</p>
-                                </td>
-                                <td class="py-3 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600 bg-amber-50/70"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">1. Kiểm duyệt bản vẽ Shopdrawing kết cấu</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Review of structural shop drawings</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">2. Kiểm tra độ sâu cọc khoan nhồi / cọc ly tâm ứng lực</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Checking the depth of bored piles / prestressed centrifugal piles</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">3. Kiểm tra định vị tim trục</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Check the center-axis positioning.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">4. Kiểm tra định vị cao độ móng</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Check the foundation elevation.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">5. Kiểm tra cốt thép móng / giằng móng / đà kiềng / giằng bó nền</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the reinforcement steel for foundations / foundation beams / tie beams / bracing.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">6. Kiểm tra cốt thép cột chịu lực chính</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the reinforcement steel in the main load-bearing column.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">7. Kiểm tra cốt thép cột phụ / bổ trụ</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the reinforcement for secondary/reinforcement columns.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">8. Kiểm tra cốt thép dầm sàn / sàn</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Check the reinforcement in beams/slabs.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">9. Kiểm tra cốt thép dầm mái / sàn mái</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the reinforcement in the roof beams/slabs.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">10. Kiểm tra cốt thép chờ / độ ổn định cốt thép</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Check the reinforcing steel/steel stability.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">11. Kiểm tra cốt thép cầu thang</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the stair reinforcement.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">12. Kiểm tra ván khuôn, cospha</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect formwork and scaffolding.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">13. Kiểm tra hệ dàn giáo chống sàn</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the scaffolding system supporting the floor.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">14. Kiểm tra kích thước cấu kiện sau khi đổ bê tông / Xử lý khuyết điểm bê tông</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Check the dimensions of the structural elements after pouring concrete / Address concrete defects</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="bg-slate-100">
-                                <td class="sticky left-0 z-10 bg-slate-100 py-3 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-bold text-slate-900"><span class="inline-flex items-center px-1.5 py-0.5 mr-2 rounded bg-slate-900 text-white text-[10px] font-bold tracking-wider">ARC</span>Kiến trúc xây thô và hoàn thiện</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 italic mt-0.5">Construction and finishing</p>
-                                </td>
-                                <td class="py-3 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600 bg-amber-50/70"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">1. Kiểm duyệt bản vẽ Shopdrawing kiến trúc</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Reviewing architectural shop drawings.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">2. Kiểm tra khối gạch xây / định vị xây tường</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Check the brickwork/position for wall construction.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">3. Kiểm tra tô / trát vữa công trình</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the plastering/mortar of the building.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">4. Kiểm tra chống thấm</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Waterproofing test</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">5. Kiểm tra ốp gạch tường / lát gạch sàn</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect wall tiles / floor tiles</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">6. Kiểm tra ốp / lát đá Granit, Marble tường / sàn / bậc cấp / cầu thang / ngạch cửa</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect granite and marble cladding/tiling on walls/floors/steps/staircases/door thresholds.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">7. Kiểm tra định vị cửa đi / cửa sổ</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Check the positioning of doors/windows.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">8. Kiểm tra trần trong / ngoài công trình</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect interior/exterior ceilings of the building.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">9. Kiểm tra bả matit / sơn tường</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Check the putty/wall paint.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">10. Kiểm tra lắp dựng lan can / tay vịn cầu thang</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the installation of stair railings/handrails.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="bg-slate-100">
-                                <td class="sticky left-0 z-10 bg-slate-100 py-3 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-bold text-slate-900"><span class="inline-flex items-center px-1.5 py-0.5 mr-2 rounded bg-slate-900 text-white text-[10px] font-bold tracking-wider">MEP</span>Hệ thống MEP</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 italic mt-0.5">MEP system</p>
-                                </td>
-                                <td class="py-3 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600 bg-amber-50/70"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">1. Kiểm duyệt bản vẽ Shopdrawing MEP</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Review of MEP Shopdrawings</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">2. Kiểm tra hệ thống ống dẫn, dây điện âm tường / sàn</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the piping system and electrical wiring hidden in walls/floors.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">3. Kiểm tra lắp đặt thiết bị điện / MCB / công tắc / ổ cắm</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Check the installation of electrical equipment / MCB / switches / sockets</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">4. Kiểm tra lắp đặt đèn / thiết bị chiếu sáng</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the installation of lights/lighting fixtures.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">5. Kiểm tra hệ thống ống cấp thoát nước âm nền / tường / trần / mái</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the underground/wall/ceiling/roof water supply and drainage system.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">6. Kiểm tra lắp đặt thiết bị vệ sinh / vòi nước / phễu thu nước</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Check the installation of sanitary fixtures / faucets / drains.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">7. Kiểm tra xây lắp bể nước ngầm</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspection of underground water tank construction</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">8. Kiểm tra xây lắp bể phốt</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspection of septic tank construction.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="bg-slate-100">
-                                <td class="sticky left-0 z-10 bg-slate-100 py-3 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-bold text-slate-900"><span class="inline-flex items-center px-1.5 py-0.5 mr-2 rounded bg-slate-900 text-white text-[10px] font-bold tracking-wider">HVAC</span>Hệ thống HVAC</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 italic mt-0.5">HVAC system</p>
-                                </td>
-                                <td class="py-3 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600 bg-amber-50/70"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">1. Kiểm duyệt bản vẽ Shopdrawing HVAC</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Review of HVAC Shopdrawings</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">2. Kiểm tra hệ thống đường ống gió</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the air duct system.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">3. Kiểm tra bộ lọc không khí</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Check the air filter.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">4. Kiểm tra các thiết bị hồi nhiệt</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the heat recovery devices.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">5. Kiểm tra lắp đặt thiết bị HVAC</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect HVAC equipment installation.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="bg-slate-100">
-                                <td class="sticky left-0 z-10 bg-slate-100 py-3 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-bold text-slate-900"><span class="inline-flex items-center px-1.5 py-0.5 mr-2 rounded bg-slate-900 text-white text-[10px] font-bold tracking-wider">SNE</span>Hệ thống Camera an ninh và Network</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 italic mt-0.5">Security Camera and Network Systems</p>
-                                </td>
-                                <td class="py-3 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600 bg-amber-50/70"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">1. Kiểm duyệt bản vẽ Shopdrawing Camera và Network</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Reviewing Shopdrawings for Camera and Network</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">2. Kiểm tra hệ thống đường truyền Data / camera / máng cáp / cáp quang / wifi mesh</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Check the data transmission system / cameras / cable trays / fiber optic cables / Wi-Fi mesh.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">3. Kiểm tra lắp đặt thiết bị lưu trữ Data / Camera / Network / Wifi mesh</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Check the installation of Data storage devices / Cameras / Network / Wifi mesh</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="bg-slate-100">
-                                <td class="sticky left-0 z-10 bg-slate-100 py-3 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-bold text-slate-900"><span class="inline-flex items-center px-1.5 py-0.5 mr-2 rounded bg-slate-900 text-white text-[10px] font-bold tracking-wider">SHO</span>Hệ thống Smart Home</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 italic mt-0.5">Smart Home System</p>
-                                </td>
-                                <td class="py-3 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600 bg-amber-50/70"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">1. Kiểm duyệt bản vẽ Shopdrawing Smart Home</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Reviewing Smart Home Shopdrawings</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">2. Kiểm tra hệ thống đường truyền kết nối Smart Home</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Check the Smart Home connection system.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">3. Kiểm tra các hệ thống cảm biến nhiệt / cảm biến hồng ngoại</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Check the thermal/infrared sensor systems.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">4. Kiểm tra lắp đặt thiết bị Smart Home</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Checking Smart Home device installation</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="bg-slate-100">
-                                <td class="sticky left-0 z-10 bg-slate-100 py-3 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-bold text-slate-900"><span class="inline-flex items-center px-1.5 py-0.5 mr-2 rounded bg-slate-900 text-white text-[10px] font-bold tracking-wider">ELS</span>Hệ thống chống sét</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 italic mt-0.5">Lightning protection system</p>
-                                </td>
-                                <td class="py-3 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600 bg-amber-50/70"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">1. Kiểm duyệt bản vẽ Shopdrawing phòng, chống sét</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Reviewing shop drawings for lightning protection systems.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">2. Kiểm tra hệ thống dây cáp truyền dẫn</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the transmission cable system.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">3. Kiểm tra lắp đặt kim thu sét và các thiết bị nối đất</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the installation of lightning rods and grounding devices.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="bg-slate-100">
-                                <td class="sticky left-0 z-10 bg-slate-100 py-3 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-bold text-slate-900"><span class="inline-flex items-center px-1.5 py-0.5 mr-2 rounded bg-slate-900 text-white text-[10px] font-bold tracking-wider">GPC</span>Hệ thống kiểm soát côn trùng gây hại</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 italic mt-0.5">Pest control system</p>
-                                </td>
-                                <td class="py-3 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600 bg-amber-50/70"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">1. Kiểm duyệt bản vẽ Shopdrawing chống côn trùng / mối</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Reviewing shop drawings for insect/termite control.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">2. Kiểm tra hệ thống ngăn chặn vật lý côn trùng / mối / mọt</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the physical insect/termite/woodworm prevention system.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">3. Kiểm tra hệ thống trạm bả chặn côn trùng / mối / mọt</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the insect/termite/woodworm bait station system.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">4. Kiểm tra công tác kiểm soát vòng trong kiến trúc / nội thất</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect the control work within the architecture/interior design process.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">5. Kiểm tra công tác kiểm soát vòng ngoài khuôn viên / hạ tầng</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Inspect perimeter security measures around the premises/infrastructure.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="bg-slate-100">
-                                <td class="sticky left-0 z-10 bg-slate-100 py-3 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-bold text-slate-900"><span class="inline-flex items-center px-1.5 py-0.5 mr-2 rounded bg-slate-900 text-white text-[10px] font-bold tracking-wider">WOS</span>Các công việc đặc biệt khác</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 italic mt-0.5">Other special tasks</p>
-                                </td>
-                                <td class="py-3 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3 px-3 text-center text-emerald-600 bg-amber-50/70"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">1. Kiểm soát xử lý khối lượng công việc phát sinh ngoài hợp đồng giữa đơn vị thi công và chủ đầu tư</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Control and manage the handling of work arising outside the contract between the construction unit and the client.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">2. Đôn đốc kiểm tra an toàn lao động và vệ sinh tại công trường</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Supervise and inspect occupational safety and hygiene at the construction site.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="sticky left-0 z-10 bg-white py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">3. Đôn đốc kiểm tra tiến độ thi công xây dựng công trình</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Supervise and inspect the progress of construction projects.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 bg-slate-50/40">
-                                <td class="sticky left-0 z-10 bg-slate-50 py-3.5 px-4 sm:px-6 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">
-                                    <p class="font-semibold text-slate-900">4. Thay mặt chủ đầu tư làm việc với chính quyền địa phương về kiểm tra, thanh tra trật tự công trình xây dựng</p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">On behalf of the investor, we work with local authorities regarding inspections and audits of construction site regulations.</p>
-                                </td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-slate-300"><i class="fa-solid fa-minus"></i><span class="sr-only">Không</span></td>
-                                <td class="py-3.5 px-3 text-center text-emerald-600 bg-amber-50/30"><i class="fa-solid fa-check"></i><span class="sr-only">Có</span></td>
+                        <tbody>
+                            <tr class="pl-grp">
+                                <td class="pl-col-first">
+                                    <p><span class="pl-badge">TIM</span>Thời gian / tần suất giám sát</p>
+                                    <p>Monitoring time/frequency</p>
+                                </td>
+                                <td>
+                                    <p class="pl-freq-main">14 – 16 lần</p>
+                                    <p class="pl-freq-sub">xác suất</p>
+                                </td>
+                                <td>
+                                    <p class="pl-freq-main">3 – 4 lần/tuần</p>
+                                    <p class="pl-freq-sub">(1 lần × 2 giờ) • tần suất cao</p>
+                                </td>
+                                <td class="pl-col-hot">
+                                    <p class="pl-freq-main">Thường trực</p>
+                                    <p class="pl-freq-sub">tại công trình • toàn diện</p>
+                                </td>
+                            </tr>
+                            <tr class="pl-grp">
+                                <td class="pl-col-first">
+                                    <p><span class="pl-badge">MAT</span>Kiểm soát chất lượng vật liệu đầu vào công trình</p>
+                                    <p>Quality control of materials used in construction projects.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>1. Kiểm tra CO/CQ</p>
+                                    <p>Check CO/CQ</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>2. Kiểm tra chỉ tiêu kỹ thuật</p>
+                                    <p>Checking technical specifications</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>3. Kiểm soát chất lượng / mẫu mã / độ đồng bộ vật liệu</p>
+                                    <p>Quality control / design / material consistency</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>4. Kiểm soát khối lượng / số lượng</p>
+                                    <p>Volume/Quantity Control</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr class="pl-grp">
+                                <td class="pl-col-first">
+                                    <p><span class="pl-badge">WOK</span>Nội dung công việc thực hiện</p>
+                                    <p>Job content to be performed</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr class="pl-grp">
+                                <td class="pl-col-first">
+                                    <p><span class="pl-badge">STR</span>Kết cấu thép và bê tông cốt thép</p>
+                                    <p>Steel and reinforced concrete structures</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>1. Kiểm duyệt bản vẽ Shopdrawing kết cấu</p>
+                                    <p>Review of structural shop drawings</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>2. Kiểm tra độ sâu cọc khoan nhồi / cọc ly tâm ứng lực</p>
+                                    <p>Checking the depth of bored piles / prestressed centrifugal piles</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>3. Kiểm tra định vị tim trục</p>
+                                    <p>Check the center-axis positioning.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>4. Kiểm tra định vị cao độ móng</p>
+                                    <p>Check the foundation elevation.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>5. Kiểm tra cốt thép móng / giằng móng / đà kiềng / giằng bó nền</p>
+                                    <p>Inspect the reinforcement steel for foundations / foundation beams / tie beams / bracing.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>6. Kiểm tra cốt thép cột chịu lực chính</p>
+                                    <p>Inspect the reinforcement steel in the main load-bearing column.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>7. Kiểm tra cốt thép cột phụ / bổ trụ</p>
+                                    <p>Inspect the reinforcement for secondary/reinforcement columns.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>8. Kiểm tra cốt thép dầm sàn / sàn</p>
+                                    <p>Check the reinforcement in beams/slabs.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>9. Kiểm tra cốt thép dầm mái / sàn mái</p>
+                                    <p>Inspect the reinforcement in the roof beams/slabs.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>10. Kiểm tra cốt thép chờ / độ ổn định cốt thép</p>
+                                    <p>Check the reinforcing steel/steel stability.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>11. Kiểm tra cốt thép cầu thang</p>
+                                    <p>Inspect the stair reinforcement.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>12. Kiểm tra ván khuôn, cospha</p>
+                                    <p>Inspect formwork and scaffolding.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>13. Kiểm tra hệ dàn giáo chống sàn</p>
+                                    <p>Inspect the scaffolding system supporting the floor.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>14. Kiểm tra kích thước cấu kiện sau khi đổ bê tông / Xử lý khuyết điểm bê tông</p>
+                                    <p>Check the dimensions of the structural elements after pouring concrete / Address concrete defects</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr class="pl-grp">
+                                <td class="pl-col-first">
+                                    <p><span class="pl-badge">ARC</span>Kiến trúc xây thô và hoàn thiện</p>
+                                    <p>Construction and finishing</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>1. Kiểm duyệt bản vẽ Shopdrawing kiến trúc</p>
+                                    <p>Reviewing architectural shop drawings.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>2. Kiểm tra khối gạch xây / định vị xây tường</p>
+                                    <p>Check the brickwork/position for wall construction.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>3. Kiểm tra tô / trát vữa công trình</p>
+                                    <p>Inspect the plastering/mortar of the building.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>4. Kiểm tra chống thấm</p>
+                                    <p>Waterproofing test</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>5. Kiểm tra ốp gạch tường / lát gạch sàn</p>
+                                    <p>Inspect wall tiles / floor tiles</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>6. Kiểm tra ốp / lát đá Granit, Marble tường / sàn / bậc cấp / cầu thang / ngạch cửa</p>
+                                    <p>Inspect granite and marble cladding/tiling on walls/floors/steps/staircases/door thresholds.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>7. Kiểm tra định vị cửa đi / cửa sổ</p>
+                                    <p>Check the positioning of doors/windows.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>8. Kiểm tra trần trong / ngoài công trình</p>
+                                    <p>Inspect interior/exterior ceilings of the building.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>9. Kiểm tra bả matit / sơn tường</p>
+                                    <p>Check the putty/wall paint.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>10. Kiểm tra lắp dựng lan can / tay vịn cầu thang</p>
+                                    <p>Inspect the installation of stair railings/handrails.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr class="pl-grp">
+                                <td class="pl-col-first">
+                                    <p><span class="pl-badge">MEP</span>Hệ thống MEP</p>
+                                    <p>MEP system</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>1. Kiểm duyệt bản vẽ Shopdrawing MEP</p>
+                                    <p>Review of MEP Shopdrawings</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>2. Kiểm tra hệ thống ống dẫn, dây điện âm tường / sàn</p>
+                                    <p>Inspect the piping system and electrical wiring hidden in walls/floors.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>3. Kiểm tra lắp đặt thiết bị điện / MCB / công tắc / ổ cắm</p>
+                                    <p>Check the installation of electrical equipment / MCB / switches / sockets</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>4. Kiểm tra lắp đặt đèn / thiết bị chiếu sáng</p>
+                                    <p>Inspect the installation of lights/lighting fixtures.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>5. Kiểm tra hệ thống ống cấp thoát nước âm nền / tường / trần / mái</p>
+                                    <p>Inspect the underground/wall/ceiling/roof water supply and drainage system.</p>
+                                </td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>6. Kiểm tra lắp đặt thiết bị vệ sinh / vòi nước / phễu thu nước</p>
+                                    <p>Check the installation of sanitary fixtures / faucets / drains.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>7. Kiểm tra xây lắp bể nước ngầm</p>
+                                    <p>Inspection of underground water tank construction</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>8. Kiểm tra xây lắp bể phốt</p>
+                                    <p>Inspection of septic tank construction.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr class="pl-grp">
+                                <td class="pl-col-first">
+                                    <p><span class="pl-badge">HVAC</span>Hệ thống HVAC</p>
+                                    <p>HVAC system</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>1. Kiểm duyệt bản vẽ Shopdrawing HVAC</p>
+                                    <p>Review of HVAC Shopdrawings</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>2. Kiểm tra hệ thống đường ống gió</p>
+                                    <p>Inspect the air duct system.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>3. Kiểm tra bộ lọc không khí</p>
+                                    <p>Check the air filter.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>4. Kiểm tra các thiết bị hồi nhiệt</p>
+                                    <p>Inspect the heat recovery devices.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>5. Kiểm tra lắp đặt thiết bị HVAC</p>
+                                    <p>Inspect HVAC equipment installation.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr class="pl-grp">
+                                <td class="pl-col-first">
+                                    <p><span class="pl-badge">SNE</span>Hệ thống Camera an ninh và Network</p>
+                                    <p>Security Camera and Network Systems</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>1. Kiểm duyệt bản vẽ Shopdrawing Camera và Network</p>
+                                    <p>Reviewing Shopdrawings for Camera and Network</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>2. Kiểm tra hệ thống đường truyền Data / camera / máng cáp / cáp quang / wifi mesh</p>
+                                    <p>Check the data transmission system / cameras / cable trays / fiber optic cables / Wi-Fi mesh.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>3. Kiểm tra lắp đặt thiết bị lưu trữ Data / Camera / Network / Wifi mesh</p>
+                                    <p>Check the installation of Data storage devices / Cameras / Network / Wifi mesh</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr class="pl-grp">
+                                <td class="pl-col-first">
+                                    <p><span class="pl-badge">SHO</span>Hệ thống Smart Home</p>
+                                    <p>Smart Home System</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>1. Kiểm duyệt bản vẽ Shopdrawing Smart Home</p>
+                                    <p>Reviewing Smart Home Shopdrawings</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>2. Kiểm tra hệ thống đường truyền kết nối Smart Home</p>
+                                    <p>Check the Smart Home connection system.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>3. Kiểm tra các hệ thống cảm biến nhiệt / cảm biến hồng ngoại</p>
+                                    <p>Check the thermal/infrared sensor systems.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>4. Kiểm tra lắp đặt thiết bị Smart Home</p>
+                                    <p>Checking Smart Home device installation</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr class="pl-grp">
+                                <td class="pl-col-first">
+                                    <p><span class="pl-badge">ELS</span>Hệ thống chống sét</p>
+                                    <p>Lightning protection system</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>1. Kiểm duyệt bản vẽ Shopdrawing phòng, chống sét</p>
+                                    <p>Reviewing shop drawings for lightning protection systems.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>2. Kiểm tra hệ thống dây cáp truyền dẫn</p>
+                                    <p>Inspect the transmission cable system.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>3. Kiểm tra lắp đặt kim thu sét và các thiết bị nối đất</p>
+                                    <p>Inspect the installation of lightning rods and grounding devices.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr class="pl-grp">
+                                <td class="pl-col-first">
+                                    <p><span class="pl-badge">GPC</span>Hệ thống kiểm soát côn trùng gây hại</p>
+                                    <p>Pest control system</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>1. Kiểm duyệt bản vẽ Shopdrawing chống côn trùng / mối</p>
+                                    <p>Reviewing shop drawings for insect/termite control.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>2. Kiểm tra hệ thống ngăn chặn vật lý côn trùng / mối / mọt</p>
+                                    <p>Inspect the physical insect/termite/woodworm prevention system.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>3. Kiểm tra hệ thống trạm bả chặn côn trùng / mối / mọt</p>
+                                    <p>Inspect the insect/termite/woodworm bait station system.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>4. Kiểm tra công tác kiểm soát vòng trong kiến trúc / nội thất</p>
+                                    <p>Inspect the control work within the architecture/interior design process.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>5. Kiểm tra công tác kiểm soát vòng ngoài khuôn viên / hạ tầng</p>
+                                    <p>Inspect perimeter security measures around the premises/infrastructure.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr class="pl-grp">
+                                <td class="pl-col-first">
+                                    <p><span class="pl-badge">WOS</span>Các công việc đặc biệt khác</p>
+                                    <p>Other special tasks</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>1. Kiểm soát xử lý khối lượng công việc phát sinh ngoài hợp đồng giữa đơn vị thi công và chủ đầu tư</p>
+                                    <p>Control and manage the handling of work arising outside the contract between the construction unit and the client.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>2. Đôn đốc kiểm tra an toàn lao động và vệ sinh tại công trường</p>
+                                    <p>Supervise and inspect occupational safety and hygiene at the construction site.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>3. Đôn đốc kiểm tra tiến độ thi công xây dựng công trình</p>
+                                    <p>Supervise and inspect the progress of construction projects.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-col-first">
+                                    <p>4. Thay mặt chủ đầu tư làm việc với chính quyền địa phương về kiểm tra, thanh tra trật tự công trình xây dựng</p>
+                                    <p>On behalf of the investor, we work with local authorities regarding inspections and audits of construction site regulations.</p>
+                                </td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td><i class="fa-solid fa-minus pl-no"></i><span class="sr-only">Không</span></td>
+                                <td class="pl-col-hot"><i class="fa-solid fa-check pl-ok"></i><span class="sr-only">Có</span></td>
                             </tr>
                         </tbody>
                     </table>
@@ -1198,71 +1889,50 @@
             </section>
 
             <!-- GHI CHÚ -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                <div class="bg-white rounded-xl md:rounded-2xl p-5 md:p-6 border border-slate-200/80 shadow-sm">
-                    <h3 class="font-bold text-slate-900 mb-3 text-base"><i
-                            class="fa-solid fa-calculator text-[#1e68a8] mr-2"></i>Quy định tính phí</h3>
-                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        <li><i class="fa-solid fa-angle-right text-[#1e68a8] mr-2"></i><strong>Ưu tiên phí theo
-                                %:</strong> Phí theo tháng chỉ áp dụng cho các công trình có thời gian thi công ngắn hoặc
-                            quy mô đặc thù.</li>
-                        <li><i class="fa-solid fa-angle-right text-[#1e68a8] mr-2"></i><strong>Giá trị hợp đồng
-                                (**):</strong> Giá trị hợp đồng được ký giữa chủ đầu tư và nhà thầu thi công + Giá trị
-                            phát sinh ngoài hợp đồng (nếu có).</li>
-                        <li><i class="fa-solid fa-angle-right text-[#1e68a8] mr-2"></i><strong>Giá theo tháng
-                                (*):</strong> Tính cho thời gian công trình làm việc theo tiến độ thông thường 8 giờ/ngày
-                            và 6 ngày/tuần. Công trình yêu cầu tăng ca, đẩy nhanh tiến độ: giá nhân hệ số
-                            <strong>1,5 - 2,0</strong>.</li>
-                    </ul>
+            <section class="pl-block">
+                <div class="pl-notes">
+                    <div>
+                        <h3><i class="fa-solid fa-calculator" style="color:#1e68a8"></i><span>Quy định tính phí</span></h3>
+                        <ul>
+                            <li><i class="fa-solid fa-angle-right" style="color:#1e68a8"></i><strong>Ưu tiên phí theo %:</strong> Phí theo tháng chỉ áp dụng cho các công trình có thời gian thi công ngắn hoặc quy mô đặc thù.</li>
+                            <li><i class="fa-solid fa-angle-right" style="color:#1e68a8"></i><strong>Giá trị hợp đồng (**):</strong> Giá trị hợp đồng được ký giữa chủ đầu tư và nhà thầu thi công + Giá trị phát sinh ngoài hợp đồng (nếu có).</li>
+                            <li><i class="fa-solid fa-angle-right" style="color:#1e68a8"></i><strong>Giá theo tháng (*):</strong> Tính cho thời gian công trình làm việc theo tiến độ thông thường 8 giờ/ngày và 6 ngày/tuần. Công trình yêu cầu tăng ca, đẩy nhanh tiến độ: giá nhân hệ số <strong>1,5 - 2,0</strong>.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3><i class="fa-solid fa-circle-info" style="color:#e87e23"></i><span>Bàn giao &amp; ký kết hợp đồng</span></h3>
+                        <ul>
+                            <li><i class="fa-solid fa-check" style="color:#059669"></i>Bàn giao khách hàng sau khi hoàn thành công việc: <strong>Biên bản nghiệm thu, biên bản xử lý hiện trường, nhật ký giám sát</strong>.</li>
+                            <li><i class="fa-solid fa-check" style="color:#059669"></i>Nếu khách hàng đồng ý, hai bên ký kết hợp đồng dịch vụ giám sát công trình trước khi thực hiện công việc.</li>
+                            <li><i class="fa-solid fa-check" style="color:#059669"></i>Liên hệ: <strong>Trần Hoàng Phước</strong> - <a href="tel:+84939751194">093 9751194</a> để được tư vấn chi tiết.</li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="bg-white rounded-xl md:rounded-2xl p-5 md:p-6 border border-slate-200/80 shadow-sm">
-                    <h3 class="font-bold text-slate-900 mb-3 text-base"><i
-                            class="fa-solid fa-circle-info text-[#D97706] mr-2"></i>Bàn giao & ký kết hợp đồng</h3>
-                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Bàn giao khách hàng sau khi hoàn thành
-                            công việc: <strong>Biên bản nghiệm thu, biên bản xử lý hiện trường, nhật ký giám
-                                sát</strong>.</li>
-                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Nếu khách hàng đồng ý, hai bên ký kết
-                            hợp đồng dịch vụ giám sát công trình trước khi thực hiện công việc.</li>
-                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Liên hệ: <strong>Trần Hoàng
-                                Phước</strong> - <a href="tel:+84939751194"
-                                class="font-semibold text-[#1e68a8] hover:underline">093 9751194</a> để được tư vấn chi
-                            tiết.</li>
-                    </ul>
-                </div>
-            </div>
+            </section>
 
             <!-- CTA -->
-            <section
-                class="bg-gradient-to-r from-[#1e68a8] to-[#0f172a] rounded-xl md:rounded-2xl p-6 sm:p-8 md:p-10 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-5 md:gap-6">
-                <div class="max-w-2xl text-center lg:text-left">
-                    <h2 class="text-xl sm:text-2xl md:text-3xl font-bold mb-2">Nhận báo giá giám sát chi tiết cho công
-                        trình của bạn</h2>
-                    <p class="text-blue-100 text-xs sm:text-sm md:text-base leading-relaxed">Liên hệ trực tiếp đội ngũ
-                        kỹ sư giám sát PV INCONS để được tư vấn gói giám sát phù hợp và báo giá chính xác nhất.</p>
-                </div>
-                <div class="w-full sm:w-auto flex justify-center shrink-0">
-                    <a href="tel:+84939751194"
-                        class="w-full sm:w-auto justify-center px-6 py-3.5 rounded-xl bg-[#D97706] hover:bg-amber-600 text-white font-bold text-sm shadow-lg transition flex items-center">
-                        <i class="fa-solid fa-phone-volume mr-2"></i> Hotline: 0939 751 194
-                    </a>
+            <section class="pl-block">
+                <div class="pl-cta">
+                    <div class="pl-cta-text">
+                        <h2>Nhận báo giá giám sát chi tiết cho công trình của bạn</h2>
+                        <p>Liên hệ trực tiếp đội ngũ kỹ sư giám sát PV INCONS để được tư vấn gói giám sát phù hợp và báo giá chính xác nhất.</p>
+                    </div>
+                    <div class="pl-cta-btns">
+                        <a href="tel:+84939751194" class="pl-cbtn pl-cbtn--solid">
+                            <i class="fa-solid fa-phone-volume"></i> Hotline: 0939 751 194
+                        </a>
+                    </div>
                 </div>
             </section>
 
             <!-- Từ khóa -->
-            <div class="flex flex-wrap items-center gap-2 pt-4 border-t border-slate-200">
-                <span class="font-semibold text-xs sm:text-sm text-slate-600 mr-1"><i
-                        class="fa-solid fa-tags text-[#1e68a8] mr-1"></i> Từ khóa:</span>
-                <a href="#"
-                    class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600 hover:border-[#1e68a8] hover:text-[#1e68a8] transition">#giamsatcongtrinh</a>
-                <a href="#"
-                    class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600 hover:border-[#1e68a8] hover:text-[#1e68a8] transition">#baogiagiamsat</a>
-                <a href="#"
-                    class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600 hover:border-[#1e68a8] hover:text-[#1e68a8] transition">#tuvangiamsat</a>
-                <a href="#"
-                    class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600 hover:border-[#1e68a8] hover:text-[#1e68a8] transition">#pvincons</a>
-                <a href="#"
-                    class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600 hover:border-[#1e68a8] hover:text-[#1e68a8] transition">#giamsatbim</a>
+            <div class="pl-tags">
+                <span class="pl-tags-label"><i class="fa-solid fa-tags"></i> Từ khóa:</span>
+                <a href="#">#giamsatcongtrinh</a>
+                <a href="#">#baogiagiamsat</a>
+                <a href="#">#tuvangiamsat</a>
+                <a href="#">#pvincons</a>
+                <a href="#">#giamsatbim</a>
             </div>
         </div>
     </main>
