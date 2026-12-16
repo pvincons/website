@@ -1489,6 +1489,31 @@
                 }));
             }
 
+            // đưa các khối về vị trí ẩn (không chuyển động) rồi cho trượt vào lại
+            function play(id) {
+                if (!io) return;
+                const els = panels(id).flatMap(p => [...p.querySelectorAll('.pv-slide')]);
+                els.forEach(el => {
+                    io.unobserve(el);
+                    el.style.transition = 'none';
+                    el.classList.remove('is-in');
+                    void el.offsetWidth;
+                    el.style.transition = '';
+                });
+                let started = false;
+                const start = () => {
+                    if (started) return;
+                    started = true;
+                    setTimeout(() => els.forEach(el => io.observe(el)), 150);
+                };
+                // lúc mới vào trang: đợi trang hiện xong để nhìn thấy được hiệu ứng
+                if (document.readyState === 'complete') start();
+                else {
+                    window.addEventListener('load', start, { once: true });
+                    setTimeout(start, 800);
+                }
+            }
+
             let current = null;
             function show(id) {
                 links.forEach(a => {
@@ -1499,12 +1524,7 @@
                 if (id === current) return;
                 current = id;
                 Object.keys(tabs).forEach(key => panels(key).forEach(p => p.hidden = key !== id));
-                // chạy lại hiệu ứng mỗi lần mở tab
-                if (io) panels(id).forEach(p => p.querySelectorAll('.pv-slide').forEach(el => {
-                    el.classList.remove('is-in');
-                    io.unobserve(el);
-                    io.observe(el);
-                }));
+                play(id);
                 if (id === 'so-do-to-chuc' && window.forceCenterOrgChart) requestAnimationFrame(window.forceCenterOrgChart);
             }
 
@@ -1524,6 +1544,26 @@
                 show(id || 'top');
                 if (id && h !== id) document.getElementById(h).scrollIntoView();
             }
+            // bấm "Giới thiệu" trên menu chính khi đang ở trang này: trượt lại, không tải lại trang
+            // (menu được layout.js nạp sau nên phải bắt sự kiện trên document)
+            const page = path => path.replace(/\.html$/, '').replace(/\/$/, '');
+            document.addEventListener('click', e => {
+                const a = e.target.closest('a[href*="about"]');
+                if (!a || nav.contains(a) || a.target === '_blank' || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+                const url = new URL(a.href, location.href);
+                if (url.origin !== location.origin || page(url.pathname) !== page(location.pathname)) return;
+                e.preventDefault();
+                const h = url.hash.slice(1);
+                const id = tabs[h] ? h : 'top';
+                if (id === current) play(id);
+                else show(id);
+                history.replaceState(null, '', '#' + id);
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                if (window.closeMobileMenu) window.closeMobileMenu();
+            });
+            // quay lại trang bằng nút Back cũng trượt lại
+            window.addEventListener('pageshow', e => { if (e.persisted) play(current); });
+
             window.addEventListener('hashchange', fromHash);
             fromHash();
         })();
