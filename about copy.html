@@ -801,7 +801,7 @@
                         <li>Làm chủ hệ thống phần mềm chuyên sâu để đảm bảo độ chính xác và an toàn dữ liệu.</li>
                     </ul>
                 </div>
-                <div class="qp-col" style="--c:#e87e23">
+                <div class="qp-col" style="--c:#2e8b47">
                     <div class="qp-ring"><i class="fa-solid fa-seedling" aria-hidden="true"></i><span>Phát triển</span>
                     </div>
                     <h3>Đổi mới và bền vững</h3>
@@ -812,6 +812,89 @@
                     </ul>
                 </div>
             </div>
+
+            <!-- TÀI LIỆU PDF: đặt file vào assets/docs/ (đổi đường dẫn ở data-pdf) -->
+            <style>
+                .doc{max-width:1040px;margin:72px auto 0;padding:0 20px}
+                .doc-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid #dde1e7}
+                .doc-tabs{display:flex;flex-wrap:wrap;column-gap:28px}
+                .doc-tabs button{white-space:nowrap;padding:12px 0 16px;font-weight:700;color:#666;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;background:none}
+                .doc-tabs button:hover{color:#0d3d6b}
+                .doc-tabs button[aria-selected="true"]{color:#0d3d6b;border-bottom-color:#0d3d6b}
+                .doc-view{margin-top:24px;padding:24px 12px;background:#e9edf2;border-radius:12px;max-height:85vh;overflow:auto}
+                .doc-pages{max-width:794px;margin:0 auto}
+                .doc-pages canvas{display:block;width:100%;height:auto;margin-bottom:16px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+                .doc-msg{display:flex;align-items:center;justify-content:center;aspect-ratio:210/297;padding:24px;background:#fff;text-align:center;color:#64748b}
+                .doc-pages[hidden]{display:none}
+            </style>
+            <div class="doc">
+                <div class="doc-bar">
+                    <div class="doc-tabs" role="tablist">
+                        <button type="button" role="tab" aria-selected="true" data-pdf="storage/about/thu-ngo.pdf">Thư ngỏ</button>
+                        <button type="button" role="tab" aria-selected="false" data-pdf="storage/about/chinh-sach-chat-luong.pdf">Chính sách chất lượng</button>
+                        <!-- <button type="button" role="tab" aria-selected="false" data-pdf="storage/about/quy-tac-ung-xu.pdf">Bộ quy tắc ứng xử</button> -->
+                    </div>
+                </div>
+                <div class="doc-view" role="tabpanel"></div>
+            </div>
+            <script>
+                (function () {
+                    const root = document.querySelector('.doc');
+                    const tabs = [...root.querySelectorAll('[role="tab"]')];
+                    const view = root.querySelector('.doc-view');
+                    const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/';
+                    const cache = {};
+                    let lib, visible = false;
+
+                    async function render(url, box) {
+                        try {
+                            lib = lib || await import(CDN + 'pdf.min.mjs');
+                            lib.GlobalWorkerOptions.workerSrc = CDN + 'pdf.worker.min.mjs';
+                            const pdf = await lib.getDocument(url).promise;
+                            box.textContent = '';
+                            const width = 794 * Math.min(window.devicePixelRatio || 1, 2);
+                            for (let n = 1; n <= pdf.numPages; n++) {
+                                const page = await pdf.getPage(n);
+                                const vp = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+                                const c = document.createElement('canvas');
+                                c.width = vp.width;
+                                c.height = vp.height;
+                                box.appendChild(c);
+                                await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+                            }
+                        } catch (err) {
+                            console.error(err);
+                            delete cache[url]; // lần bấm sau sẽ thử tải lại
+                            box.innerHTML = '<div class="doc-msg">Chưa mở được tài liệu: ' + url + '</div>';
+                        }
+                    }
+
+                    function show(tab) {
+                        const url = tab.dataset.pdf;
+                        tabs.forEach(t => t.setAttribute('aria-selected', t === tab));
+                        if (!visible) return;
+                        const fresh = !cache[url];
+                        const box = cache[url] || document.createElement('div');
+                        cache[url] = box;
+                        box.className = 'doc-pages';
+                        view.replaceChildren(box);
+                        view.scrollTop = 0;
+                        if (fresh) {
+                            box.innerHTML = '<div class="doc-msg">Đang tải tài liệu…</div>';
+                            render(url, box);
+                        }
+                    }
+
+                    tabs.forEach(t => t.addEventListener('click', () => show(t)));
+                    // chỉ tải PDF khi người xem cuộn tới
+                    new IntersectionObserver((list, io) => {
+                        if (!list[0].isIntersecting) return;
+                        visible = true;
+                        io.disconnect();
+                        show(tabs.find(t => t.getAttribute('aria-selected') === 'true'));
+                    }).observe(root);
+                })();
+            </script>
         </section>
 
         <!-- SECTION 2: THÔNG TIN DOANH NGHIỆP -->
@@ -1396,7 +1479,7 @@
                 // [bộ chọn, có trượt ngang hay không]
                 [['.ov > *, .ov-fields > div', true],
                 ['#triet-ly-kinh-doanh > div > div', false],
-                ['.eco-title, .eco-stage, .eco-desc, .ci dl', false],
+                ['.eco-title, .eco-stage, .eco-desc, .ci dl, .doc', false],
                 ['.qp-col, .ci-add', true],
                 ['.tl li', true],
                 ['#so-do-to-chuc > div > *', false]
