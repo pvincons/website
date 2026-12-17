@@ -1058,6 +1058,18 @@
                 page-break-after: avoid;
             }
         }
+
+        /* Cố định cột "Hạng mục kiểm tra" trên màn hình điện thoại */
+        @media screen and (max-width: 767px) {
+            .pl-check thead th.pl-col-first {
+                position: sticky;
+                left: 0;
+                z-index: 3;
+                padding-left: 0;
+                background: #fff;
+                border-right: 1px solid #eef0f3;
+            }
+        }
     </style>
 </head>
 

@@ -654,6 +654,17 @@
             background: #fffaf3;
         }
 
+        /* Cố định cột "Thành phần giấy tờ pháp lý" trên màn hình nhỏ */
+        @media screen and (max-width: 767px) {
+            .pl-check thead th.pl-col-first {
+                position: sticky;
+                left: 0;
+                z-index: 3;
+                background: #fff;
+                border-right: 1px solid #eef0f3;
+            }
+        }
+
         /* ---------- Ghi chú: 2 cột phẳng ---------- */
         .pl-notes {
             display: grid;
