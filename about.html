@@ -803,25 +803,106 @@
 
             <!-- TÀI LIỆU PDF: đặt file vào assets/docs/ (đổi đường dẫn ở data-pdf) -->
             <style>
-                .doc{max-width:1040px;margin:72px auto 0;padding:0 20px}
-                .doc-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid #dde1e7}
-                .doc-tabs{position:relative;display:flex;flex-wrap:nowrap;column-gap:28px;min-width:0;max-width:100%;margin-bottom:-1px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-                .doc-tabs::-webkit-scrollbar{display:none}
-                .doc-tabs button{flex:0 0 auto;white-space:nowrap;padding:12px 0 16px;font-weight:700;color:#666;border-bottom:3px solid transparent;cursor:pointer;background:none}
-                .doc-tabs button:hover{color:#0d3d6b}
-                .doc-tabs button[aria-selected="true"]{color:#0d3d6b;border-bottom-color:#0d3d6b}
-                .doc-view{margin-top:24px;padding:24px 12px;background:#e9edf2;border-radius:12px;max-height:85vh;overflow:auto}
-                .doc-pages{max-width:794px;margin:0 auto}
-                .doc-pages canvas{display:block;width:100%;height:auto;margin-bottom:16px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18)}
-                .doc-msg{display:flex;align-items:center;justify-content:center;aspect-ratio:210/297;padding:24px;background:#fff;text-align:center;color:#64748b}
-                .doc-pages[hidden]{display:none}
+                .doc {
+                    max-width: 1040px;
+                    margin: 72px auto 0;
+                    padding: 0 20px
+                }
+
+                .doc-bar {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: flex-end;
+                    justify-content: space-between;
+                    gap: 12px;
+                    border-bottom: 1px solid #dde1e7
+                }
+
+                .doc-tabs {
+                    position: relative;
+                    display: flex;
+                    flex-wrap: nowrap;
+                    column-gap: 28px;
+                    min-width: 0;
+                    max-width: 100%;
+                    margin-bottom: -1px;
+                    overflow-x: auto;
+                    overscroll-behavior-x: contain;
+                    -webkit-overflow-scrolling: touch;
+                    scrollbar-width: none
+                }
+
+                .doc-tabs::-webkit-scrollbar {
+                    display: none
+                }
+
+                .doc-tabs button {
+                    flex: 0 0 auto;
+                    white-space: nowrap;
+                    padding: 12px 0 16px;
+                    font-weight: 700;
+                    color: #666;
+                    border-bottom: 3px solid transparent;
+                    cursor: pointer;
+                    background: none
+                }
+
+                .doc-tabs button:hover {
+                    color: #0d3d6b
+                }
+
+                .doc-tabs button[aria-selected="true"] {
+                    color: #0d3d6b;
+                    border-bottom-color: #0d3d6b
+                }
+
+                .doc-view {
+                    margin-top: 24px;
+                    padding: 24px 12px;
+                    background: #e9edf2;
+                    border-radius: 12px;
+                    max-height: 85vh;
+                    overflow: auto
+                }
+
+                .doc-pages {
+                    max-width: 794px;
+                    margin: 0 auto
+                }
+
+                .doc-pages canvas {
+                    display: block;
+                    width: 100%;
+                    height: auto;
+                    margin-bottom: 16px;
+                    background: #fff;
+                    box-shadow: 0 4px 18px rgba(0, 0, 0, .18)
+                }
+
+                .doc-msg {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    aspect-ratio: 210/297;
+                    padding: 24px;
+                    background: #fff;
+                    text-align: center;
+                    color: #64748b
+                }
+
+                .doc-pages[hidden] {
+                    display: none
+                }
             </style>
             <div class="doc">
                 <div class="doc-bar">
                     <div class="doc-tabs" role="tablist">
-                        <button type="button" role="tab" aria-selected="true" data-pdf="storage/about/chinh-sach-chat-luong.pdf">Chính sách chất lượng</button>
-                        <button type="button" role="tab" aria-selected="false" data-pdf="storage/about/chung-chi-nang-luc.pdf">Chứng chỉ năng lực</button>
-                        <button type="button" role="tab" aria-selected="false" data-pdf="storage/about/thu-ngo.pdf">Thư ngỏ</button>
+                        <button type="button" role="tab" aria-selected="true"
+                            data-pdf="storage/about/chinh-sach-chat-luong.pdf">Chính sách chất lượng</button>
+                        <button type="button" role="tab" aria-selected="false"
+                            data-pdf="storage/about/chung-chi-nang-luc.pdf">Chứng chỉ năng lực</button>
+                        <button type="button" role="tab" aria-selected="false" data-pdf="storage/about/thu-ngo.pdf">Thư
+                            ngỏ</button>
                         <!-- <button type="button" role="tab" aria-selected="false" data-pdf="storage/about/quy-tac-ung-xu.pdf">Bộ quy tắc ứng xử</button> -->
                     </div>
                 </div>
@@ -1123,8 +1204,8 @@
                 <li style="--c:#e87e23"><b class="tl-year">2021</b>
                     <h3>Văn phòng đại diện tại Cần Thơ</h3>
                     <p>Ngày 26/03/2021, Công ty thành lập văn phòng đại diện tại Địa điểm: P007, Đường Lý Thái Tổ,
-                        Phường Hưng Phú, Thành phố Cần Thơ.</p><img
-                        src="assets/pic/about/timeline_2.webp" alt="" loading="lazy">
+                        Phường Hưng Phú, Thành phố Cần Thơ.</p><img src="assets/pic/about/timeline_2.webp" alt=""
+                        loading="lazy">
                 </li>
                 <li style="--c:#0d3d6b"><b class="tl-year">2020</b>
                     <h3>Thành lập công ty</h3>
