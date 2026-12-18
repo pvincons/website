@@ -8294,3 +8294,21 @@ main {
   opacity: 1;
   transform: none
 }
+
+/* ===== BANNER CHÍNH: FULL MÀN HÌNH TRÊN ĐIỆN THOẠI =====
+   Chiều cao = chiều cao màn hình - (thanh thông tin trên cùng + header).
+   Nếu header của bạn cao/thấp hơn, chỉ cần chỉnh biến --hero-offset.
+   svh: chiều cao viewport "nhỏ" (không bị thanh địa chỉ che) -> không bị tràn.
+   vh: dự phòng cho trình duyệt cũ không hỗ trợ svh. */
+@media (max-width: 639px) {
+  .hero-banner {
+    --hero-offset: 7.5rem;
+    height: calc(100vh - var(--hero-offset));
+    height: calc(100svh - var(--hero-offset));
+    min-height: 420px;
+  }
+
+  .hero-banner img {
+    object-position: center;
+  }
+}
