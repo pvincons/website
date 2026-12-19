@@ -402,6 +402,561 @@
             </div>
         </section>
 
+        <!-- SECTION: XÂY DỰNG NHỮNG GIÁ TRỊ CỐT LÕI (carousel) -->
+        <section id="gia-tri-cot-loi" class="cv scroll-mt-[100px] sm:scroll-mt-[120px] w-full"
+            aria-roledescription="carousel" aria-label="Xây dựng những giá trị cốt lõi">
+            <style>
+                .cv {
+                    --cv-navy: #17325f;
+                    --cv-navy-deep: #0a1a35;
+                    --cv-gold: #d4ad47;
+                    --cv-orange: #f08a24;
+                    --cv-ink: #f4f1ea;
+                    --cv-title: #e4d4bc;
+                    --cv-peek: 9%;
+                    --cv-gap: 12px;
+                    background: var(--cv-navy-deep);
+                    color: var(--cv-ink);
+                    padding: 72px 0 64px;
+                    overflow: hidden;
+                }
+
+                .cv-wrap {
+                    max-width: 1240px;
+                    margin: 0 auto;
+                    padding: 0 24px;
+                }
+
+                /* Tiêu đề có đường kẻ hai bên */
+                .cv-heading {
+                    display: flex;
+                    align-items: center;
+                    gap: 28px;
+                    margin: 0 0 40px;
+                    font-weight: 300;
+                    font-size: clamp(1.05rem, 2.2vw, 1.55rem);
+                    letter-spacing: .14em;
+                    text-transform: uppercase;
+                    color: var(--cv-gold);
+                    white-space: nowrap;
+                }
+
+                .cv-heading::before,
+                .cv-heading::after {
+                    content: "";
+                    flex: 1;
+                    height: 1px;
+                    background: rgba(212, 173, 71, .45);
+                }
+
+                /* Khung trượt */
+                .cv-viewport {
+                    position: relative;
+                    overflow: hidden;
+                    touch-action: pan-y;
+                    cursor: grab;
+                }
+
+                .cv-viewport.is-dragging {
+                    cursor: grabbing;
+                }
+
+                .cv-track {
+                    display: flex;
+                    gap: var(--cv-gap);
+                    will-change: transform;
+                    transition: transform .7s cubic-bezier(.65, .05, .25, 1);
+                }
+
+                .cv-track.no-anim {
+                    transition: none;
+                }
+
+                .cv-slide {
+                    position: relative;
+                    flex: 0 0 calc(100% - 2 * (var(--cv-peek) + var(--cv-gap)));
+                    height: clamp(420px, 52vw, 640px);
+                    overflow: hidden;
+                    background-color: var(--cv-navy);
+                    isolation: isolate;
+                }
+
+                /* Lớp nền: ảnh (nếu có) + lớp phủ để chữ luôn đọc được.
+                   Nếu chưa có ảnh, vẫn hiện nền gradient + icon mờ. */
+                .cv-bg {
+                    position: absolute;
+                    inset: 0;
+                    z-index: -2;
+                    background-color: var(--cv-navy);
+                    background-image:
+                        linear-gradient(90deg, rgba(10, 26, 53, .8) 0%, rgba(10, 26, 53, .45) 42%, rgba(10, 26, 53, .04) 100%),
+                        var(--cv-img),
+                        radial-gradient(120% 90% at 85% 100%, var(--cv-tint) 0%, transparent 60%);
+                    background-size: cover;
+                    background-position: center;
+                    transition: transform 1.2s ease;
+                }
+
+                .cv-slide.is-active .cv-bg {
+                    transform: scale(1.03);
+                }
+
+                /* Slide hai bên mờ đi, chữ chỉ hiện ở slide đang chọn */
+                .cv-slide::after {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    background: var(--cv-navy-deep);
+                    opacity: .5;
+                    transition: opacity .7s ease;
+                    pointer-events: none;
+                }
+
+                .cv-slide.is-active::after {
+                    opacity: 0;
+                }
+
+                .cv-copy {
+                    position: absolute;
+                    left: clamp(24px, 4vw, 48px);
+                    right: clamp(24px, 4vw, 48px);
+                    top: clamp(28px, 5vw, 56px);
+                    opacity: 0;
+                    transform: translateY(10px);
+                    transition: opacity .5s ease, transform .5s ease;
+                }
+
+                .cv-slide.is-active .cv-copy {
+                    opacity: 1;
+                    transform: none;
+                    transition-delay: .25s;
+                }
+
+                .cv-title {
+                    margin: 0 0 clamp(18px, 3vw, 32px);
+                    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+                    font-weight: 500;
+                    font-size: clamp(2rem, 4.6vw, 3.6rem);
+                    line-height: 1.12;
+                    letter-spacing: -.01em;
+                    color: var(--cv-title);
+                    max-width: 14em;
+                }
+
+                .cv-copy p {
+                    margin: 0 0 14px;
+                    max-width: 25em;
+                    font-size: clamp(.95rem, 1.25vw, 1.05rem);
+                    line-height: 1.65;
+                    color: rgba(244, 241, 234, .92);
+                }
+
+                .cv-copy p strong {
+                    font-weight: 600;
+                    color: #fff;
+                }
+
+                /* Điều khiển phía dưới: mũi tên trái - thanh vị trí - mũi tên phải */
+                .cv-controls {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 24px;
+                    margin: 28px calc(var(--cv-peek) + var(--cv-gap)) 0;
+                }
+
+                .cv-arrow {
+                    flex: none;
+                    display: grid;
+                    place-items: center;
+                    width: 88px;
+                    height: 44px;
+                    padding: 0;
+                    border: 0;
+                    background: none;
+                    color: var(--cv-gold);
+                    cursor: pointer;
+                    transition: color .2s ease, transform .2s ease;
+                }
+
+                .cv-arrow svg {
+                    width: 80px;
+                    height: 26px;
+                    fill: none;
+                    stroke: currentColor;
+                    stroke-width: 1.4;
+                    stroke-linecap: round;
+                    stroke-linejoin: round;
+                }
+
+                .cv-arrow:hover {
+                    color: #fff;
+                }
+
+                .cv-arrow.prev:hover {
+                    transform: translateX(-4px);
+                }
+
+                .cv-arrow.next:hover {
+                    transform: translateX(4px);
+                }
+
+                .cv-arrow:focus-visible,
+                .cv-bar:focus-visible {
+                    outline: 2px solid var(--cv-orange);
+                    outline-offset: 4px;
+                }
+
+                .cv-bars {
+                    display: flex;
+                    gap: 10px;
+                    flex: 1;
+                    justify-content: center;
+                }
+
+                .cv-bar {
+                    flex: 0 1 72px;
+                    height: 20px;
+                    padding: 0;
+                    border: 0;
+                    background: none;
+                    cursor: pointer;
+                    position: relative;
+                }
+
+                .cv-bar::before {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    top: 9px;
+                    height: 2px;
+                    background: rgba(244, 241, 234, .25);
+                    transition: background .3s ease;
+                }
+
+                /* Thanh chạy đầy theo thời gian tự động chuyển slide */
+                .cv-bar::after {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    top: 9px;
+                    height: 2px;
+                    background: var(--cv-orange);
+                    transform: scaleX(0);
+                    transform-origin: left center;
+                }
+
+                .cv-bar[aria-current="true"]::after {
+                    animation: cv-fill var(--cv-interval, 5s) linear forwards;
+                }
+
+                /* Đang tạm dừng (rê chuột, focus bàn phím...) hoặc tắt chuyển động: giữ thanh đầy */
+                .cv.is-paused .cv-bar[aria-current="true"]::after {
+                    animation: none;
+                    transform: scaleX(1);
+                }
+
+                @keyframes cv-fill {
+                    to {
+                        transform: scaleX(1);
+                    }
+                }
+
+                .cv-sr {
+                    position: absolute;
+                    width: 1px;
+                    height: 1px;
+                    overflow: hidden;
+                    clip: rect(0 0 0 0);
+                    white-space: nowrap;
+                }
+
+                @media (max-width: 640px) {
+                    .cv {
+                        --cv-peek: 14px;
+                        --cv-gap: 8px;
+                        padding: 48px 0 44px;
+                    }
+
+                    .cv-wrap {
+                        padding: 0 16px;
+                    }
+
+                    .cv-heading {
+                        gap: 14px;
+                        letter-spacing: .08em;
+                        font-size: .95rem;
+                        white-space: normal;
+                        text-align: center;
+                    }
+
+                    .cv-slide {
+                        height: 460px;
+                    }
+
+                    .cv-bg {
+                        background-image:
+                            linear-gradient(180deg, rgba(10, 26, 53, .9) 0%, rgba(10, 26, 53, .6) 60%, rgba(10, 26, 53, .25) 100%),
+                            var(--cv-img),
+                            radial-gradient(120% 90% at 85% 100%, var(--cv-tint) 0%, transparent 60%);
+                    }
+
+                    .cv-arrow {
+                        width: 56px;
+                    }
+
+                    .cv-arrow svg {
+                        width: 48px;
+                    }
+
+                    .cv-bar {
+                        flex-basis: 40px;
+                    }
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+
+                    .cv-track,
+                    .cv-copy,
+                    .cv-bg,
+                    .cv-slide::after {
+                        transition: none !important;
+                    }
+                }
+            </style>
+
+            <div class="cv-wrap">
+                <h2 class="cv-heading">Xây dựng những giá trị cốt lõi</h2>
+
+                <div class="cv-viewport" id="cvViewport" tabindex="0" aria-label="Các giá trị cốt lõi. Dùng phím mũi tên trái phải để chuyển.">
+                    <div class="cv-track" id="cvTrack" aria-live="polite">
+
+                        <article class="cv-slide" role="group" aria-roledescription="slide" aria-label="1 trên 4"
+                            style="--cv-img:url('assets/pic/about/core-phap-luat.jpg');--cv-tint:rgba(194,150,36,.35)">
+                            <div class="cv-bg"></div>
+                            <div class="cv-copy">
+                                <h3 class="cv-title">Thượng tôn pháp luật</h3>
+                                <p>Mọi dự án của PV INCONS bắt đầu từ hành lang pháp lý chuẩn xác. Pháp lý đi trước, đầu tư và thi công đi sau.</p>
+                                <p>Chúng tôi chủ động triệt tiêu rủi ro pháp lý ngay từ đầu, để chủ đầu tư yên tâm với từng quyết định.</p>
+                            </div>
+                        </article>
+
+                        <article class="cv-slide" role="group" aria-roledescription="slide" aria-label="2 trên 4"
+                            style="--cv-img:url('assets/pic/about/core-dong-von.jpg');--cv-tint:rgba(240,138,36,.32)">
+                            <div class="cv-bg"></div>
+                            <div class="cv-copy">
+                                <h3 class="cv-title">Tối ưu dòng vốn</h3>
+                                <p>Mỗi đồng vốn đều có kế hoạch. PV INCONS bảo trợ dòng vốn an toàn trong suốt vòng đời dự án.</p>
+                                <p>Cơ cấu và tiến độ được tính toán kỹ để tối ưu hóa hiệu quả đầu tư và gia tăng giá trị tài sản bền vững.</p>
+                            </div>
+                        </article>
+
+                        <article class="cv-slide" role="group" aria-roledescription="slide" aria-label="3 trên 4"
+                            style="--cv-img:url('assets/pic/about/core-ky-thuat.jpg');--cv-tint:rgba(66,133,200,.38)">
+                            <div class="cv-bg"></div>
+                            <div class="cv-copy">
+                                <h3 class="cv-title">Kỹ thuật tiên phong</h3>
+                                <p>Chúng tôi làm chủ giải pháp kỹ thuật và công nghệ vượt trội cho bất động sản dự án và công trình công nghiệp.</p>
+                                <p>Tiên phong không chỉ để khác biệt, mà để mỗi công trình bền hơn, an toàn hơn và hiệu quả hơn.</p>
+                            </div>
+                        </article>
+
+                        <article class="cv-slide" role="group" aria-roledescription="slide" aria-label="4 trên 4"
+                            style="--cv-img:url('assets/pic/about/core-dong-hanh.jpg');--cv-tint:rgba(240,138,36,.28)">
+                            <div class="cv-bg"></div>
+                            <div class="cv-copy">
+                                <h3 class="cv-title">Đồng hành trách nhiệm</h3>
+                                <p>PV INCONS đồng hành cùng chủ đầu tư từ ý tưởng đến khi công trình đi vào vận hành.</p>
+                                <p>Cam kết kiến tạo chuẩn mực và nâng tầm giá trị cho từng dự án, chịu trách nhiệm đến cùng.</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div class="cv-controls">
+                    <button class="cv-arrow prev" type="button" id="cvPrev" aria-label="Giá trị trước">
+                        <svg viewBox="0 0 80 26" aria-hidden="true">
+                            <path d="M79 13H2M13 2 2 13l11 11" />
+                        </svg>
+                    </button>
+                    <div class="cv-bars" id="cvBars" role="group" aria-label="Chọn giá trị cốt lõi"></div>
+                    <button class="cv-arrow next" type="button" id="cvNext" aria-label="Giá trị tiếp theo">
+                        <svg viewBox="0 0 80 26" aria-hidden="true">
+                            <path d="M1 13h77M67 2l11 11-11 11" />
+                        </svg>
+                    </button>
+                </div>
+                <p class="cv-sr" id="cvStatus" aria-live="polite"></p>
+            </div>
+
+            <script>
+                (function () {
+                    var viewport = document.getElementById('cvViewport');
+                    var track = document.getElementById('cvTrack');
+                    var barsBox = document.getElementById('cvBars');
+                    var status = document.getElementById('cvStatus');
+                    if (!viewport || !track) return;
+
+                    var originals = Array.prototype.slice.call(track.children);
+                    var n = originals.length;
+                    var names = originals.map(function (s) { return s.querySelector('.cv-title').textContent; });
+
+                    // Nhân bản slide đầu/cuối để lặp vô hạn
+                    function clone(el) {
+                        var c = el.cloneNode(true);
+                        c.setAttribute('aria-hidden', 'true');
+                        c.removeAttribute('role');
+                        c.removeAttribute('aria-label');
+                        return c;
+                    }
+                    track.insertBefore(clone(originals[n - 1]), originals[0]);
+                    track.appendChild(clone(originals[0]));
+
+                    var slides = Array.prototype.slice.call(track.children);
+                    var idx = 1;          // vị trí trong track (1..n là slide thật)
+                    var busy = false;
+
+                    // Thanh chọn vị trí
+                    var bars = names.map(function (name, i) {
+                        var b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = 'cv-bar';
+                        b.setAttribute('aria-label', name);
+                        b.addEventListener('click', function () { go(i + 1); });
+                        barsBox.appendChild(b);
+                        return b;
+                    });
+
+                    function offset() {
+                        var cs = getComputedStyle(viewport.closest('.cv'));
+                        var vw = viewport.clientWidth;
+                        var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+                        var peek = parseFloat(cs.getPropertyValue('--cv-peek'));
+                        var peekPx = cs.getPropertyValue('--cv-peek').indexOf('%') > -1 ? vw * peek / 100 : peek;
+                        var sw = slides[0].offsetWidth;
+                        return peekPx + gap - idx * (sw + gap);
+                    }
+
+                    function render(animate) {
+                        if (!animate) track.classList.add('no-anim');
+                        track.style.transform = 'translateX(' + offset() + 'px)';
+                        if (!animate) { void track.offsetWidth; track.classList.remove('no-anim'); }
+
+                        var real = ((idx - 1) % n + n) % n;
+                        slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
+                        bars.forEach(function (b, i) {
+                            if (i === real) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+                        });
+                        status.textContent = (real + 1) + ' trên ' + n + ': ' + names[real];
+                    }
+
+                    var go = function (target) {
+                        if (busy || target === idx) return;
+                        busy = true;
+                        idx = target;
+                        render(true);
+                        window.setTimeout(function () { busy = false; }, 760);
+                    };
+
+                    // Sau khi trượt tới bản nhân bản thì nhảy về slide thật (không hiệu ứng)
+                    track.addEventListener('transitionend', function (e) {
+                        if (e.target !== track || e.propertyName !== 'transform') return;
+                        if (idx === 0) { idx = n; render(false); }
+                        else if (idx === n + 1) { idx = 1; render(false); }
+                        busy = false;
+                    });
+
+                    document.getElementById('cvPrev').addEventListener('click', function () { go(idx - 1); });
+                    document.getElementById('cvNext').addEventListener('click', function () { go(idx + 1); });
+
+                    viewport.addEventListener('keydown', function (e) {
+                        if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+                        if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+                    });
+
+                    // Vuốt / kéo
+                    var startX = null;
+                    viewport.addEventListener('pointerdown', function (e) {
+                        if (e.button !== undefined && e.button !== 0) return;
+                        startX = e.clientX;
+                        viewport.classList.add('is-dragging');
+                    });
+                    function endDrag(e) {
+                        if (startX === null) return;
+                        var dx = e.clientX - startX;
+                        startX = null;
+                        viewport.classList.remove('is-dragging');
+                        if (Math.abs(dx) > 50) go(dx < 0 ? idx + 1 : idx - 1);
+                    }
+                    viewport.addEventListener('pointerup', endDrag);
+                    viewport.addEventListener('pointercancel', function () { startX = null; viewport.classList.remove('is-dragging'); });
+                    viewport.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+                    // ===== Tự động lướt =====
+                    var INTERVAL = 2000;
+                    var section = viewport.closest('.cv');
+                    section.style.setProperty('--cv-interval', INTERVAL + 'ms');
+                    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    var timer = null, hovering = false, focused = false, dragging = false, inView = false;
+
+                    function canPlay() {
+                        return !reduce && inView && !hovering && !focused && !dragging && !document.hidden;
+                    }
+
+                    function restartFill() {
+                        var cur = barsBox.querySelector('[aria-current]');
+                        if (!cur) return;
+                        cur.removeAttribute('aria-current');
+                        void cur.offsetWidth;
+                        cur.setAttribute('aria-current', 'true');
+                    }
+
+                    function schedule() {
+                        window.clearTimeout(timer);
+                        var play = canPlay();
+                        section.classList.toggle('is-paused', !play);
+                        if (play) {
+                            timer = window.setTimeout(function () { go(idx + 1); }, INTERVAL);
+                        }
+                    }
+
+                    // Chuyển slide bằng tay (hoặc tự động) đều đặt lại đồng hồ
+                    var baseGo = go;
+                    go = function (t) { baseGo(t); schedule(); };
+
+                    var wrap = viewport.closest('.cv-wrap');
+                    wrap.addEventListener('mouseenter', function () { hovering = true; schedule(); });
+                    wrap.addEventListener('mouseleave', function () { hovering = false; restartFill(); schedule(); });
+                    wrap.addEventListener('focusin', function (e) {
+                        if (e.target.matches && e.target.matches(':focus-visible')) { focused = true; schedule(); }
+                    });
+                    wrap.addEventListener('focusout', function () { focused = false; restartFill(); schedule(); });
+                    viewport.addEventListener('pointerdown', function () { dragging = true; schedule(); });
+                    viewport.addEventListener('pointerup', function () { dragging = false; schedule(); });
+                    viewport.addEventListener('pointercancel', function () { dragging = false; schedule(); });
+                    document.addEventListener('visibilitychange', function () { if (!document.hidden) restartFill(); schedule(); });
+
+                    // Chỉ chạy khi phần này đang nằm trong màn hình
+                    if ('IntersectionObserver' in window) {
+                        new IntersectionObserver(function (entries) {
+                            inView = entries[0].isIntersecting;
+                            if (inView) restartFill();
+                            schedule();
+                        }, { threshold: 0.35 }).observe(viewport);
+                    } else {
+                        inView = true;
+                    }
+
+                    window.addEventListener('resize', function () { render(false); });
+                    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(false); });
+                    render(false);
+                })();
+            </script>
+        </section>
+
         <!-- SECTION: TRIẾT LÝ ĐIỀU HÀNH -->
         <section id="linh-vuc-cot-loi" class="scroll-mt-[100px] sm:scroll-mt-[120px] py-16 bg-white w-full">
             <style>
