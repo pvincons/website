@@ -8312,3 +8312,697 @@ main {
     object-position: center;
   }
 }
+
+/* =====================================================================
+   core-values.css  -  Mục "Xây dựng những giá trị cốt lõi" (about.html)
+   Tất cả class có tiền tố .cv-  nên không ảnh hưởng phần khác của trang.
+
+   MỤC LỤC
+   1. Biến màu / khoảng cách  (.cv)
+   2. Tiêu đề
+   3. Khung trượt + slide     (.cv-viewport, .cv-track, .cv-slide)
+   4. Nội dung chữ trong slide
+   5. Điều khiển (mũi tên + thanh vị trí)
+   6. Tông màu dự phòng khi chưa có ảnh
+   7. Mobile (<= 640px) và giảm chuyển động
+   ===================================================================== */
+
+/* ---------- 1. Biến màu / khoảng cách ---------- */
+.cv {
+  --cv-navy: #17325f;
+  --cv-navy-deep: #0a1a35;
+  --cv-gold: #d4ad47;
+  --cv-orange: #f08a24;
+  --cv-ink: #f4f1ea;
+  --cv-title: #e4d4bc;
+  --cv-peek: 9%;
+  --cv-gap: 12px;
+  background: var(--cv-navy-deep);
+  color: var(--cv-ink);
+  padding: 72px 0 64px;
+  overflow: hidden;
+}
+
+.cv-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Tiêu đề có đường kẻ hai bên */
+/* ---------- 2. Tiêu đề ---------- */
+.cv-heading {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 0 0 40px;
+  font-weight: 300;
+  font-size: clamp(1.05rem, 2.2vw, 1.55rem);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--cv-gold);
+  white-space: nowrap;
+}
+
+.cv-heading::before,
+.cv-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(212, 173, 71, .45);
+}
+
+/* Khung trượt */
+/* ---------- 3. Khung trượt + slide ---------- */
+.cv-viewport {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.cv-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.cv-track {
+  display: flex;
+  gap: var(--cv-gap);
+  will-change: transform;
+  transition: transform .9s cubic-bezier(.65, .05, .25, 1);
+}
+
+.cv-track.no-anim {
+  transition: none;
+}
+
+.cv-slide {
+  position: relative;
+  flex: 0 0 calc(100% - 2 * (var(--cv-peek) + var(--cv-gap)));
+  height: clamp(420px, 52vw, 640px);
+  overflow: hidden;
+  background-color: var(--cv-navy);
+  isolation: isolate;
+}
+
+/* Lớp nền: ảnh (nếu có) + lớp phủ để chữ luôn đọc được.
+   Nếu chưa có ảnh, vẫn hiện nền gradient + icon mờ. */
+.cv-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-color: var(--cv-navy);
+  background-image:
+    linear-gradient(90deg, rgba(10, 26, 53, .8) 0%, rgba(10, 26, 53, .45) 42%, rgba(10, 26, 53, .04) 100%),
+    var(--cv-img),
+    radial-gradient(120% 90% at 85% 100%, var(--cv-tint) 0%, transparent 60%);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Lúc nhảy về slide thật (vòng lặp) hoặc đổi kích thước: tắt mọi chuyển động để không bị giật */
+.cv.is-jumping *,
+.cv.is-jumping *::after {
+  transition: none !important;
+}
+
+/* Slide hai bên mờ đi, chữ chỉ hiện ở slide đang chọn */
+.cv-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cv-navy-deep);
+  opacity: .5;
+  transition: opacity .7s ease;
+  pointer-events: none;
+}
+
+.cv-slide.is-active::after {
+  opacity: 0;
+}
+
+/* ---------- 4. Nội dung chữ trong slide ---------- */
+.cv-copy {
+  position: absolute;
+  left: clamp(24px, 4vw, 48px);
+  right: clamp(24px, 4vw, 48px);
+  top: clamp(28px, 5vw, 56px);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+
+.cv-slide.is-active .cv-copy {
+  opacity: 1;
+  transform: none;
+  transition-delay: .25s;
+}
+
+.cv-title {
+  margin: 0 0 clamp(18px, 3vw, 32px);
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  line-height: 1.12;
+  letter-spacing: -.01em;
+  color: var(--cv-title);
+  max-width: 14em;
+}
+
+.cv-copy p {
+  margin: 0 0 14px;
+  max-width: 25em;
+  font-size: clamp(.95rem, 1.25vw, 1.05rem);
+  line-height: 1.65;
+  color: rgba(244, 241, 234, .92);
+}
+
+.cv-copy p strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Điều khiển phía dưới: mũi tên trái - thanh vị trí - mũi tên phải */
+/* ---------- 5. Điều khiển (mũi tên + thanh vị trí) ---------- */
+.cv-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 28px calc(var(--cv-peek) + var(--cv-gap)) 0;
+}
+
+.cv-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cv-gold);
+  cursor: pointer;
+  transition: color .2s ease, transform .2s ease;
+}
+
+.cv-arrow svg {
+  width: 80px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cv-arrow:hover {
+  color: #fff;
+}
+
+.cv-arrow.prev:hover {
+  transform: translateX(-4px);
+}
+
+.cv-arrow.next:hover {
+  transform: translateX(4px);
+}
+
+.cv-arrow:focus-visible,
+.cv-bar:focus-visible {
+  outline: 2px solid var(--cv-orange);
+  outline-offset: 4px;
+}
+
+.cv-bars {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  justify-content: center;
+}
+
+.cv-bar {
+  flex: 0 1 72px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.cv-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9px;
+  height: 2px;
+  background: rgba(244, 241, 234, .25);
+  transition: background .3s ease;
+}
+
+/* Thanh chạy đầy theo thời gian tự động chuyển slide */
+.cv-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9px;
+  height: 2px;
+  background: var(--cv-orange);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.cv-bar[aria-current="true"]::after {
+  animation: cv-fill var(--cv-interval, 5s) linear forwards;
+}
+
+/* Đang tạm dừng (rê chuột, focus bàn phím...) hoặc tắt chuyển động: giữ thanh đầy */
+.cv.is-paused .cv-bar[aria-current="true"]::after {
+  animation: none;
+  transform: scaleX(1);
+}
+
+@keyframes cv-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.cv-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- 6. Tông màu dự phòng của từng slide (hiện khi chưa có ảnh) ---------- */
+/* ===== Tông màu nền dự phòng của từng slide (hiện khi chưa có ảnh) ===== */
+.cv-slide[data-tone="gold"] {
+  --cv-tint: rgba(194, 150, 36, .35);
+}
+
+.cv-slide[data-tone="orange"] {
+  --cv-tint: rgba(240, 138, 36, .32);
+}
+
+.cv-slide[data-tone="blue"] {
+  --cv-tint: rgba(66, 133, 200, .38);
+}
+
+/* ---------- 7. Mobile (<= 640px) và giảm chuyển động ---------- */
+@media (max-width: 640px) {
+  .cv {
+    --cv-peek: 14px;
+    --cv-gap: 8px;
+    padding: 48px 0 44px;
+  }
+
+  .cv-wrap {
+    padding: 0 16px;
+  }
+
+  .cv-heading {
+    gap: 14px;
+    letter-spacing: .08em;
+    font-size: .95rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .cv-slide {
+    height: 460px;
+  }
+
+  .cv-bg {
+    background-image:
+      linear-gradient(180deg, rgba(10, 26, 53, .9) 0%, rgba(10, 26, 53, .6) 60%, rgba(10, 26, 53, .25) 100%),
+      var(--cv-img),
+      radial-gradient(120% 90% at 85% 100%, var(--cv-tint) 0%, transparent 60%);
+  }
+
+  .cv-arrow {
+    width: 56px;
+  }
+
+  .cv-arrow svg {
+    width: 48px;
+  }
+
+  .cv-bar {
+    flex-basis: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cv-track,
+  .cv-copy,
+  .cv-bg,
+  .cv-slide::after {
+    transition: none !important;
+  }
+}
+
+.eco {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 12px
+}
+
+.eco-title {
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 300;
+  font-size: clamp(1.35rem, 3.4vw, 2.1rem);
+  line-height: 1.55;
+  color: #555;
+  padding: 0 12px
+}
+
+.eco-rule {
+  width: 138px;
+  height: 2px;
+  background: #bbb;
+  margin: 14px auto 56px;
+  position: relative
+}
+
+.eco-rule::after {
+  content: "";
+  position: absolute;
+  left: 42px;
+  top: -2px;
+  width: 54px;
+  height: 6px;
+  border-radius: 3px;
+  background: #e87e23
+}
+
+.eco>input {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  pointer-events: none
+}
+
+.eco-stage {
+  position: relative;
+  aspect-ratio: 900/590;
+  container-type: inline-size
+}
+
+.eco-stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible
+}
+
+.eco-hub,
+.eco-node {
+  position: absolute;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff
+}
+
+.eco-hub {
+  left: 34.11%;
+  top: 0;
+  width: 31.78%;
+  border: clamp(5px, 1.6cqw, 14px) solid #ececee;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .3), inset 0 3px 10px rgba(0, 0, 0, .3)
+}
+
+.eco-hub img {
+  width: 72%;
+  height: auto
+}
+
+.eco-node {
+  width: 23.33%;
+  border: clamp(4px, 1.2cqw, 11px) solid var(--c);
+  color: var(--c);
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 3px 7px rgba(0, 0, 0, .2), inset 0 3px 8px rgba(0, 0, 0, .25);
+  transition: transform .2s, background-color .2s
+}
+
+.eco-node:hover {
+  transform: scale(1.06)
+}
+
+.eco-node i {
+  font-size: clamp(15px, 3.6cqw, 32px);
+  margin-bottom: .35em
+}
+
+.eco-node span {
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(10px, 2cqw, 18px);
+  line-height: 1.25;
+  padding: 0 4px
+}
+
+#eco1:checked~.eco-stage .eco-n1,
+#eco2:checked~.eco-stage .eco-n2,
+#eco3:checked~.eco-stage .eco-n3,
+#eco4:checked~.eco-stage .eco-n4,
+#eco5:checked~.eco-stage .eco-n5 {
+  background: var(--c);
+  color: #fff
+}
+
+#eco1:focus-visible~.eco-stage .eco-n1,
+#eco2:focus-visible~.eco-stage .eco-n2,
+#eco3:focus-visible~.eco-stage .eco-n3,
+#eco4:focus-visible~.eco-stage .eco-n4,
+#eco5:focus-visible~.eco-stage .eco-n5 {
+  outline: 3px solid #0d3d6b;
+  outline-offset: 4px
+}
+
+.eco-desc {
+  display: grid;
+  max-width: 640px;
+  margin: 32px auto 0;
+  text-align: center
+}
+
+.eco-hub {
+  cursor: pointer
+}
+
+.eco-desc>div {
+  grid-area: 1/1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .5s ease, transform .5s ease, visibility .5s
+}
+
+.eco-slogan {
+  font-size: clamp(1.2rem, 3vw, 1.7rem);
+  font-weight: 700;
+  color: #e87e23 !important
+}
+
+#eco0:focus-visible~.eco-stage .eco-hub {
+  outline: 3px solid #0d3d6b;
+  outline-offset: 4px
+}
+
+.eco-desc h3 {
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: #222
+}
+
+.eco-desc p {
+  line-height: 1.8;
+  color: #475569
+}
+
+#eco1:checked~.eco-desc .eco-d1,
+#eco2:checked~.eco-desc .eco-d2,
+#eco3:checked~.eco-desc .eco-d3,
+#eco4:checked~.eco-desc .eco-d4,
+#eco5:checked~.eco-desc .eco-d5,
+#eco0:checked~.eco-desc .eco-d0 {
+  visibility: visible;
+  opacity: 1;
+  transform: none
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+  .eco-node,
+  .eco-desc>div {
+    transition: none;
+    transform: none
+  }
+}
+
+.ov-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 20px 56px
+}
+
+.ov {
+  display: grid;
+  gap: 48px
+}
+
+.ov-fields h3,
+.ov blockquote p {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 500
+}
+
+.ov h1 {
+  font-family: "Be Vietnam Pro", Inter, Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: #0d3d6b;
+  margin-bottom: 24px
+}
+
+.ov-facts p {
+  border-top: 1px solid #dde1e7;
+  padding: 18px 0;
+  line-height: 1.9;
+  color: #475569
+}
+
+.ov-facts strong {
+  color: #0d3d6b
+}
+
+.ov blockquote {
+  align-self: start;
+  margin: 8px;
+  padding: 40px 36px;
+  background: #0d3d6b;
+  color: #fff;
+  outline: 1px solid #e87e23;
+  outline-offset: 7px
+}
+
+.ov blockquote p {
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.9
+}
+
+.ov blockquote footer {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, .25);
+  font-weight: 600;
+  letter-spacing: .08em
+}
+
+.ov blockquote small {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+  color: #f3b57c
+}
+
+.ov-fields {
+  display: grid;
+  margin-top: 56px;
+  border-top: 1px solid #0d3d6b;
+  border-bottom: 1px solid #dde1e7
+}
+
+.ov-fields>div {
+  text-align: center;
+  padding: 28px 16px
+}
+
+.ov-fields h3 {
+  font-size: 1.45rem;
+  color: #0d3d6b
+}
+
+.ov-fields h3::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: #e87e23;
+  margin: 10px auto
+}
+
+.ov-fields p {
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .75rem;
+  color: #64748b
+}
+
+@media (min-width:900px) {
+  .ov {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 72px
+  }
+
+  .ov-fields {
+    grid-template-columns: repeat(3, 1fr)
+  }
+
+  .ov-fields>div+div {
+    border-left: 1px solid #dde1e7
+  }
+}
+
+section[hidden],
+#metrics-ribbon[hidden] {
+  display: none !important
+}
+
+main>section {
+  overflow-x: clip
+}
+
+.pv-slide {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.22, .61, .36, 1)
+}
+
+@media (min-width:768px) {
+  .pv-slide.from-left {
+    transform: translateX(-80px)
+  }
+
+  .pv-slide.from-right {
+    transform: translateX(80px)
+  }
+}
+
+.pv-slide.is-in {
+  opacity: 1;
+  transform: none !important
+}

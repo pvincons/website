@@ -827,3 +827,205 @@ document.addEventListener('DOMContentLoaded', function () {
     PVSidebar.init();   // dựng sidebar Thông báo mới nhất + Tin mới nhất (nếu trang có [data-latest-sidebar])
     PVReveal.init();    // thẻ/khối trượt vào khi cuộn (nếu trang có [data-reveal-cards] hoặc [data-reveal])
 });
+
+/* =====================================================================
+   core-values.js  -  Carousel "Xây dựng những giá trị cốt lõi" (about.html)
+
+   Cấu hình (đặt ngay trên thẻ HTML, không cần sửa file này):
+     <section id="gia-tri-cot-loi" data-interval="4000">   thời gian giữa 2 lần tự lướt (ms)
+     <article class="cv-slide" data-img="..." data-tone="gold|orange|blue">  ảnh nền + tông dự phòng
+
+   Cấu trúc file:
+     1. Khởi tạo, nhân bản slide đầu/cuối để lặp vô hạn, tải sẵn ảnh
+     2. Vị trí & hiển thị  (offset, render, go)
+     3. Điều khiển tay      (mũi tên, thanh vị trí, phím, vuốt)
+     4. Tự động lướt        (tạm dừng khi rê chuột / focus / kéo / ẩn tab / ngoài màn hình)
+   ===================================================================== */
+(function () {
+    var viewport = document.getElementById('cvViewport');
+    var track = document.getElementById('cvTrack');
+    var barsBox = document.getElementById('cvBars');
+    var status = document.getElementById('cvStatus');
+    if (!viewport || !track) return;
+
+    var section = viewport.closest('.cv');
+    var originals = Array.prototype.slice.call(track.children);
+
+    // ---------- 1. Khởi tạo, nhân bản slide, tải sẵn ảnh ----------
+    // Ảnh nền lấy từ data-img của từng slide; tải và giải mã sẵn để lúc trượt không bị khựng
+    originals.forEach(function (s) {
+        var src = s.getAttribute('data-img');
+        if (!src) return;
+        // đổi sang đường dẫn tuyệt đối theo trang HTML (nếu để tương đối, trình duyệt sẽ tính theo thư mục của file CSS)
+        var abs = new URL(src, document.baseURI).href;
+        s.style.setProperty('--cv-img', 'url("' + abs + '")');
+        var im = new Image();
+        im.decoding = 'async';
+        im.src = abs;
+        if (im.decode) im.decode().catch(function () { });
+    });
+    var n = originals.length;
+    var names = originals.map(function (s) { return s.querySelector('.cv-title').textContent; });
+
+    // Nhân bản slide đầu/cuối để lặp vô hạn
+    function clone(el) {
+        var c = el.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        c.removeAttribute('role');
+        c.removeAttribute('aria-label');
+        return c;
+    }
+    track.insertBefore(clone(originals[n - 1]), originals[0]);
+    track.appendChild(clone(originals[0]));
+
+    var slides = Array.prototype.slice.call(track.children);
+    var idx = 1;          // vị trí trong track (1..n là slide thật)
+    var busy = false;
+
+    // Thanh chọn vị trí
+    var bars = names.map(function (name, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cv-bar';
+        b.setAttribute('aria-label', name);
+        b.addEventListener('click', function () { go(i + 1); });
+        barsBox.appendChild(b);
+        return b;
+    });
+
+    // ---------- 2. Vị trí & hiển thị (offset, render, go) ----------
+    function offset() {
+        var cs = getComputedStyle(viewport.closest('.cv'));
+        var vw = viewport.clientWidth;
+        var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        var peek = parseFloat(cs.getPropertyValue('--cv-peek'));
+        var peekPx = cs.getPropertyValue('--cv-peek').indexOf('%') > -1 ? vw * peek / 100 : peek;
+        var sw = slides[0].offsetWidth;
+        return peekPx + gap - idx * (sw + gap);
+    }
+
+    function render(animate) {
+        if (!animate) { section.classList.add('is-jumping'); track.classList.add('no-anim'); }
+        track.style.transform = 'translate3d(' + offset() + 'px,0,0)';
+
+        var real = ((idx - 1) % n + n) % n;
+        slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
+        bars.forEach(function (b, i) {
+            if (i === real) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        });
+        status.textContent = (real + 1) + ' trên ' + n + ': ' + names[real];
+
+        if (!animate) {
+            void track.offsetWidth; // áp dụng ngay trạng thái mới, không hiệu ứng
+            track.classList.remove('no-anim');
+            section.classList.remove('is-jumping');
+        }
+    }
+
+    var go = function (target) {
+        if (busy || target === idx) return;
+        busy = true;
+        idx = target;
+        render(true);
+        window.setTimeout(function () { busy = false; }, 960);
+    };
+
+    // Sau khi trượt tới bản nhân bản thì nhảy về slide thật (không hiệu ứng)
+    track.addEventListener('transitionend', function (e) {
+        if (e.target !== track || e.propertyName !== 'transform') return;
+        if (idx === 0) { idx = n; render(false); }
+        else if (idx === n + 1) { idx = 1; render(false); }
+        busy = false;
+    });
+
+    // ---------- 3. Điều khiển tay (mũi tên, thanh vị trí, phím, vuốt) ----------
+    document.getElementById('cvPrev').addEventListener('click', function () { go(idx - 1); });
+    document.getElementById('cvNext').addEventListener('click', function () { go(idx + 1); });
+
+    viewport.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+    });
+
+    // Vuốt / kéo
+    var startX = null;
+    viewport.addEventListener('pointerdown', function (e) {
+        if (e.button !== undefined && e.button !== 0) return;
+        startX = e.clientX;
+        viewport.classList.add('is-dragging');
+    });
+    function endDrag(e) {
+        if (startX === null) return;
+        var dx = e.clientX - startX;
+        startX = null;
+        viewport.classList.remove('is-dragging');
+        if (Math.abs(dx) > 50) go(dx < 0 ? idx + 1 : idx - 1);
+    }
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', function () { startX = null; viewport.classList.remove('is-dragging'); });
+    viewport.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    // ---------- 4. Tự động lướt ----------
+
+    var INTERVAL = parseInt(section.getAttribute('data-interval'), 10) || 4000;
+    section.style.setProperty('--cv-interval', INTERVAL + 'ms');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var timer = null, hovering = false, focused = false, dragging = false, inView = false;
+
+    function canPlay() {
+        return !reduce && inView && !hovering && !focused && !dragging && !document.hidden;
+    }
+
+    function restartFill() {
+        var cur = barsBox.querySelector('[aria-current]');
+        if (!cur) return;
+        cur.removeAttribute('aria-current');
+        void cur.offsetWidth;
+        cur.setAttribute('aria-current', 'true');
+    }
+
+    function schedule() {
+        window.clearTimeout(timer);
+        var play = canPlay();
+        section.classList.toggle('is-paused', !play);
+        if (play) {
+            timer = window.setTimeout(function () { go(idx + 1); }, INTERVAL);
+        }
+    }
+
+    // Chuyển slide bằng tay (hoặc tự động) đều đặt lại đồng hồ
+    var baseGo = go;
+    go = function (t) { baseGo(t); schedule(); };
+
+    var wrap = viewport.closest('.cv-wrap');
+    wrap.addEventListener('mouseenter', function () { hovering = true; schedule(); });
+    wrap.addEventListener('mouseleave', function () { hovering = false; restartFill(); schedule(); });
+    wrap.addEventListener('focusin', function (e) {
+        if (e.target.matches && e.target.matches(':focus-visible')) { focused = true; schedule(); }
+    });
+    wrap.addEventListener('focusout', function () { focused = false; restartFill(); schedule(); });
+    viewport.addEventListener('pointerdown', function () { dragging = true; schedule(); });
+    viewport.addEventListener('pointerup', function () { dragging = false; schedule(); });
+    viewport.addEventListener('pointercancel', function () { dragging = false; schedule(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) restartFill(); schedule(); });
+
+    // Chỉ chạy khi phần này đang nằm trong màn hình
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+            inView = entries[0].isIntersecting;
+            if (inView) restartFill();
+            schedule();
+        }, { threshold: 0.35 }).observe(viewport);
+    } else {
+        inView = true;
+    }
+
+    // Tính lại vị trí khi khung đổi kích thước (kể cả lúc tab được hiện ra từ trạng thái ẩn)
+    if ('ResizeObserver' in window) {
+        new ResizeObserver(function () { render(false); }).observe(viewport);
+    } else {
+        window.addEventListener('resize', function () { render(false); });
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(false); });
+    render(false);
+})();
