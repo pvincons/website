@@ -1,10 +1,12 @@
-/* Hiệu ứng pháo hoa nâng cấp (chỉ pháo hoa, không kèm chữ hay bảng) */
+/* Hiệu ứng pháo hoa nâng cấp & Chữ "CHÚC MỪNG NĂM MỚI" bằng hạt pháo hoa */
 (function () {
   // ===== CẤU HÌNH =====
   const START = new Date(2026, 11, 31);      // 31/12/2026 (tháng tính từ 0)
   const END = new Date(2027, 0, 4);          // tự tắt từ 0h ngày 04/01/2027
   const DURATION = 20;                       // số giây bắn mỗi lần tải trang
-  const MAX_SPARKS = 1400;                   // giới hạn số tia để luôn mượt trên điện thoại
+  const TEXT_MESSAGE = 'CHÚC MỪNG NĂM MỚI';  // chữ tạo bằng hiệu ứng pháo hoa
+  const TEXT_TIMES = [1.8, 12.2];            // thời điểm (giây) bắn quả pháo chữ
+  const MAX_SPARKS = 1400;                   // giới hạn số tia pháo thường để luôn mượt
 
   // Bảng màu lễ hội (đỏ, vàng kim, cam, hồng đào, xanh ngọc, lam sáng, tím)
   const COLORS = [
@@ -12,6 +14,7 @@
     '#ec407a', '#26c6da', '#42a5f5', '#ab47bc', '#66bb6a'
   ];
   const GOLD_COLORS = ['#fff5cc', '#ffd54f', '#ffb300', '#f58220'];
+  const TEXT_COLORS = ['#ffd54f', '#ffb300', '#ff5252', '#ffe082', '#ff8a65'];
 
   function start() {
     const now = new Date();
@@ -40,8 +43,10 @@
 
     const rockets = [];
     const sparks = [];
+    const textSparks = [];
     const flashes = [];
     const rings = [];
+    const textFired = TEXT_TIMES.map(() => false);
     const startTime = performance.now();
     let last = startTime;
     let nextLaunch = startTime;
@@ -49,6 +54,126 @@
     const rand = (min, max) => min + Math.random() * (max - min);
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
     const pickOther = (color) => pick(COLORS.filter((c) => c !== color)) || '#ffd54f';
+
+    // Lấy mẫu pixel từ văn bản để biến chữ thành các điểm pháo hoa
+    function sampleTextPoints(text, centerX, centerY) {
+      const isMobile = w < 700;
+      const lines = isMobile && text.split(' ').length > 2
+        ? ['CHÚC MỪNG', 'NĂM MỚI']
+        : [text];
+
+      const off = document.createElement('canvas');
+      const octx = off.getContext('2d');
+      const maxWidth = w * (isMobile ? 0.9 : 0.82);
+
+      let fontSize = isMobile ? Math.min(w * 0.11, 48) : Math.min(w * 0.068, 76);
+      octx.font = `900 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif`;
+
+      const widest = Math.max(...lines.map((line) => octx.measureText(line).width));
+      if (widest > maxWidth && widest > 0) {
+        fontSize = Math.floor(fontSize * (maxWidth / widest));
+      }
+
+      const lineHeight = fontSize * 1.24;
+      const pad = 20;
+      off.width = Math.ceil(Math.max(w * 0.92, 240));
+      off.height = Math.ceil(lines.length * lineHeight + pad * 2);
+
+      octx.font = `900 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif`;
+      octx.textAlign = 'center';
+      octx.textBaseline = 'middle';
+      octx.fillStyle = '#ffffff';
+
+      lines.forEach((line, idx) => {
+        const ly = pad + lineHeight * (idx + 0.5);
+        octx.fillText(line, off.width / 2, ly);
+      });
+
+      const img = octx.getImageData(0, 0, off.width, off.height).data;
+      const step = isMobile ? 4 : Math.max(4, Math.round(fontSize / 13));
+      const pts = [];
+
+      for (let py = 0; py < off.height; py += step) {
+        for (let px = 0; px < off.width; px += step) {
+          if (img[(py * off.width + px) * 4 + 3] > 140) {
+            pts.push({
+              x: centerX + (px - off.width / 2),
+              y: centerY + (py - off.height / 2)
+            });
+          }
+        }
+      }
+
+      // Giới hạn số hạt chữ để mượt trên mọi thiết bị mà vẫn sắc nét
+      const maxPts = isMobile ? 520 : 900;
+      if (pts.length > maxPts) {
+        const stride = pts.length / maxPts;
+        const sampled = [];
+        for (let i = 0; i < maxPts; i++) {
+          sampled.push(pts[Math.floor(i * stride)]);
+        }
+        return sampled;
+      }
+      return pts;
+    }
+
+    function explodeText(x, y) {
+      const pts = sampleTextPoints(TEXT_MESSAGE, x, y);
+      const isMobile = w < 700;
+
+      // Chớp sáng vàng ấm lớn tại tâm nổ chữ
+      flashes.push({
+        x, y,
+        color: '#ffd54f',
+        radius: isMobile ? 90 : 150,
+        life: 0.85
+      });
+      rings.push({
+        x, y,
+        color: '#ffd54f',
+        radius: 10,
+        maxRadius: isMobile ? 95 : 170,
+        life: 0.72
+      });
+
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        const angle = Math.atan2(p.y - y, p.x - x) + rand(-0.25, 0.25);
+        const burst = rand(1.5, 4.2);
+        const color = pick(TEXT_COLORS);
+
+        textSparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * burst,
+          vy: Math.sin(angle) * burst,
+          tx: p.x,
+          ty: p.y,
+          color,
+          phase: 'gather',    // gather -> hold -> fall
+          timer: 0,
+          holdTime: rand(2.9, 3.6) * 1000,
+          life: 1,
+          size: isMobile ? rand(1.8, 2.5) : rand(2.1, 3.0),
+          decay: rand(0.008, 0.014),
+          gravity: rand(0.03, 0.065),
+          twinkleOffset: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function launchTextRocket() {
+      rockets.push({
+        x: w * 0.5,
+        y: h + 12,
+        vx: 0,
+        vy: -h / 50,
+        targetY: h * (w < 700 ? 0.28 : 0.29),
+        color: '#ffd54f',
+        pattern: 'text',
+        trail: []
+      });
+    }
 
     function launch(isFinale, forcedX) {
       const startX = forcedX !== undefined ? forcedX : w * rand(0.08, 0.92);
@@ -99,6 +224,11 @@
     }
 
     function explode(x, y, color, pattern) {
+      if (pattern === 'text') {
+        explodeText(x, y);
+        return;
+      }
+
       const isMobile = w < 600;
       const secondary = pickOther(color);
 
@@ -272,12 +402,21 @@
     }
 
     function frame(time) {
-      const dt = Math.min((time - last) / 16.67, 3); // tốc độ đều trên mọi màn hình
+      const ms = Math.min(time - last, 50);
+      const dt = Math.min(ms / 16.67, 3); // tốc độ đều trên mọi màn hình
       last = time;
       const elapsed = time - startTime;
       const totalMs = DURATION * 1000;
       const launching = elapsed < totalMs;
       const isFinale = launching && elapsed > totalMs - 4000;
+
+      // Bắn quả pháo tạo chữ "CHÚC MỪNG NĂM MỚI" đúng thời điểm
+      TEXT_TIMES.forEach((sec, idx) => {
+        if (!textFired[idx] && elapsed >= sec * 1000 && sec < DURATION - 1) {
+          textFired[idx] = true;
+          launchTextRocket();
+        }
+      });
 
       if (launching && time >= nextLaunch) {
         if (isFinale) {
@@ -343,25 +482,25 @@
         r.y += r.vy * dt;
         r.vy += 0.042 * dt;
 
+        const isTextRocket = r.pattern === 'text';
         for (let t = 1; t < r.trail.length; t++) {
           const ratio = t / r.trail.length;
-          ctx.globalAlpha = ratio * 0.75;
+          ctx.globalAlpha = ratio * (isTextRocket ? 0.9 : 0.75);
           drawLine(
             r.trail[t - 1].x, r.trail[t - 1].y,
             r.trail[t].x, r.trail[t].y,
             '#ffd54f',
-            1.1 + ratio * 2.0
+            (isTextRocket ? 1.8 : 1.1) + ratio * (isTextRocket ? 2.6 : 2.0)
           );
         }
 
         ctx.globalAlpha = 1;
         ctx.fillStyle = '#fffbe8';
         ctx.beginPath();
-        ctx.arc(r.x, r.y, 2.9, 0, Math.PI * 2);
+        ctx.arc(r.x, r.y, isTextRocket ? 3.8 : 2.9, 0, Math.PI * 2);
         ctx.fill();
 
-        // Bụi lửa rơi theo tên lửa
-        if (Math.random() < 0.5) {
+        if (Math.random() < (isTextRocket ? 0.8 : 0.5)) {
           addSpark({
             x: r.x + rand(-1.5, 1.5),
             y: r.y + rand(0, 4),
@@ -383,7 +522,7 @@
         }
       }
 
-      // Vẽ các tia pháo hoa
+      // Vẽ các tia pháo hoa thường
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
         s.px = s.x;
@@ -448,9 +587,101 @@
         }
       }
 
+      // Vẽ các hạt pháo hoa ghép thành chữ "CHÚC MỪNG NĂM MỚI"
+      for (let i = textSparks.length - 1; i >= 0; i--) {
+        const p = textSparks[i];
+        p.timer += ms;
+
+        if (p.phase === 'gather') {
+          const dx = p.tx - p.x;
+          const dy = p.ty - p.y;
+          p.vx = p.vx * Math.pow(0.84, dt) + dx * 0.085 * dt;
+          p.vy = p.vy * Math.pow(0.84, dt) + dy * 0.085 * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          if (Math.hypot(dx, dy) < 1.8 && Math.hypot(p.vx, p.vy) < 0.8) {
+            p.x = p.tx;
+            p.y = p.ty;
+            p.vx = 0;
+            p.vy = 0;
+            p.phase = 'hold';
+            p.timer = 0;
+          }
+        } else if (p.phase === 'hold') {
+          // Rung nhẹ và lấp lánh như tia pháo đang cháy
+          p.x = p.tx + Math.sin(time * 0.008 + p.twinkleOffset) * 0.45;
+          p.y = p.ty + Math.cos(time * 0.009 + p.twinkleOffset) * 0.45;
+
+          // Rơi vài bụi lửa nhỏ từ nét chữ
+          if (Math.random() < 0.0035) {
+            addSpark({
+              x: p.x, y: p.y,
+              vx: rand(-0.25, 0.25),
+              vy: rand(0.2, 0.8),
+              color: p.color,
+              decay: rand(0.03, 0.055),
+              gravity: 0.035,
+              friction: 0.96,
+              size: 1.2,
+              tailScale: 2.0,
+              core: false
+            });
+          }
+
+          if (p.timer >= p.holdTime) {
+            p.phase = 'fall';
+            p.vx = rand(-0.65, 0.65);
+            p.vy = rand(-0.4, 0.5);
+          }
+        } else {
+          p.vx *= Math.pow(0.97, dt);
+          p.vy = p.vy * Math.pow(0.97, dt) + p.gravity * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life -= p.decay * dt;
+          if (p.life <= 0) {
+            textSparks.splice(i, 1);
+            continue;
+          }
+        }
+
+        const pulse = p.phase === 'hold'
+          ? 0.78 + 0.22 * Math.sin(time * 0.015 + p.twinkleOffset)
+          : 1;
+        const alpha = p.life * pulse;
+
+        // Vòng viền đậm nhẹ giúp hạt chữ rõ trên cả nền sáng và nền tối
+        ctx.globalAlpha = alpha * 0.35;
+        ctx.fillStyle = '#4a0c0c';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size + 1.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hào quang màu pháo hoa
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Lõi sáng trắng vàng
+        ctx.globalAlpha = alpha * 0.9;
+        ctx.fillStyle = '#fffdf0';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, Math.max(0.7, p.size * 0.45), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       ctx.globalAlpha = 1;
 
-      if (launching || rockets.length || sparks.length || flashes.length || rings.length) {
+      if (
+        launching ||
+        rockets.length ||
+        sparks.length ||
+        textSparks.length ||
+        flashes.length ||
+        rings.length
+      ) {
         requestAnimationFrame(frame);
       } else {
         window.removeEventListener('resize', resize);
