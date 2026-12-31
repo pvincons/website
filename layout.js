@@ -1,7 +1,12 @@
 // ==========================================
 // CẤU HÌNH CỔNG GỬI MAIL FORMSPREE
 // ==========================================
-const FORMSPREE_URL = "https://formspree.io/f/xzdnldga"; 
+const FORMSPREE_URL = "https://formspree.io/f/xzdnldga";
+
+// Hiệu ứng pháo hoa (fireworks)
+const fw = document.createElement('script');
+fw.src = '/fireworks.js';
+document.head.appendChild(fw);
 
 // ==========================================
 // TIỆN ÍCH COOKIE + ĐỒNG Ý COOKIE (COOKIE CONSENT)
