@@ -1,8 +1,8 @@
 /* Hiệu ứng tuyết rơi mùa đông lạnh giá */
 (function () {
   // ===== CẤU HÌNH =====
-  const START = new Date(2027, 0, 1);   // bắt đầu 0h ngày 01/01/2027 (tháng tính từ 0)
-  const END = new Date(2027, 1, 1);     // tắt từ 0h ngày 01/02/2027 (chạy hết ngày 31/01)
+  const START = new Date(2027, 0, 4);   // bắt đầu 0h ngày 01/01/2027 (tháng tính từ 0)
+  const END = new Date(2027, 1, 20);     // tắt từ 0h ngày 01/02/2027 (chạy hết ngày 31/01)
   const DURATION = 10;      // số giây tuyết rơi mỗi lần tải trang
   const DENSITY = 1;        // lượng tuyết: 0.5 = thưa, 2 = bão tuyết
   const WIND = 1;           // sức gió: 0 = lặng gió, 2 = gió mạnh
