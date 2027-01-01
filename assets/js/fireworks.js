@@ -5,13 +5,15 @@
   const END = new Date(2027, 0, 4);       // tự tắt từ 0h ngày 04/01/2027
   const DURATION = 10;                    // số giây bắn mỗi lần tải trang
   const SKY = 0.75;                       // độ tối nền trời: 0 = không tối, 1 = đen đặc
-  const MAX_STARS = 3500;                 // giới hạn số tia để luôn mượt
+  const MAX_STARS = 4500;                 // giới hạn số tia để luôn mượt
+  const BLOOM = true;                     // quầng sáng rực (tắt nếu máy yếu bị giật)
 
   const COLORS = ['255,70,70', '255,150,40', '80,255,140', '60,200,255',
     '120,130,255', '215,100,255', '255,90,170'];
   const GOLD = '255,190,80';
   const SILVER = '225,235,255';
   const WHITE = '255,250,235';
+  const EMBER = '255,105,40';              // màu than hồng khi tia sắp tắt
 
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -48,6 +50,13 @@
     canvas.setAttribute('aria-hidden', 'true');
     document.body.append(sky, canvas);
     const ctx = canvas.getContext('2d');
+    // Bản sao thu nhỏ rồi làm nhoè, chồng lên trên để ánh sáng toả như ảnh chụp thật
+    const bloom = document.createElement('canvas');
+    bloom.style.cssText = layer + 'z-index:99999;filter:blur(8px) brightness(1.4);' +
+      'mix-blend-mode:screen;opacity:.85';
+    bloom.setAttribute('aria-hidden', 'true');
+    if (BLOOM) document.body.append(bloom);
+    const bctx = bloom.getContext('2d');
     requestAnimationFrame(() => (sky.style.opacity = SKY));
 
     let w, h;
@@ -58,6 +67,8 @@
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      bloom.width = Math.ceil(w / 4);
+      bloom.height = Math.ceil(h / 4);
     }
     resize();
     window.addEventListener('resize', resize);
@@ -70,7 +81,7 @@
     function addStar(x, y, vx, vy, color, opt) {
       if (stars.length >= MAX_STARS) return;
       stars.push(Object.assign({
-        x, y, px: x, py: y, vx, vy, color, age: 0,
+        x, y, px: x, py: y, vx, vy, color, age: 0, phase: rand(0, 6.28),
         ttl: rand(70, 95), drag: 0.955, gravity: 0.045, size: 2.2, halo: 16
       }, opt));
     }
@@ -93,7 +104,8 @@
     }
 
     const G = 0.14;
-    const flash = (x, y, color, size) => flashes.push({ x, y, color, size, life: 1 });
+    const flash = (x, y, color, size, power = 0.35, decay = 0.09) =>
+      flashes.push({ x, y, color, size, power, decay, life: 1 });
     const burstOf = (x, y, n, speed, color, opt) => {
       for (let i = 0; i < n; i++) {
         const a = rand(0, Math.PI * 2), v = speed * rand(0.3, 1);
@@ -167,7 +179,9 @@
       let main = a;
 
       if (type === 'peony') {        // cầu tròn, màu đậm, không đuôi, tan nhanh
-        const o = { ttl: 58, size: 3.4, halo: 22, tail: 0 };
+        // đổi màu giữa chừng như pháo thật
+        const o = { ttl: 68, size: 3.2, halo: 22, tail: 2,
+          color2: pick(COLORS.filter((c) => c !== a)) };
         sphere(x, y, n(190), R, a, o);
         sphere(x, y, n(60), R * 0.5, b, o);
       } else if (type === 'chrys') { // dày đặc, đuôi sáng kéo dài
@@ -177,6 +191,17 @@
         main = pick([GOLD, GOLD, SILVER]);
         sphere(x, y, n(130), R, main,
           { ttl: 210, drag: 0.94, gravity: 0.045, tail: 6, dust: 0.22, size: 1.5, halo: 9 });
+      } else if (type === 'kamuro') { // vương miện vàng lấp lánh, rủ xuống
+        main = GOLD;
+        sphere(x, y, n(200), R * 1.15, GOLD, { ttl: 170, drag: 0.935, gravity: 0.04,
+          tail: 5, dust: 0.2, size: 1.6, halo: 8, glitter: true });
+      } else if (type === 'multi') {  // bom mẹ nổ ra nhiều bom con
+        sphere(x, y, n(9), R * 1.1, WHITE, { ttl: 36, size: 2.6, tail: 4, dust: 0.3,
+          end: (s) => {
+            const c = pick(COLORS);
+            flash(s.x, s.y, c, R * 0.9);
+            sphere(s.x, s.y, n(40), R * 0.32, c, { ttl: 48, size: 2.2, tail: 2 });
+          } });
       } else if (type === 'crossette') {
         sphere(x, y, n(18), R, a,
           { ttl: 34, size: 3.4, tail: 4, dust: 0.5, end: crossSplit });
@@ -211,6 +236,8 @@
         sphere(x, y, n(45), R * 0.35, b, { ttl: 60 });
       }
       flash(x, y, main, R * 2.6);
+      flash(x, y, WHITE, R * 0.8, 0.8, 0.12);  // lõi chớp trắng lúc nổ
+      flash(x, y, main, R * 6, 0.07, 0.022);   // ánh pháo hắt sáng cả bầu trời
       for (let i = 0; i < 5; i++) {  // khói được ánh pháo hắt sáng
         smoke.push({ x: x + rand(-R, R) * 0.5, y: y + rand(-R, R) * 0.4,
           r: R * rand(0.6, 1), color: main, life: 1 });
@@ -218,7 +245,7 @@
     }
 
     const queue = ['peony', 'chrys', 'willow', 'comet', 'crossette', 'pearl',
-      'palm', 'dragon', 'fish', 'strobe', 'ring'];
+      'palm', 'dragon', 'fish', 'strobe', 'ring', 'multi', 'kamuro'];
     const types = queue.slice();
 
     function launch(x, type) {
@@ -234,7 +261,7 @@
     function waterfall(height, seconds) {
       falls.push({ y: h * height, until: elapsed + seconds });
     }
-    let showers = 0;
+    let showers = 0, crowned = false;
 
     function drawLine(o, color, width, alpha) {
       ctx.globalAlpha = alpha;
@@ -265,6 +292,10 @@
         }
         nextLaunch = elapsed + (finale ? rand(0.5, 0.7) : rand(0.8, 1.2));
       }
+      if (!crowned && elapsed > DURATION - 1) { // màn kết: ba vương miện vàng
+        crowned = true;
+        [0.22, 0.5, 0.78].forEach((p) => launch(w * p, 'kamuro'));
+      }
       if (showers === 0 && elapsed > DURATION * 0.4) { showers = 1; waterfall(0.22, 4); }
       if (showers === 1 && elapsed > DURATION - 6) { // thác đôi lúc cao trào
         showers = 2;
@@ -276,7 +307,7 @@
       }
       for (let i = falls.length - 1; i >= 0; i--) {
         const f = falls[i];
-        for (let j = w < 600 ? 4 : 9; j > 0; j--) {
+        for (let j = Math.round((w < 600 ? 4 : 9) * dt); j > 0; j--) {
           addStar(w * rand(0.1, 0.9), f.y + rand(-2, 2), rand(-0.25, 0.25), rand(0.4, 2),
             pick([GOLD, SILVER, WHITE, '255,130,50']),
             { ttl: rand(70, 150), drag: 0.985, gravity: 0.045, size: 1.3,
@@ -288,15 +319,15 @@
       // Làm mờ dần khung hình cũ để tạo vệt sáng lưu lại
       ctx.globalCompositeOperation = 'destination-out';
       ctx.globalAlpha = 1;
-      ctx.fillStyle = `rgba(0,0,0,${1 - Math.pow(0.7, dt)})`;
+      ctx.fillStyle = `rgba(0,0,0,${1 - Math.pow(0.74, dt)})`;
       ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'lighter'; // các tia chồng nhau sẽ rực lên
       ctx.lineCap = 'round';
 
       for (let i = flashes.length - 1; i >= 0; i--) {
         const f = flashes[i];
-        drawGlow(f.x, f.y, f.color, f.size, f.life * 0.35);
-        if ((f.life -= 0.09 * dt) <= 0) flashes.splice(i, 1);
+        drawGlow(f.x, f.y, f.color, f.size, f.life * f.power);
+        if ((f.life -= f.decay * dt) <= 0) flashes.splice(i, 1);
       }
 
       for (let i = rockets.length - 1; i >= 0; i--) {
@@ -308,7 +339,7 @@
         r.y += r.vy * dt;
         drawLine(r, GOLD, 2.2, 0.9);
         drawGlow(r.x, r.y, GOLD, 18, 0.9);
-        addStar(r.x, r.y, rand(-0.5, 0.5), rand(0.4, 1.8), GOLD,
+        if (Math.random() < dt) addStar(r.x, r.y, rand(-0.5, 0.5), rand(0.4, 1.8), GOLD,
           { ttl: rand(14, 30), size: 1, halo: 0, gravity: 0.03 });
         if (r.vy >= -1) {
           explode(r.x, r.y, r.type);
@@ -337,7 +368,7 @@
         s.px = s.x;
         s.py = s.y;
         if (s.fish) {
-          const angle = Math.atan2(s.vy, s.vx) + Math.sin(s.age * 0.28 + i) * 0.22 * dt;
+          const angle = Math.atan2(s.vy, s.vx) + Math.sin(s.age * 0.28 + s.phase) * 0.22 * dt;
           const v = Math.hypot(s.vx, s.vy);
           s.vx = Math.cos(angle) * v;
           s.vy = Math.sin(angle) * v;
@@ -349,7 +380,11 @@
 
         let alpha = p < 0.65 ? 1 : (1 - p) / 0.35;
         if (s.strobe && p > 0.4 && Math.random() < 0.55) alpha *= 0.1;
-        const color = p < 0.07 ? WHITE : (s.color2 && p > 0.5 ? s.color2 : s.color);
+        let color = p < 0.07 ? WHITE : (s.color2 && p > 0.5 ? s.color2 : s.color);
+        if (p > 0.8) { // cháy tàn: ngả màu than hồng và nhấp nháy
+          color = EMBER;
+          alpha *= rand(0.45, 1);
+        }
         if (s.tail) { // đuôi mờ kéo dài phía sau
           drawLine({ x: s.x, y: s.y, px: s.x - (s.x - s.px) * s.tail,
             py: s.y - (s.y - s.py) * s.tail }, color, s.size * 0.6, alpha * 0.35);
@@ -358,9 +393,15 @@
         if (s.halo) drawGlow(s.x, s.y, color, s.halo, alpha * 0.55);
 
         if (s.dust && Math.random() < s.dust * dt) {
-          addStar(s.x, s.y, rand(-0.2, 0.2), rand(-0.1, 0.4), s.color,
+          addStar(s.x, s.y, rand(-0.2, 0.2), rand(-0.1, 0.4),
+            s.glitter && Math.random() < 0.3 ? WHITE : s.color,
             { ttl: rand(16, 42), size: 1, halo: 0, gravity: 0.015, strobe: true });
         }
+      }
+
+      if (BLOOM) {
+        bctx.clearRect(0, 0, bloom.width, bloom.height);
+        bctx.drawImage(canvas, 0, 0, bloom.width, bloom.height);
       }
 
       if (elapsed < DURATION || rockets.length || stars.length || flashes.length || timers.length || falls.length) {
@@ -368,6 +409,7 @@
       } else {
         window.removeEventListener('resize', resize);
         canvas.remove();
+        bloom.remove();
         sky.style.opacity = 0;
         setTimeout(() => sky.remove(), 1600);
       }
