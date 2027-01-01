@@ -1,30 +1,54 @@
-/* Hiệu ứng pháo hoa nâng cấp (chỉ pháo hoa, không chữ) */
+/* Hiệu ứng pháo hoa chân thực (chỉ pháo hoa, không chữ) */
 (function () {
   // ===== CẤU HÌNH =====
-  const START = new Date(2026, 11, 31);      // 31/12/2026 (tháng tính từ 0)
-  const END = new Date(2027, 0, 4);          // tự tắt từ 0h ngày 04/01/2027
-  const DURATION = 20;                       // số giây bắn mỗi lần tải trang
-  const MAX_SPARKS = 1600;                   // giới hạn số tia để luôn mượt trên điện thoại
+  const START = new Date(2026, 11, 31);   // 31/12/2026 (tháng tính từ 0)
+  const END = new Date(2027, 0, 4);       // tự tắt từ 0h ngày 04/01/2027
+  const DURATION = 20;                    // số giây bắn mỗi lần tải trang
+  const SKY = 0.72;                       // độ tối nền trời: 0 = không tối, 1 = đen đặc
+  const MAX_STARS = 2600;                 // giới hạn số tia để luôn mượt
 
-  // Bảng màu lễ hội (đỏ, vàng kim, cam, hồng đào, xanh ngọc, lam sáng, tím, lục)
-  const COLORS = [
-    '#ff3d3d', '#ffb300', '#ffd54f', '#ff7043',
-    '#ec407a', '#26c6da', '#42a5f5', '#ab47bc', '#66bb6a'
-  ];
-  const GOLD_COLORS = ['#fff5cc', '#ffd54f', '#ffb300', '#f58220'];
+  const COLORS = ['255,70,70', '255,150,40', '80,255,140', '60,200,255',
+    '120,130,255', '215,100,255', '255,90,170'];
+  const GOLD = '255,190,80';
+  const SILVER = '225,235,255';
+  const WHITE = '255,250,235';
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+  // Vẽ sẵn quầng sáng cho từng màu (nhanh hơn nhiều so với shadowBlur)
+  const sprites = {};
+  function glow(color) {
+    if (sprites[color]) return sprites[color];
+    const c = document.createElement('canvas');
+    c.width = c.height = 64;
+    const g = c.getContext('2d');
+    const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, `rgba(${color},1)`);
+    grad.addColorStop(0.2, `rgba(${color},0.45)`);
+    grad.addColorStop(0.5, `rgba(${color},0.1)`);
+    grad.addColorStop(1, `rgba(${color},0)`);
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 64, 64);
+    return (sprites[color] = c);
+  }
 
   function start() {
     const now = new Date();
     if (now < START || now >= END) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    const layer = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;';
+    const sky = document.createElement('div');
+    sky.style.cssText = layer + 'z-index:99998;opacity:0;transition:opacity 1.5s;' +
+      'background:linear-gradient(#020414,#0a1030 65%,#1b1a3a)';
     const canvas = document.createElement('canvas');
+    canvas.style.cssText = layer + 'z-index:99999';
+    sky.setAttribute('aria-hidden', 'true');
     canvas.setAttribute('aria-hidden', 'true');
-    // pointer-events:none để người dùng vẫn bấm được menu, nút, liên kết
-    canvas.style.cssText =
-      'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99999';
-    document.body.appendChild(canvas);
+    document.body.append(sky, canvas);
     const ctx = canvas.getContext('2d');
+    requestAnimationFrame(() => (sky.style.opacity = SKY));
 
     let w, h;
     function resize() {
@@ -38,478 +62,188 @@
     resize();
     window.addEventListener('resize', resize);
 
-    const rockets = [];
-    const sparks = [];
-    const flashes = [];
-    const rings = [];
-    const startTime = performance.now();
-    let last = startTime;
-    let nextLaunch = startTime;
-    let opened = false;
+    const rockets = [], stars = [], flashes = [];
+    let elapsed = 0, nextLaunch = 0.4, last = performance.now();
 
-    const rand = (min, max) => min + Math.random() * (max - min);
-    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-    const pickOther = (color) => pick(COLORS.filter((c) => c !== color)) || '#ffd54f';
-
-    function launch(isFinale, forcedX, forcedPattern) {
-      const startX = forcedX !== undefined ? forcedX : w * rand(0.08, 0.92);
-      const patternPool = [
-        'chrysanthemum', 'peony', 'willow', 'ring', 'crossette', 'heart', 'palm'
-      ];
-      const pattern = forcedPattern || (isFinale
-        ? pick(['chrysanthemum', 'peony', 'willow', 'crossette', 'palm'])
-        : pick(patternPool));
-      const color = (pattern === 'willow' || pattern === 'palm')
-        ? pick(GOLD_COLORS)
-        : (pattern === 'heart' ? pick(['#ff3d57', '#ec407a', '#ff7043']) : pick(COLORS));
-
-      rockets.push({
-        x: startX,
-        y: h + 10,
-        vx: rand(-1.35, 1.35),
-        vy: -rand(h / 68, h / 50),
-        targetY: h * rand(0.11, isFinale ? 0.5 : 0.42),
-        color,
-        pattern,
-        trail: []
-      });
+    function addStar(x, y, vx, vy, color, opt) {
+      if (stars.length >= MAX_STARS) return;
+      stars.push(Object.assign({
+        x, y, px: x, py: y, vx, vy, color, age: 0,
+        ttl: rand(70, 95), drag: 0.955, gravity: 0.045, size: 2.2, halo: 16
+      }, opt));
     }
 
-    function addSpark(opts) {
-      if (sparks.length >= MAX_SPARKS) return;
-      sparks.push({
-        x: opts.x,
-        y: opts.y,
-        px: opts.x,
-        py: opts.y,
-        vx: opts.vx,
-        vy: opts.vy,
-        color: opts.color,
-        tipColor: opts.tipColor || null,
-        life: 1,
-        decay: opts.decay,
-        gravity: opts.gravity ?? 0.058,
-        friction: opts.friction ?? 0.972,
-        size: opts.size ?? 2.4,
-        tailScale: opts.tailScale ?? 3.5,
-        twinkle: opts.twinkle ?? false,
-        core: opts.core ?? true,
-        crackle: opts.crackle ?? false,
-        splitAt: opts.splitAt ?? 0,
-        hasSplit: false
-      });
-    }
-
-    function explode(x, y, color, pattern) {
-      const isMobile = w < 600;
-      const secondary = pickOther(color);
-
-      // Chớp sáng mềm tại tâm nổ
-      flashes.push({
-        x, y, color,
-        radius: isMobile ? 52 : 90,
-        life: 0.78
-      });
-
-      // Vòng sóng xung kích lan tỏa
-      rings.push({
-        x, y, color,
-        radius: 6,
-        maxRadius: isMobile ? 52 : 90,
-        life: 0.68
-      });
-
-      if (pattern === 'chrysanthemum') {
-        const count = isMobile ? 56 : 100;
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + rand(-0.035, 0.035);
-          const speed = rand(2.6, isMobile ? 5.9 : 8.4);
-          addSpark({
-            x, y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            color,
-            tipColor: Math.random() < 0.45 ? secondary : null,
-            decay: rand(0.01, 0.016),
-            gravity: 0.052,
-            friction: 0.976,
-            size: rand(2.1, 3.3),
-            tailScale: 4.2,
-            twinkle: Math.random() < 0.38
-          });
-        }
-      } else if (pattern === 'peony') {
-        const outer = isMobile ? 48 : 88;
-        const inner = isMobile ? 24 : 44;
-        for (let i = 0; i < outer; i++) {
-          const angle = Math.random() * Math.PI * 2;
-          const speed = rand(3.5, isMobile ? 6.2 : 8.2);
-          addSpark({
-            x, y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            color,
-            decay: rand(0.012, 0.017),
-            gravity: 0.058,
-            friction: 0.969,
-            size: rand(2.1, 3.1),
-            twinkle: Math.random() < 0.32
-          });
-        }
-        for (let i = 0; i < inner; i++) {
-          const angle = Math.random() * Math.PI * 2;
-          const speed = rand(1.4, isMobile ? 3.2 : 4.5);
-          addSpark({
-            x, y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            color: secondary,
-            decay: rand(0.014, 0.021),
-            gravity: 0.048,
-            friction: 0.965,
-            size: rand(1.9, 2.7),
-            twinkle: true
-          });
-        }
-      } else if (pattern === 'willow') {
-        const count = isMobile ? 46 : 84;
-        for (let i = 0; i < count; i++) {
-          const angle = Math.random() * Math.PI * 2;
-          const speed = rand(1.8, isMobile ? 4.8 : 6.8);
-          addSpark({
-            x, y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 0.9,
-            color: pick(GOLD_COLORS),
-            decay: rand(0.0065, 0.011),
-            gravity: 0.092,
-            friction: 0.982,
-            size: rand(2.0, 3.0),
-            tailScale: 5.0,
-            twinkle: true,
-            crackle: Math.random() < 0.14
-          });
-        }
-      } else if (pattern === 'palm') {
-        // Pháo hoa cây cọ: tia lớn vươn cong rồi rơi lấp lánh
-        const branches = isMobile ? 10 : 14;
-        for (let b = 0; b < branches; b++) {
-          const angle = -Math.PI * 0.9 + (Math.PI * 0.8 * b) / (branches - 1) + rand(-0.08, 0.08);
-          const speed = rand(isMobile ? 4.4 : 6.2, isMobile ? 6.0 : 8.5);
-          for (let s = 0; s < 3; s++) {
-            const factor = 0.72 + s * 0.14;
-            addSpark({
-              x, y,
-              vx: Math.cos(angle) * speed * factor,
-              vy: Math.sin(angle) * speed * factor,
-              color: pick(GOLD_COLORS),
-              decay: rand(0.0085, 0.013),
-              gravity: 0.105,
-              friction: 0.978,
-              size: rand(2.6, 3.6) - s * 0.35,
-              tailScale: 5.4,
-              twinkle: true,
-              crackle: s === 2 && Math.random() < 0.55
-            });
-          }
-        }
-      } else if (pattern === 'crossette') {
-        const count = isMobile ? 14 : 22;
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + rand(-0.08, 0.08);
-          const speed = rand(3.6, isMobile ? 5.8 : 7.6);
-          addSpark({
-            x, y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            color,
-            tipColor: secondary,
-            decay: rand(0.015, 0.02),
-            gravity: 0.055,
-            friction: 0.974,
-            size: 3.2,
-            tailScale: 3.9,
-            splitAt: rand(0.48, 0.62)
-          });
-        }
-      } else if (pattern === 'heart') {
-        const count = isMobile ? 38 : 64;
-        const scale = isMobile ? 0.24 : 0.38;
-        for (let i = 0; i < count; i++) {
-          const t = (Math.PI * 2 * i) / count;
-          const hx = 16 * Math.pow(Math.sin(t), 3);
-          const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-          addSpark({
-            x, y,
-            vx: hx * scale,
-            vy: hy * scale,
-            color,
-            decay: rand(0.011, 0.015),
-            gravity: 0.026,
-            friction: 0.968,
-            size: 2.8,
-            tailScale: 2.9,
-            twinkle: Math.random() < 0.42
-          });
-        }
-      } else {
-        // Vòng sao đôi (ring)
-        const count = isMobile ? 36 : 62;
-        const speedOuter = isMobile ? 4.8 : 7.0;
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count;
-          addSpark({
-            x, y,
-            vx: Math.cos(angle) * speedOuter,
-            vy: Math.sin(angle) * speedOuter,
-            color,
-            decay: rand(0.012, 0.016),
-            gravity: 0.042,
-            friction: 0.972,
-            size: 3.0,
-            twinkle: false
-          });
-        }
-        const coreCount = isMobile ? 16 : 28;
-        for (let i = 0; i < coreCount; i++) {
-          const angle = (Math.PI * 2 * i) / coreCount;
-          addSpark({
-            x, y,
-            vx: Math.cos(angle) * (speedOuter * 0.46),
-            vy: Math.sin(angle) * (speedOuter * 0.46),
-            color: '#fff3c4',
-            decay: rand(0.015, 0.021),
-            gravity: 0.038,
-            friction: 0.965,
-            size: 2.4,
-            twinkle: true
-          });
-        }
+    // Phân bố tia trên mặt cầu 3D rồi chiếu xuống màn hình, giống pháo thật
+    function sphere(x, y, count, radius, color, opt) {
+      const tilt = rand(0, Math.PI * 2), turn = rand(0, Math.PI * 2);
+      const drag = opt.drag || 0.955;
+      for (let i = 0; i < count; i++) {
+        const u = 1 - (2 * (i + 0.5)) / count;
+        const r = Math.sqrt(1 - u * u);
+        const phi = i * 2.39996 + turn;
+        const z = r * Math.sin(phi);
+        const speed = radius * (1 - drag) * rand(0.9, 1.08);
+        addStar(x, y,
+          r * Math.cos(phi) * speed,
+          (u * Math.cos(tilt) - z * Math.sin(tilt)) * speed,
+          color, { ...opt, ttl: (opt.ttl || 80) * rand(0.85, 1.15) });
       }
     }
 
-    function drawLine(x1, y1, x2, y2, color, width) {
-      ctx.strokeStyle = color;
+    function explode(x, y, type) {
+      const k = w < 600 ? 0.55 : 1;
+      const n = (v) => Math.round(v * k);
+      const R = Math.min(w, h) * rand(0.25, 0.37);
+      const a = pick(COLORS);
+      const b = pick(COLORS.filter((c) => c !== a));
+      let main = a;
+
+      if (type === 'peony') {          // cầu hoa đổi màu, có nhụy
+        sphere(x, y, n(130), R, a, { color2: b });
+        sphere(x, y, n(50), R * 0.45, WHITE, { ttl: 60, size: 1.8 });
+      } else if (type === 'chrys') {   // cúc đại đóa, để lại bụi lửa
+        sphere(x, y, n(120), R, a, { ttl: 90, dust: 0.22 });
+      } else if (type === 'willow') {  // liễu rủ vàng kim
+        main = GOLD;
+        sphere(x, y, n(110), R, GOLD,
+          { ttl: 165, drag: 0.945, gravity: 0.04, dust: 0.3, size: 1.6 });
+      } else if (type === 'crackle') { // nổ lách tách ở cuối
+        main = GOLD;
+        sphere(x, y, n(90), R * 0.9, GOLD, { ttl: 65, crackle: true });
+      } else if (type === 'strobe') {  // sao bạc nhấp nháy
+        sphere(x, y, n(100), R, a, { color2: SILVER, ttl: 110, strobe: true });
+      } else {                         // vòng nhẫn nghiêng
+        const roll = rand(0, Math.PI), squash = rand(0.3, 0.65);
+        const speed = R * 0.045;
+        for (let i = 0; i < n(72); i++) {
+          const t = (i / n(72)) * Math.PI * 2;
+          const ex = Math.cos(t) * speed, ey = Math.sin(t) * speed * squash;
+          addStar(x, y,
+            ex * Math.cos(roll) - ey * Math.sin(roll),
+            ex * Math.sin(roll) + ey * Math.cos(roll), a, { size: 2.8 });
+        }
+        sphere(x, y, n(45), R * 0.35, b, { ttl: 60 });
+      }
+      flashes.push({ x, y, color: main, size: R * 2.6, life: 1 });
+    }
+
+    function launch(x, type) {
+      const y = h + 10;
+      const top = h * rand(0.15, 0.45);
+      rockets.push({
+        x, y, px: x, py: y,
+        vx: rand(-0.8, 0.8),
+        vy: -Math.sqrt(2 * 0.14 * (y - top)),
+        type: type || pick(['peony', 'peony', 'chrys', 'chrys', 'willow',
+          'crackle', 'strobe', 'ring'])
+      });
+    }
+
+    function drawLine(o, color, width, alpha) {
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = `rgb(${color})`;
       ctx.lineWidth = width;
       ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
+      ctx.moveTo(o.px, o.py);
+      ctx.lineTo(o.x, o.y);
       ctx.stroke();
     }
 
-    function frame(time) {
-      const dt = Math.min((time - last) / 16.67, 3); // tốc độ đều trên mọi màn hình
-      last = time;
-      const elapsed = time - startTime;
-      const totalMs = DURATION * 1000;
-      const launching = elapsed < totalMs;
-      const isFinale = launching && elapsed > totalMs - 4000;
+    function drawGlow(x, y, color, size, alpha) {
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(glow(color), x - size / 2, y - size / 2, size, size);
+    }
 
-      // Loạt mở màn 3 quả cân đối khi vừa tải trang
-      if (!opened && launching) {
-        opened = true;
-        launch(false, w * 0.22, 'peony');
-        launch(false, w * 0.5, 'chrysanthemum');
-        launch(false, w * 0.78, 'willow');
-        nextLaunch = time + rand(520, 760);
-      } else if (launching && time >= nextLaunch) {
-        if (isFinale) {
-          const salvo = Math.random() < 0.6 ? 3 : 2;
-          for (let k = 0; k < salvo; k++) {
-            const slotX = w * (0.1 + (k + Math.random() * 0.68) * (0.8 / salvo));
-            launch(true, slotX);
-          }
-          nextLaunch = time + rand(260, 430);
-        } else {
-          const salvo = Math.random() < 0.42 ? 2 : 1;
-          for (let k = 0; k < salvo; k++) launch(false);
-          nextLaunch = time + rand(360, 680);
+    function frame(time) {
+      const dt = Math.min((time - last) / 16.67, 3);
+      last = time;
+      elapsed += dt / 60;
+
+      // Bắn: thưa dần đầu, dồn dập ở 4 giây cuối
+      if (elapsed < DURATION && elapsed >= nextLaunch) {
+        const finale = elapsed > DURATION - 4;
+        const salvo = finale ? 3 : (Math.random() < 0.3 ? 2 : 1);
+        for (let i = 0; i < salvo; i++) {
+          launch(w * (0.1 + (0.8 * (i + Math.random())) / salvo),
+            finale && Math.random() < 0.5 ? 'willow' : undefined);
         }
+        nextLaunch = elapsed + (finale ? rand(0.4, 0.6) : rand(0.55, 1.1));
       }
 
-      ctx.clearRect(0, 0, w, h);
+      // Làm mờ dần khung hình cũ để tạo vệt sáng lưu lại
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = `rgba(0,0,0,${1 - Math.pow(0.78, dt)})`;
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter'; // các tia chồng nhau sẽ rực lên
       ctx.lineCap = 'round';
 
-      // Vẽ chớp sáng mềm tại tâm nổ
       for (let i = flashes.length - 1; i >= 0; i--) {
         const f = flashes[i];
-        f.life -= 0.055 * dt;
-        if (f.life <= 0) {
-          flashes.splice(i, 1);
-          continue;
-        }
-        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius);
-        grad.addColorStop(0, `rgba(255, 250, 225, ${f.life * 0.65})`);
-        grad.addColorStop(0.45, f.color);
-        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.globalAlpha = f.life * 0.46;
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-        ctx.fill();
+        drawGlow(f.x, f.y, f.color, f.size, f.life * 0.35);
+        if ((f.life -= 0.09 * dt) <= 0) flashes.splice(i, 1);
       }
 
-      // Vẽ vòng sóng xung kích
-      for (let i = rings.length - 1; i >= 0; i--) {
-        const ring = rings[i];
-        ring.radius += (ring.maxRadius - ring.radius) * 0.14 * dt;
-        ring.life -= 0.045 * dt;
-        if (ring.life <= 0) {
-          rings.splice(i, 1);
-          continue;
-        }
-        ctx.globalAlpha = ring.life * 0.38;
-        ctx.strokeStyle = ring.color;
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.arc(ring.x, ring.y, ring.radius, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      // Vẽ tên lửa bay lên kèm vệt sáng lấp lánh
       for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i];
-        r.trail.push({ x: r.x, y: r.y });
-        if (r.trail.length > 8) r.trail.shift();
-
-        r.x += r.vx * dt;
+        r.px = r.x;
+        r.py = r.y;
+        r.vy += 0.14 * dt;
+        r.x += (r.vx + Math.sin(r.y / 18) * 0.35) * dt;
         r.y += r.vy * dt;
-        r.vy += 0.042 * dt;
-
-        for (let t = 1; t < r.trail.length; t++) {
-          const ratio = t / r.trail.length;
-          ctx.globalAlpha = ratio * 0.78;
-          drawLine(
-            r.trail[t - 1].x, r.trail[t - 1].y,
-            r.trail[t].x, r.trail[t].y,
-            '#ffd54f',
-            1.1 + ratio * 2.1
-          );
-        }
-
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = '#fffbe8';
-        ctx.beginPath();
-        ctx.arc(r.x, r.y, 3.0, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (Math.random() < 0.52) {
-          addSpark({
-            x: r.x + rand(-1.5, 1.5),
-            y: r.y + rand(0, 4),
-            vx: rand(-0.45, 0.45),
-            vy: rand(0.3, 1.3),
-            color: '#ffd54f',
-            decay: rand(0.038, 0.068),
-            gravity: 0.025,
-            friction: 0.94,
-            size: 1.4,
-            tailScale: 2.0,
-            core: false
-          });
-        }
-
-        if (r.y <= r.targetY || r.vy >= -0.45) {
-          explode(r.x, r.y, r.color, r.pattern);
+        drawLine(r, GOLD, 2.2, 0.9);
+        drawGlow(r.x, r.y, GOLD, 18, 0.9);
+        addStar(r.x, r.y, rand(-0.5, 0.5), rand(0.4, 1.8), GOLD,
+          { ttl: rand(14, 30), size: 1, halo: 0, gravity: 0.03 });
+        if (r.vy >= -1) {
+          explode(r.x, r.y, r.type);
           rockets.splice(i, 1);
         }
       }
 
-      // Vẽ các tia pháo hoa
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i];
+      for (let i = stars.length - 1; i >= 0; i--) {
+        const s = stars[i];
+        s.age += dt;
+        const p = s.age / s.ttl;
+        if (p >= 1) {
+          if (s.crackle) {
+            for (let j = 0; j < 3; j++) {
+              addStar(s.x + rand(-14, 14), s.y + rand(-14, 14), 0, 0, WHITE,
+                { ttl: rand(6, 26), size: 2, halo: 12, strobe: true });
+            }
+          }
+          stars.splice(i, 1);
+          continue;
+        }
+        const drag = Math.pow(s.drag, dt);
         s.px = s.x;
         s.py = s.y;
-        const drag = Math.pow(s.friction, dt);
         s.vx *= drag;
         s.vy = s.vy * drag + s.gravity * dt;
         s.x += s.vx * dt;
         s.y += s.vy * dt;
-        s.life -= s.decay * dt;
 
-        // Tách nhánh cho kiểu crossette
-        if (s.splitAt && !s.hasSplit && s.life <= s.splitAt) {
-          s.hasSplit = true;
-          const subColor = s.tipColor || s.color;
-          for (let k = 0; k < 4; k++) {
-            const subAngle = Math.atan2(s.vy, s.vx) + (k - 1.5) * 0.85;
-            const subSpeed = rand(1.8, 3.2);
-            addSpark({
-              x: s.x, y: s.y,
-              vx: Math.cos(subAngle) * subSpeed,
-              vy: Math.sin(subAngle) * subSpeed,
-              color: subColor,
-              decay: rand(0.024, 0.034),
-              gravity: 0.06,
-              friction: 0.96,
-              size: 2.0,
-              tailScale: 2.8,
-              twinkle: true
-            });
-          }
-          sparks.splice(i, 1);
-          continue;
-        }
+        let alpha = p < 0.6 ? 1 : (1 - p) / 0.4;
+        if (s.strobe && p > 0.4 && Math.random() < 0.55) alpha *= 0.1;
+        const color = p < 0.08 ? WHITE : (s.color2 && p > 0.55 ? s.color2 : s.color);
+        drawLine(s, color, s.size, alpha);
+        if (s.halo) drawGlow(s.x, s.y, color, s.halo, alpha * 0.6);
 
-        // Bụi lửa lách tách (crackle) ở cuối tia liễu rủ / cây cọ
-        if (s.crackle && s.life < 0.34 && Math.random() < 0.18) {
-          s.crackle = false;
-          for (let k = 0; k < 3; k++) {
-            const a = Math.random() * Math.PI * 2;
-            addSpark({
-              x: s.x, y: s.y,
-              vx: Math.cos(a) * rand(0.8, 2.0),
-              vy: Math.sin(a) * rand(0.8, 2.0),
-              color: '#fff5cc',
-              decay: rand(0.045, 0.07),
-              gravity: 0.05,
-              friction: 0.93,
-              size: 1.5,
-              tailScale: 1.8,
-              core: false
-            });
-          }
-        }
-
-        if (s.life <= 0) {
-          sparks.splice(i, 1);
-          continue;
-        }
-
-        let alpha = s.life;
-        if (s.twinkle && s.life < 0.55) {
-          alpha *= Math.random() < 0.35 ? 0.35 : 1;
-        }
-
-        const drawColor = s.tipColor && s.life < 0.45 ? s.tipColor : s.color;
-        const tailX = s.x - (s.x - s.px) * s.tailScale;
-        const tailY = s.y - (s.y - s.py) * s.tailScale;
-        ctx.globalAlpha = alpha;
-        drawLine(tailX, tailY, s.x, s.y, drawColor, s.size);
-
-        // Lõi sáng giúp nổi bật trên cả nền sáng và nền tối
-        if (s.core) {
-          ctx.globalAlpha = alpha * 0.88;
-          drawLine(
-            s.x - (s.x - s.px) * 1.4,
-            s.y - (s.y - s.py) * 1.4,
-            s.x, s.y,
-            '#fffdf2',
-            Math.max(0.85, s.size * 0.45)
-          );
+        if (s.dust && Math.random() < s.dust * dt) {
+          addStar(s.x, s.y, rand(-0.2, 0.2), rand(-0.1, 0.4), GOLD,
+            { ttl: rand(18, 45), size: 1, halo: 0, gravity: 0.015, strobe: true });
         }
       }
 
-      ctx.globalAlpha = 1;
-
-      if (launching || rockets.length || sparks.length || flashes.length || rings.length) {
+      if (elapsed < DURATION || rockets.length || stars.length || flashes.length) {
         requestAnimationFrame(frame);
       } else {
         window.removeEventListener('resize', resize);
         canvas.remove();
+        sky.style.opacity = 0;
+        setTimeout(() => sky.remove(), 1600);
       }
     }
-
     requestAnimationFrame(frame);
   }
 
