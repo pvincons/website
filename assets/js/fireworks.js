@@ -3,7 +3,7 @@
   // ===== CẤU HÌNH =====
   const START = new Date(2026, 11, 31);   // 31/12/2026 (tháng tính từ 0)
   const END = new Date(2027, 0, 4);       // tự tắt từ 0h ngày 04/01/2027
-  const DURATION = 60;                    // số giây bắn mỗi lần tải trang
+  const DURATION = 10;                    // số giây bắn mỗi lần tải trang
   const SKY = 0.75;                       // độ tối nền trời: 0 = không tối, 1 = đen đặc
   const MAX_STARS = 3500;                 // giới hạn số tia để luôn mượt
 
