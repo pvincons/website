@@ -5,8 +5,13 @@ const FORMSPREE_URL = "https://formspree.io/f/xzdnldga";
 
 // Hiệu ứng pháo hoa (fireworks)
 const fw = document.createElement('script');
-fw.src = '/fireworks.js';
+fw.src = '/assets/js/fireworks.js';
 document.head.appendChild(fw);
+
+// Hiệu ứng tuyết (snow)
+const snow = document.createElement('script');
+snow.src = '/assets/js/snow.js';
+document.head.appendChild(snow);
 
 // ==========================================
 // TIỆN ÍCH COOKIE + ĐỒNG Ý COOKIE (COOKIE CONSENT)
